@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf7f2;
+  --bg-surface: #ffffff;
+  --border-stone: #e7e0d5;
+  --navy-midnight: #091332;
+  --navy-royal: #0f1e4a;
+  --navy-indigo: #1b2a6b;
+  --gold-primary: #d99b00;
+  --gold-bright: #f5b700;
+  --gold-hover: #c28800;
+  --crimson-alert: #c8102e;
+  --ink-heading: #0f172a;
+  --ink-slate: #475569;
+  --whatsapp-green: #16a34a;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, Cambria, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-slate);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-fraunces), Georgia, Cambria, serif;
+}
+
+.royal-navy-surface {
+  background-color: #091332;
+  background-image:
+    radial-gradient(
+      circle at 78% 22%,
+      rgba(245, 183, 0, 0.16) 0%,
+      rgba(245, 183, 0, 0) 48%
+    ),
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(135deg, #091332 0%, #0f1e4a 55%, #1b2a6b 100%);
+  background-size:
+    100% 100%,
+    40px 40px,
+    40px 40px,
+    100% 100%;
+}
+
+.royal-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e0d5;
+  box-shadow: 0 12px 32px -8px rgba(15, 30, 74, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
