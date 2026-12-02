@@ -2,10 +2,10 @@
 
 import {
   ArrowRight,
-  Award,
   BriefcaseBusiness,
+  Building2,
   Compass,
-  FileCheck2,
+  IndianRupee,
 } from "lucide-react";
 import { CORE_SERVICES } from "@/data/siteConfig";
 
@@ -15,9 +15,9 @@ interface ServicesGridProps {
 }
 
 const SERVICE_ICONS = {
-  "admission-guidance": FileCheck2,
+  "easy-loan-process": IndianRupee,
   "college-counseling": Compass,
-  "scholarship-guidance": Award,
+  "free-campus-tour": Building2,
   "internship-placement": BriefcaseBusiness,
 } as const;
 
@@ -28,32 +28,35 @@ export default function ServicesGrid({
   return (
     <section
       id="services"
-      className="scroll-mt-24 border-y border-[#E7E0D5] bg-white/70 py-16 sm:py-20"
+      className="scroll-mt-24 border-y border-[#E7E0D5] bg-white/70 py-10 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-block rounded-full border border-[#0F1E4A]/20 bg-[#0F1E4A]/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F1E4A]">
             4 Core Services
           </span>
-          <h2 className="mt-3 font-editorial text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h2 className="mt-2.5 font-editorial text-2xl font-extrabold tracking-tight text-[#0F172A] sm:mt-3 sm:text-4xl">
             Comprehensive Admission &amp; Career Counseling in Jaipur
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:mt-3 sm:text-base">
             Tap any service below to access university comparisons, fee clarity,
             scholarship checks, and placement desk support.
           </p>
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-wider text-[#D99B00] sm:hidden">
+            Swipe services →
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
           {CORE_SERVICES.map((service) => {
             const Icon =
               SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS] ??
-              FileCheck2;
+              Compass;
             return (
               <article
                 key={service.id}
                 onClick={() => onSelectService(service.id, service.title)}
-                className="royal-card group flex cursor-pointer flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[#D99B00]"
+                className="royal-card group flex w-[78vw] max-w-[290px] shrink-0 cursor-pointer snap-start flex-col justify-between rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[#D99B00] sm:w-auto sm:max-w-none sm:p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

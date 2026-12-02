@@ -40,9 +40,9 @@ export default function Footer({
   );
 
   return (
-    <footer className="royal-navy-surface border-t-2 border-[#D99B00]/60 pb-24 pt-14 text-slate-300 md:pb-12">
+    <footer className="royal-navy-surface border-t-2 border-[#D99B00]/60 pb-20 pt-10 text-slate-300 sm:pt-14 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-7 border-b border-white/10 pb-8 sm:grid-cols-2 sm:gap-10 sm:pb-10 lg:grid-cols-4">
           {/* Column 1: Brand & NAP */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -90,7 +90,7 @@ export default function Footer({
             <h3 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#F5B700]">
               UG &amp; Professional Courses
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+            <ul className="mt-3 grid grid-cols-4 gap-1.5 text-xs sm:mt-4 sm:grid-cols-2 sm:gap-2 sm:text-sm">
               {UG_JUMP_LINKS.map((course) => (
                 <li key={course}>
                   <button
@@ -110,7 +110,7 @@ export default function Footer({
             <h3 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#F5B700]">
               PG, Diploma &amp; Ph.D
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+            <ul className="mt-3 grid grid-cols-4 gap-1.5 text-xs sm:mt-4 sm:grid-cols-2 sm:gap-2 sm:text-sm">
               {PG_JUMP_LINKS.map((course) => (
                 <li key={course}>
                   <button

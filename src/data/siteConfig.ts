@@ -57,11 +57,11 @@ export interface CoreService {
 
 export const CORE_SERVICES: CoreService[] = [
   {
-    id: "admission-guidance",
-    title: "Admission Guidance",
-    highlight: "27 Regular Courses",
+    id: "easy-loan-process",
+    title: "Easy Loan Process",
+    highlight: "Education Loan Help",
     description:
-      "End-to-end eligibility check, application filing, and direct seat confirmation in India's top private universities.",
+      "Step-by-step assistance with education loan documentation, bank coordination, and fee-payment timelines for regular degrees.",
   },
   {
     id: "college-counseling",
@@ -71,11 +71,11 @@ export const CORE_SERVICES: CoreService[] = [
       "Unbiased comparison of campuses, curricula, hostel facilities, and ROI for full-time regular courses.",
   },
   {
-    id: "scholarship-guidance",
-    title: "Scholarship Guidance",
-    highlight: "Merit & Fee Waivers",
+    id: "free-campus-tour",
+    title: "Free Campus Tour",
+    highlight: "Guided Visits",
     description:
-      "Merit-based, sports, domicile, and early-bird fee waiver assistance to lower annual tuition costs.",
+      "Complimentary guided visits to shortlisted private university campuses to inspect classrooms, labs, and hostels firsthand.",
   },
   {
     id: "internship-placement",

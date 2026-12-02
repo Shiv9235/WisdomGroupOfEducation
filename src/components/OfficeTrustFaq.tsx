@@ -22,9 +22,9 @@ export default function OfficeTrustFaq() {
   return (
     <section
       id="office"
-      className="scroll-mt-24 bg-[#FAF7F2] py-16 sm:py-20"
+      className="scroll-mt-24 bg-[#FAF7F2] py-10 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Column: Visit Our Jagatpura Office */}
         <div className="lg:col-span-5">
           <div className="royal-card rounded-2xl border-t-4 border-t-[#D99B00] p-6">

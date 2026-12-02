@@ -40,21 +40,21 @@ export default function HeroSection() {
   return (
     <section className="relative bg-[#FAF7F2]">
       {/* Deep Royal Navy Hero Surface */}
-      <div className="royal-navy-surface pb-20 pt-10 text-white sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="royal-navy-surface pb-16 pt-6 text-white sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Left Column */}
-          <div className="space-y-6 lg:col-span-7 lg:pt-2">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-7 lg:pt-2">
             {/* Crimson Badge with Live Pulsing Dot */}
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-[#C8102E] px-4 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm sm:text-sm">
-              <span className="relative flex h-2.5 w-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#C8102E] px-3.5 py-1 text-[11px] font-bold tracking-wide text-white shadow-sm sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-sm">
+              <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-white sm:h-2.5 sm:w-2.5" />
               </span>
               <span>{SITE_CONFIG.admissionBadge}</span>
             </div>
 
             {/* Fraunces Editorial H1 */}
-            <h1 className="font-editorial text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[46px] lg:leading-[1.12]">
+            <h1 className="font-editorial text-[26px] font-extrabold leading-snug tracking-tight text-white sm:text-4xl sm:leading-tight lg:text-[46px] lg:leading-[1.12]">
               Direct Admission &amp; Merit Scholarships in{" "}
               <span className="text-[#F5B700]">
                 India&apos;s Best Private Universities
@@ -62,17 +62,17 @@ export default function HeroSection() {
             </h1>
 
             {/* Highlighted Tagline Pill */}
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#F5B700]/45 bg-white/10 px-4 py-2 backdrop-blur-xs">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F5B700]">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#F5B700]/45 bg-white/10 px-3.5 py-1.5 backdrop-blur-xs sm:px-4 sm:py-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5B700] sm:text-xs">
                 WGE Motto:
               </span>
-              <span className="font-editorial text-sm font-semibold italic text-white sm:text-base">
+              <span className="font-editorial text-xs font-semibold italic text-white sm:text-base">
                 &ldquo;{SITE_CONFIG.tagline}&rdquo;
               </span>
             </div>
 
             {/* Subcopy */}
-            <p className="max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-lg">
               Free, transparent, face-to-face regular degree counseling at our{" "}
               <strong className="text-white">
                 R-Tech Mall, Jagatpura office in Jaipur
@@ -82,7 +82,7 @@ export default function HeroSection() {
             </p>
 
             {/* Trust Checkmarks */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1 text-sm font-semibold text-slate-100">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-0.5 text-xs font-semibold text-slate-100 sm:gap-x-5 sm:gap-y-2.5 sm:pt-1 sm:text-sm">
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F5B700]" />
                 100% Free 1-on-1 Counseling
@@ -138,24 +138,24 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Overlapping 4-Stat Trust Strip */}
-      <div className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:px-8">
-        <div className="royal-card grid grid-cols-1 divide-y divide-[#E7E0D5] rounded-2xl sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+      {/* Overlapping 4-Stat Trust Strip (2x2 compact grid on mobile) */}
+      <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:px-8">
+        <div className="royal-card grid grid-cols-2 divide-x divide-y divide-[#E7E0D5] rounded-2xl lg:grid-cols-4 lg:divide-y-0">
           {TRUST_STATS.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.title}
-                className="flex items-center gap-3.5 p-4 sm:p-5"
+                className="flex items-center gap-2.5 p-3 sm:gap-3.5 sm:p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0F1E4A] text-[#F5B700]">
-                  <Icon className="h-5 w-5" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F1E4A] text-[#F5B700] sm:h-11 sm:w-11">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
-                <div>
-                  <p className="tabular-nums font-editorial text-base font-bold text-[#0F172A]">
+                <div className="min-w-0">
+                  <p className="tabular-nums font-editorial text-xs font-bold leading-snug text-[#0F172A] sm:text-base">
                     {stat.title}
                   </p>
-                  <p className="text-xs font-medium text-[#475569]">
+                  <p className="text-[11px] font-medium text-[#475569] sm:text-xs">
                     {stat.subtitle}
                   </p>
                 </div>

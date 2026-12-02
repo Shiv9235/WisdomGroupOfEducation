@@ -36,20 +36,20 @@ export default function ReferralSection({
   return (
     <section
       id="referral"
-      className="scroll-mt-24 royal-navy-surface py-16 text-white sm:py-20"
+      className="scroll-mt-24 royal-navy-surface py-10 text-white sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Double Gold Accent Border Frame */}
-        <div className="rounded-3xl border-2 border-[#F5B700]/75 p-1.5 shadow-2xl">
-          <div className="grid grid-cols-1 items-center gap-10 rounded-[20px] border border-[#F5B700]/40 bg-[#091332]/65 p-6 backdrop-blur-xs sm:p-8 lg:grid-cols-12 lg:p-10">
+        <div className="rounded-3xl border-2 border-[#F5B700]/75 p-1 sm:p-1.5 shadow-2xl">
+          <div className="grid grid-cols-1 items-center gap-6 rounded-[20px] border border-[#F5B700]/40 bg-[#091332]/65 p-4 backdrop-blur-xs sm:gap-10 sm:p-8 lg:grid-cols-12 lg:p-10">
             {/* Left Column: Pitch & 3-Step Explanation */}
-            <div className="space-y-6 lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#F5B700] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#091332]">
-                <Gift className="h-4 w-4" />
+            <div className="space-y-4 sm:space-y-6 lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#F5B700] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#091332] sm:px-4 sm:py-1.5 sm:text-xs">
+                <Gift className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 STUDENT &amp; PEER REFERRAL PROGRAM
               </span>
 
-              <h2 className="font-editorial text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+              <h2 className="font-editorial text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
                 {SITE_CONFIG.referralHook}
               </h2>
 
@@ -60,20 +60,20 @@ export default function ReferralSection({
               </p>
 
               {/* 3-Step Explanation */}
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {REFERRAL_STEPS.map((step) => (
                   <div
                     key={step.num}
-                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5"
+                    className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5 sm:gap-3 sm:p-3.5"
                   >
-                    <span className="tabular-nums flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F5B700] text-xs font-extrabold text-[#091332]">
+                    <span className="tabular-nums flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5B700] text-[11px] font-extrabold text-[#091332] sm:h-8 sm:w-8 sm:text-xs">
                       {step.num}
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-white">
+                      <p className="text-xs font-bold text-white sm:text-sm">
                         {step.title}
                       </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
+                      <p className="mt-0.5 hidden text-xs leading-relaxed text-slate-300 sm:block">
                         {step.desc}
                       </p>
                     </div>

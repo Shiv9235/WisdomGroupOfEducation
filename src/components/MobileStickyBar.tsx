@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/siteConfig";
 
@@ -15,13 +16,13 @@ export default function MobileStickyBar() {
           <span>Call {SITE_CONFIG.phoneDisplay}</span>
         </a>
 
-        <a
-          href="#hero-form"
+        <Link
+          href="/#hero-form"
           className="inline-flex min-h-[46px] items-center justify-center gap-1 rounded-xl bg-[#F5B700] px-3 text-xs font-extrabold text-[#091332]"
         >
           <span>Free Counseling</span>
           <ArrowUpRight className="h-4 w-4" />
-        </a>
+        </Link>
       </div>
     </div>
   );

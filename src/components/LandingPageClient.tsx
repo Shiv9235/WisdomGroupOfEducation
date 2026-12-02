@@ -68,8 +68,6 @@ export default function LandingPageClient() {
     openGate({ kind: "referral" });
   }, [openGate]);
 
-  const sessionUnlocked = isUnlocked || isLeadSubmittedInSession();
-
   return (
     <>
       <Navbar onOpenCounseling={handleOpenCounseling} />
@@ -79,11 +77,11 @@ export default function LandingPageClient() {
         <HowWeWork />
         <ServicesGrid
           onSelectService={handleSelectService}
-          isUnlocked={sessionUnlocked}
+          isUnlocked={isUnlocked}
         />
         <CourseExplorer
           onSelectCourse={handleSelectCourse}
-          isUnlocked={sessionUnlocked}
+          isUnlocked={isUnlocked}
         />
         <ReferralSection onOpenReferralModal={handleOpenReferralModal} />
         <OfficeTrustFaq />
@@ -98,7 +96,7 @@ export default function LandingPageClient() {
 
       <LeadGateModal
         gateContext={gateContext}
-        isUnlocked={sessionUnlocked}
+        isUnlocked={isUnlocked}
         onClose={() => setGateContext(null)}
       />
 
