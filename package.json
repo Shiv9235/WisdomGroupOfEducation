@@ -2,12 +2,11 @@
   "name": "wisdom-jaipur",
   "version": "1.0.0",
   "private": true,
+
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint ."
+    "build": "next build --webpack"
   },
+
   "dependencies": {
     "lucide-react": "^1.85.0",
     "next": "^16.4.6",
