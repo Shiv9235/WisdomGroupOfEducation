@@ -2,6 +2,10 @@ Options -Indexes
 DirectoryIndex index.html
 RewriteEngine On
 
+# Consolidate non-www to single canonical host for SEO, Sitelinks & Knowledge Graph
+RewriteCond %{HTTP_HOST} ^wisdomjaipur\.com$ [NC]
+RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [R=301,L]
+
 # Route /api/lead to PHP Telegram handler
 RewriteRule ^api/lead/?$ api/lead.php [L,QSA]
 
