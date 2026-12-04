@@ -2,94 +2,137 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/siteConfig";
 
 interface NavbarProps {
   onOpenCounseling: () => void;
+  onNavigateCourses?: (targetUrl: string) => void;
+  isUnlocked?: boolean;
 }
 
-const NAV_LINKS = [
-  { href: "/#how-we-work", label: "How We Work" },
-  { href: "/#services", label: "Services" },
-  { href: "/courses", label: "27 Courses" },
-  { href: "/#referral", label: "Refer & Earn" },
-  { href: "/#office", label: "Jagatpura Office" },
+const TICKER_ITEMS = [
+  "ADMISSION OPEN 2026–27 • India's Best Private Universities",
+  "Admissions in Rajasthan & India • UG, PG, Diploma & Ph.D",
+  "100% Free 1-on-1 Career & Scholarship Counseling at R-Tech Mall, Jagatpura",
+  "Refer Students & Earn Attractive Incentives • Call +91 9119141611",
 ];
 
-export default function Navbar({ onOpenCounseling }: NavbarProps) {
+export default function Navbar({
+  onOpenCounseling,
+  onNavigateCourses,
+  isUnlocked = false,
+}: NavbarProps) {
+  const tickerLoop = [...TICKER_ITEMS, ...TICKER_ITEMS];
+
+  function handleCoursesClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (!isUnlocked && onNavigateCourses) {
+      e.preventDefault();
+      onNavigateCourses("/courses");
+    }
+  }
+
   return (
-    <div className="sticky top-0 z-40">
-      {/* Top Announcement Strip */}
-      <div className="border-b border-[#D99B00]/50 bg-[#091332] px-3 py-1.5 text-center text-[11px] font-semibold tracking-wide text-slate-100 sm:px-4 sm:py-2 sm:text-xs">
-        <span className="text-[#F5B700]">●</span>{" "}
-        <span className="sm:hidden">
-          ADMISSION OPEN 2026–27 • R-Tech Mall, Jagatpura, Jaipur
-        </span>
-        <span className="hidden sm:inline">{SITE_CONFIG.topAnnouncement}</span>
+    <header className="sticky top-0 z-40 shadow-md">
+      {/* Tier 1: Top Address & Phone Strip */}
+      <div className="border-b border-white/10 bg-[#081438] px-4 py-2 text-xs text-slate-200 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#F5B700] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#091332]">
+              ADMISSIONS 2026–27
+            </span>
+            <span className="hidden items-center gap-1.5 text-xs font-medium text-slate-200 sm:inline-flex">
+              <MapPin className="h-3.5 w-3.5 text-[#F5B700]" />
+              {SITE_CONFIG.address}
+            </span>
+            <span className="text-[11px] font-medium text-slate-200 sm:hidden">
+              R-Tech Mall, Jagatpura, Jaipur
+            </span>
+          </div>
+
+          <a
+            href={SITE_CONFIG.phoneHref}
+            className="tabular-nums inline-flex items-center gap-1.5 font-bold text-white transition hover:text-[#F5B700]"
+          >
+            <Phone className="h-3.5 w-3.5 text-[#F5B700]" />
+            <span>{SITE_CONFIG.phoneDisplay}</span>
+          </a>
+        </div>
       </div>
 
-      {/* Sticky White/Ivory Frosted Navbar */}
-      <header className="border-b border-[#E7E0D5] bg-[#FAF7F2]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5 lg:px-8">
+      {/* Tier 2: Main Deep Navy Navbar */}
+      <div className="bg-[#0D1F4F] px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex min-h-[44px] items-center gap-2.5 focus:outline-none sm:gap-3"
+            className="flex min-h-[48px] items-center gap-3 focus:outline-none"
           >
-            <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] shadow-sm ring-1 ring-[#D99B00]/50 sm:h-12 sm:w-12">
+            <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] shadow-sm ring-2 ring-[#F5B700]/70 sm:h-13 sm:w-13">
               <Image
                 src="/images/wge-logo.png"
                 alt="Wisdom Group of Education Logo"
-                width={48}
-                height={48}
+                width={52}
+                height={52}
                 priority
                 className="h-full w-full scale-105 object-cover"
               />
             </span>
-            <span className="flex flex-col">
-              <span className="font-editorial text-sm font-extrabold tracking-tight text-[#0F172A] sm:text-base">
-                {SITE_CONFIG.brandTitle}
-              </span>
-              <span className="hidden text-[11px] font-medium text-[#475569] sm:block">
-                &ldquo;{SITE_CONFIG.tagline}&rdquo;
-              </span>
+            <span className="font-editorial text-lg font-extrabold tracking-tight text-white sm:text-xl lg:text-2xl">
+              {SITE_CONFIG.brandTitle}
             </span>
           </Link>
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-7 lg:flex"
           >
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-semibold text-[#0F172A]/85 transition hover:text-[#0F1E4A]"
-              >
-                {link.label}
-              </Link>
-            ))}
+            <Link
+              href="/"
+              className="text-sm font-semibold text-[#F5B700] transition hover:text-white"
+            >
+              Home
+            </Link>
+            <Link
+              href="/courses"
+              onClick={handleCoursesClick}
+              className="text-sm font-semibold text-slate-100 transition hover:text-[#F5B700]"
+            >
+              Courses
+            </Link>
+            <Link
+              href="/#referral"
+              className="text-sm font-semibold text-slate-100 transition hover:text-[#F5B700]"
+            >
+              Refer &amp; Earn
+            </Link>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href={SITE_CONFIG.phoneHref}
-              className="tabular-nums hidden min-h-[44px] items-center gap-1.5 rounded-full border border-[#0F1E4A]/25 bg-white px-3.5 py-2 text-sm font-bold text-[#0F1E4A] transition hover:border-[#0F1E4A] hover:bg-white sm:inline-flex"
-            >
-              <Phone className="h-4 w-4 text-[#D99B00]" />
-              <span>{SITE_CONFIG.phoneDisplay}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={onOpenCounseling}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#F5B700] px-3.5 py-2 text-xs font-bold text-[#091332] shadow-xs transition hover:bg-[#D99B00] sm:min-h-[44px] sm:px-4 sm:text-sm"
-            >
-              Free Counseling
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenCounseling}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2.5 text-xs font-extrabold text-[#091332] shadow-sm transition hover:bg-[#D99B00] sm:px-5 sm:text-sm"
+          >
+            Free Counselling
+          </button>
         </div>
-      </header>
-    </div>
+      </div>
+
+      {/* Tier 3: Gold Announcement Marquee Strip */}
+      <div className="overflow-hidden border-t border-[#D99B00]/40 bg-[#F5B700] py-2 text-xs font-bold text-[#091332] select-none sm:text-sm">
+        <div className="animate-marquee hover:[animation-play-state:paused]">
+          {tickerLoop.map((item, idx) => (
+            <span
+              key={idx}
+              className="inline-flex shrink-0 items-center gap-6 whitespace-nowrap px-4"
+            >
+              <span>{item}</span>
+              <span aria-hidden="true" className="text-[#091332]/50">
+                •
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </header>
   );
 }

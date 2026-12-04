@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import CourseExplorer from "@/components/CourseExplorer";
+import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import HowWeWork from "@/components/HowWeWork";
@@ -68,12 +69,23 @@ export default function LandingPageClient() {
     openGate({ kind: "referral" });
   }, [openGate]);
 
+  const handleNavigateCourses = useCallback(
+    (targetUrl: string) => {
+      openGate({ kind: "navigate", targetUrl });
+    },
+    [openGate]
+  );
+
   return (
     <>
-      <Navbar onOpenCounseling={handleOpenCounseling} />
+      <Navbar
+        onOpenCounseling={handleOpenCounseling}
+        onNavigateCourses={handleNavigateCourses}
+        isUnlocked={isUnlocked}
+      />
 
       <main>
-        <HeroSection />
+        <HeroSection onSelectCourse={handleSelectCourse} />
         <HowWeWork />
         <ServicesGrid
           onSelectService={handleSelectService}
@@ -81,6 +93,7 @@ export default function LandingPageClient() {
         />
         <CourseExplorer
           onSelectCourse={handleSelectCourse}
+          onExploreAllCourses={handleNavigateCourses}
           isUnlocked={isUnlocked}
         />
         <ReferralSection onOpenReferralModal={handleOpenReferralModal} />
@@ -93,6 +106,8 @@ export default function LandingPageClient() {
       />
 
       <MobileStickyBar />
+
+      <FloatingSocialDock />
 
       <LeadGateModal
         gateContext={gateContext}

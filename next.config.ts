@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
+const isStaticExport = process.env.HOSTINGER_STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
-  // Uncomment output: "export" if deploying purely as static HTML to Hostinger shared hosting.
-  // output: "export",
+  ...(isStaticExport ? { output: "export" } : {}),
   images: {
     unoptimized: true,
   },

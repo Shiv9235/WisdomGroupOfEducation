@@ -201,7 +201,9 @@ export function useLeadForm({
           return;
         }
 
-        markLeadSubmittedInSession();
+        if (leadType !== "referral") {
+          markLeadSubmittedInSession(payload);
+        }
         setSubmittedData(payload);
         setIsSuccess(true);
         onSuccess?.();

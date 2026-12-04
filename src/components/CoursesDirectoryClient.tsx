@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Search, X } from "lucide-react";
+import { ArrowLeft, Lock, Search, X } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
+import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
+import LeadCaptureForm from "@/components/LeadCaptureForm";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import Navbar from "@/components/Navbar";
 import LeadGateModal, {
@@ -27,12 +29,14 @@ export default function CoursesDirectoryClient() {
   const [searchQuery, setSearchQuery] = useState("");
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
     const syncState = () => {
       if (isLeadSubmittedInSession()) {
         setIsUnlocked(true);
       }
+      setAuthChecked(true);
       const initialQ = new URLSearchParams(window.location.search)
         .get("q")
         ?.trim();
@@ -42,7 +46,10 @@ export default function CoursesDirectoryClient() {
     };
 
     const rafId = window.requestAnimationFrame(syncState);
-    const handleSubmitted = () => setIsUnlocked(true);
+    const handleSubmitted = () => {
+      setIsUnlocked(true);
+      setAuthChecked(true);
+    };
     window.addEventListener(LEAD_SUBMITTED_EVENT, handleSubmitted);
 
     return () => {
@@ -77,13 +84,18 @@ export default function CoursesDirectoryClient() {
     setGateContext({ kind: "counseling" });
   }, []);
 
+  const showMandatoryGate = authChecked && !isUnlocked;
+
   return (
     <>
-      <Navbar onOpenCounseling={handleOpenCounseling} />
+      <Navbar
+        onOpenCounseling={handleOpenCounseling}
+        isUnlocked={isUnlocked}
+      />
 
       <main className="bg-[#FAF7F2]">
         {/* Directory Header */}
-        <section className="royal-navy-surface py-10 text-white sm:py-14">
+        <section className="border-b-2 border-[#F5B700]/40 bg-[#0D1F4F] py-10 text-white sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
@@ -94,7 +106,7 @@ export default function CoursesDirectoryClient() {
             </Link>
 
             <h1 className="mt-4 font-editorial text-2xl font-extrabold leading-tight sm:text-4xl">
-              All 27 Registered Regular Courses{" "}
+              All Registered Regular Courses{" "}
               <span className="text-[#F5B700]">(2026–27)</span>
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
@@ -111,7 +123,7 @@ export default function CoursesDirectoryClient() {
             <div className="space-y-4">
               <div className="mx-auto max-w-2xl">
                 <label htmlFor="all-courses-search" className="sr-only">
-                  Search all 27 registered courses
+                  Search all registered courses
                 </label>
                 <div className="relative flex items-center">
                   <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#475569]" />
@@ -120,7 +132,7 @@ export default function CoursesDirectoryClient() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search all 27 courses (e.g. BBA, B.Tech, BPT, Law, Ph.D)..."
+                    placeholder="Search courses (e.g. BBA, B.Tech, BPT, Law, Ph.D)..."
                     className="min-h-[48px] w-full rounded-xl border border-[#E7E0D5] bg-white pl-10 pr-10 text-base text-[#0F172A] shadow-xs placeholder:text-slate-400 focus:border-[#0F1E4A] focus:outline-none focus:ring-2 focus:ring-[#D99B00]/30"
                   />
                   {searchQuery && (
@@ -138,7 +150,7 @@ export default function CoursesDirectoryClient() {
 
               <div
                 role="tablist"
-                aria-label="Filter all 27 registered courses"
+                aria-label="Filter all registered courses"
                 className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0"
               >
                 {COURSE_FILTER_TABS.map((tab) => {
@@ -150,35 +162,21 @@ export default function CoursesDirectoryClient() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`tabular-nums inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition sm:min-h-[44px] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
+                      className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition sm:min-h-[44px] sm:text-sm ${
                         isActive
-                          ? "border-[#0F1E4A] bg-[#0F1E4A] text-white shadow-sm"
+                          ? "border-[#0D1F4F] bg-[#0D1F4F] text-white shadow-sm"
                           : "border-[#E7E0D5] bg-white text-[#0F172A] hover:border-[#D99B00]"
                       }`}
                     >
-                      <span>{tab.label}</span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold sm:text-xs ${
-                          isActive
-                            ? "bg-[#F5B700] text-[#091332]"
-                            : "bg-[#FAF7F2] text-[#0F1E4A] ring-1 ring-[#E7E0D5]"
-                        }`}
-                      >
-                        {tab.count}
-                      </span>
+                      {tab.label}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <p className="tabular-nums mt-6 text-xs font-semibold text-[#475569] sm:text-sm">
-              Showing {filteredCourses.length} of {COURSES.length} registered
-              regular courses
-            </p>
-
             {filteredCourses.length > 0 ? (
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredCourses.map((course) => (
                   <CourseCard
                     key={course.name}
@@ -199,9 +197,9 @@ export default function CoursesDirectoryClient() {
                     setSearchQuery("");
                     setActiveTab("all");
                   }}
-                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F1E4A] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#091332]"
+                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0D1F4F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#091332]"
                 >
-                  Show All 27 Courses
+                  Show All Courses
                 </button>
               </div>
             )}
@@ -216,13 +214,63 @@ export default function CoursesDirectoryClient() {
 
       <MobileStickyBar />
 
+      <FloatingSocialDock />
+
+      {/* Mandatory Lead-Gate Overlay when visiting /courses directly without verifying */}
+      {showMandatoryGate && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wge-courses-gate-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081438]/85 p-4 backdrop-blur-md"
+        >
+          <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0D1F4F]">
+              <Lock className="h-3.5 w-3.5 text-[#D99B00]" />
+              STUDENT VERIFICATION REQUIRED
+            </span>
+
+            <h2
+              id="wge-courses-gate-title"
+              className="mt-3 font-editorial text-xl font-bold leading-snug text-[#0F172A]"
+            >
+              Login / Verify Details to Access Courses
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+              Enter your details once to unlock our complete regular courses
+              directory, university options, and scholarship eligibility.
+            </p>
+
+            <div className="mt-5 border-t border-[#E7E0D5] pt-4">
+              <LeadCaptureForm
+                leadType="counseling"
+                sourceSection="feature_gate_modal"
+                compact
+                submitLabel="Verify & Access Courses"
+                onSubmitted={() => setIsUnlocked(true)}
+              />
+            </div>
+
+            <div className="mt-4 text-center">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D1F4F] underline underline-offset-4 hover:text-[#D99B00]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to Home
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       <LeadGateModal
         gateContext={gateContext}
         isUnlocked={isUnlocked}
         onClose={() => setGateContext(null)}
       />
 
-      <ScholarshipPopup hasOtherModalOpen={Boolean(gateContext)} />
+      <ScholarshipPopup hasOtherModalOpen={Boolean(gateContext) || showMandatoryGate} />
     </>
   );
 }

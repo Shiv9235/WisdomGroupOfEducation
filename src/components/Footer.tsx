@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/siteConfig";
 
 interface FooterProps {
@@ -40,13 +41,13 @@ export default function Footer({
   );
 
   return (
-    <footer className="royal-navy-surface border-t-2 border-[#D99B00]/60 pb-20 pt-10 text-slate-300 sm:pt-14 md:pb-12">
+    <footer className="border-t-2 border-[#D99B00]/60 bg-[#0D1F4F] pb-20 pt-12 text-slate-200 sm:pt-14 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-7 border-b border-white/10 pb-8 sm:grid-cols-2 sm:gap-10 sm:pb-10 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand & NAP */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] p-0.5 ring-2 ring-[#D99B00]/60">
+              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] p-0.5 ring-2 ring-[#D99B00]/70">
                 <Image
                   src="/images/wge-logo.png"
                   alt="Wisdom Group of Education Logo"
@@ -56,7 +57,7 @@ export default function Footer({
                 />
               </span>
               <div>
-                <p className="font-editorial text-base font-extrabold text-white">
+                <p className="font-editorial text-base font-bold text-white">
                   {SITE_CONFIG.brandTitle}
                 </p>
                 <p className="text-xs italic text-[#F5B700]">
@@ -74,13 +75,19 @@ export default function Footer({
                 <Phone className="h-4 w-4 shrink-0 text-[#F5B700]" />
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="tabular-nums font-bold text-white hover:text-[#F5B700]"
+                  className="tabular-nums font-semibold text-white hover:text-[#F5B700]"
                 >
                   {SITE_CONFIG.phoneDisplay}
                 </a>
               </p>
-              <p className="text-xs text-slate-400">
-                Website: {SITE_CONFIG.displayDomain}
+              <p className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0 text-[#F5B700]" />
+                <a
+                  href={SITE_CONFIG.emailHref}
+                  className="truncate text-xs font-medium text-slate-200 hover:text-[#F5B700]"
+                >
+                  {SITE_CONFIG.email}
+                </a>
               </p>
             </div>
           </div>
@@ -90,7 +97,7 @@ export default function Footer({
             <h3 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#F5B700]">
               UG &amp; Professional Courses
             </h3>
-            <ul className="mt-3 grid grid-cols-4 gap-1.5 text-xs sm:mt-4 sm:grid-cols-2 sm:gap-2 sm:text-sm">
+            <ul className="mt-4 grid grid-cols-4 gap-1.5 text-xs sm:grid-cols-2 sm:gap-2 sm:text-sm">
               {UG_JUMP_LINKS.map((course) => (
                 <li key={course}>
                   <button
@@ -110,7 +117,7 @@ export default function Footer({
             <h3 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#F5B700]">
               PG, Diploma &amp; Ph.D
             </h3>
-            <ul className="mt-3 grid grid-cols-4 gap-1.5 text-xs sm:mt-4 sm:grid-cols-2 sm:gap-2 sm:text-sm">
+            <ul className="mt-4 grid grid-cols-4 gap-1.5 text-xs sm:grid-cols-2 sm:gap-2 sm:text-sm">
               {PG_JUMP_LINKS.map((course) => (
                 <li key={course}>
                   <button
@@ -138,12 +145,12 @@ export default function Footer({
               Book Free Counseling
             </button>
 
-            <a
-              href="#referral"
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/15"
+            <Link
+              href="/#referral"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/20"
             >
               Refer &amp; Earn Incentives
-            </a>
+            </Link>
 
             <a
               href={whatsappFooterUrl}
@@ -157,15 +164,19 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-slate-300 sm:flex-row sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
             reserved.
           </p>
-          <p>
-            Offline Regular Degree Admission &amp; Career Counseling • Jagatpura,
-            Jaipur
-          </p>
+          <a
+            href={SITE_CONFIG.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#F5B700] hover:underline"
+          >
+            Instagram: @wisdomgroupofeducation1
+          </a>
         </div>
       </div>
     </footer>

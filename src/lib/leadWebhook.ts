@@ -54,6 +54,7 @@ export function normalizeIndianMobile(raw: string): string | null {
 }
 
 export const LEAD_SUBMITTED_EVENT = "wge:lead-submitted";
+const SUBMITTED_DATA_KEY = "wge_submitted_lead";
 
 export function isLeadSubmittedInSession(): boolean {
   if (typeof window === "undefined") return false;
@@ -64,11 +65,26 @@ export function isLeadSubmittedInSession(): boolean {
   }
 }
 
-export function markLeadSubmittedInSession(): void {
+export function getSubmittedLeadFromSession(): Partial<WgeLeadPayload> | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(SUBMITTED_DATA_KEY);
+    return raw ? (JSON.parse(raw) as Partial<WgeLeadPayload>) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function markLeadSubmittedInSession(
+  payload?: Partial<WgeLeadPayload>
+): void {
   if (typeof window === "undefined") return;
   try {
     sessionStorage.setItem("wge_lead_submitted", "true");
     sessionStorage.setItem("wge_scholarship_popup_seen", "true");
+    if (payload) {
+      sessionStorage.setItem(SUBMITTED_DATA_KEY, JSON.stringify(payload));
+    }
     window.dispatchEvent(new CustomEvent(LEAD_SUBMITTED_EVENT));
   } catch {
     // Ignore storage errors in restricted browsing modes

@@ -134,7 +134,7 @@ export default function LeadCaptureForm({
             >
               Close
             </button>
-          ) : (
+          ) : isReferral ? (
             <button
               type="button"
               onClick={resetForm}
@@ -144,9 +144,9 @@ export default function LeadCaptureForm({
                   : "text-[#0F1E4A] hover:text-[#D99B00]"
               }`}
             >
-              Submit Another Inquiry
+              Refer Another Student
             </button>
-          )}
+          ) : null}
         </div>
       </div>
     );
@@ -342,7 +342,7 @@ export default function LeadCaptureForm({
                 }}
                 className={`${baseInputClass} ${getBorderClass(fieldErrors.course_interest)}`}
               >
-                <option value="">Select Regular Course (27 Options)</option>
+                <option value="">Select Regular Course</option>
                 {COURSE_GROUPS.map((group) => (
                   <optgroup key={group.category} label={group.category}>
                     {group.courses.map((course) => (

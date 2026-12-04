@@ -1,63 +1,73 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { COURSES } from "@/data/courses";
 import { FAQS } from "@/data/faqs";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const poppins = Poppins({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-fraunces",
-  weight: ["600", "700", "800"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#091332",
+  themeColor: "#0D1F4F",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
-  title: "Regular College Admission in Jaipur | Wisdom Group (WGE)",
+  title: "Wisdom Jaipur | Wisdom Group of Education (WGE)",
   description:
-    "2026–27 admissions for 27 regular courses (BBA, BCA, B.Tech, B.Pharm, Law, MBA) in top private universities. Visit WGE, R-Tech Mall, Jagatpura, Jaipur.",
+    "Wisdom Group of Education (WGE) Jaipur offers regular college admissions, free counseling & scholarships at R-Tech Mall, Jagatpura. Call +91 9119141611.",
+  applicationName: SITE_CONFIG.brandTitle,
+  keywords: [
+    "Wisdom Jaipur",
+    "Wisdom Group of Education",
+    "WGE Jaipur",
+    "Wisdom Group of Education Jagatpura",
+    "regular college admission Jaipur",
+    "college admission consultancy Jagatpura Jaipur",
+    "R-Tech Mall Jagatpura admission counseling",
+    "BBA BCA B.Tech B.Pharm Law MBA admission Jaipur",
+  ],
   alternates: {
     canonical: `${SITE_CONFIG.domain}/`,
   },
+  manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/apple-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: SITE_CONFIG.name,
+    siteName: SITE_CONFIG.brandTitle,
     url: `${SITE_CONFIG.domain}/`,
-    title: "Regular College Admission in Jaipur | Wisdom Group (WGE)",
+    title: "Wisdom Jaipur | Wisdom Group of Education (WGE)",
     description:
-      "ADMISSION OPEN 2026–27 in India's Best Private Universities. Free 1-on-1 counseling, scholarship guidance & placement support at R-Tech Mall, Jagatpura, Jaipur.",
+      "ADMISSION OPEN 2026–27 in India's Best Private Universities. Free 1-on-1 counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura, Jaipur.",
     images: [
       {
         url: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
         width: 1200,
         height: 630,
-        alt: "Wisdom Group of Education (WGE) - Regular College Admission Counseling in Jagatpura, Jaipur",
+        alt: "Wisdom Group of Education (WGE) — Wisdom Jaipur Admission Counseling",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Regular College Admission in Jaipur | Wisdom Group (WGE)",
+    title: "Wisdom Jaipur | Wisdom Group of Education (WGE)",
     description:
       "ADMISSION OPEN 2026–27 in India's Best Private Universities. Visit WGE at R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
     images: [`${SITE_CONFIG.domain}/og-wge-jaipur.png`],
@@ -65,6 +75,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   other: {
     "geo.region": "IN-RJ",
@@ -78,18 +94,32 @@ const structuredData = {
     {
       "@type": ["EducationalOrganization", "LocalBusiness"],
       "@id": `${SITE_CONFIG.domain}/#organization`,
-      name: SITE_CONFIG.name,
-      alternateName: SITE_CONFIG.alternateName,
+      name: SITE_CONFIG.brandTitle,
+      alternateName: [
+        "Wisdom Jaipur",
+        "WGE",
+        "WGE Jaipur",
+        SITE_CONFIG.name,
+        "Wisdom Group of Education Jaipur",
+      ],
       url: `${SITE_CONFIG.domain}/`,
-      logo: `${SITE_CONFIG.domain}/images/wge-logo.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_CONFIG.domain}/images/wge-logo.png`,
+        width: 512,
+        height: 512,
+      },
       image: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
       slogan: SITE_CONFIG.tagline,
       description:
-        "Offline regular degree courses admission and career counseling consultancy in Jagatpura, Jaipur offering Admission Guidance, College Counseling, Scholarship Guidance, and Internship & Placement Support across 27 UG, PG, Diploma, and Ph.D courses in India's best private universities.",
+        "Wisdom Group of Education (Wisdom Jaipur / WGE) is an offline regular degree admission and career counseling consultancy at R-Tech Mall, Jagatpura, Jaipur offering College Counseling, Easy Loan Process, Free Campus Tour, and Internship & Placement Support.",
       telephone: SITE_CONFIG.schemaPhone,
+      email: SITE_CONFIG.email,
+      hasMap: SITE_CONFIG.mapsUrl,
       contactPoint: {
         "@type": "ContactPoint",
         telephone: SITE_CONFIG.schemaPhone,
+        email: SITE_CONFIG.email,
         contactType: "admissions",
         areaServed: "IN",
         availableLanguage: ["en", "hi"],
@@ -117,13 +147,17 @@ const structuredData = {
         { "@type": "City", name: "Udaipur" },
         { "@type": "City", name: "Jodhpur" },
       ],
-      sameAs: [`https://wa.me/${SITE_CONFIG.whatsappNumber}`],
+      sameAs: [
+        SITE_CONFIG.instagramUrl,
+        `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_CONFIG.domain}/#website`,
       url: `${SITE_CONFIG.domain}/`,
-      name: SITE_CONFIG.name,
+      name: SITE_CONFIG.brandTitle,
+      alternateName: ["Wisdom Jaipur", "WGE", "WGE Jaipur"],
       inLanguage: "en-IN",
       publisher: {
         "@id": `${SITE_CONFIG.domain}/#organization`,
@@ -169,7 +203,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="en" className={poppins.variable}>
       <head>
         <script
           type="application/ld+json"

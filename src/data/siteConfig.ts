@@ -17,6 +17,9 @@ export const SITE_CONFIG = {
   phoneHref: "tel:+919119141611",
   schemaPhone: "+91-9119141611",
   whatsappNumber: "919119141611",
+  email: "wisdomgroupofeducation1@gmail.com",
+  emailHref: "mailto:wisdomgroupofeducation1@gmail.com",
+  instagramUrl: "https://www.instagram.com/wisdomgroupofeducation1/",
   address: "BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur",
   streetAddress: "BK 29-30, Third Floor, R-Tech Mall, Jagatpura",
   city: "Jaipur",
@@ -60,29 +63,25 @@ export const CORE_SERVICES: CoreService[] = [
     id: "easy-loan-process",
     title: "Easy Loan Process",
     highlight: "Education Loan Help",
-    description:
-      "Step-by-step assistance with education loan documentation, bank coordination, and fee-payment timelines for regular degrees.",
+    description: "Bank coordination and paperwork for education loans.",
   },
   {
     id: "college-counseling",
     title: "College Counseling",
     highlight: "1-on-1 Comparison",
-    description:
-      "Unbiased comparison of campuses, curricula, hostel facilities, and ROI for full-time regular courses.",
+    description: "Compare top campuses, hostels, fees, and ROI.",
   },
   {
     id: "free-campus-tour",
     title: "Free Campus Tour",
     highlight: "Guided Visits",
-    description:
-      "Complimentary guided visits to shortlisted private university campuses to inspect classrooms, labs, and hostels firsthand.",
+    description: "Guided visits to inspect shortlisted Jaipur campuses.",
   },
   {
     id: "internship-placement",
     title: "Internship & Placement Support",
     highlight: "Career Readiness",
-    description:
-      "Industry exposure, resume workshops, and placement cell coordination throughout your degree.",
+    description: "Industry internships and placement cell readiness.",
   },
 ];
 
@@ -96,26 +95,22 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     stepNumber: "01",
     title: "Free 1-on-1 Counseling",
-    description:
-      "Visit our office at R-Tech Mall, Jagatpura or connect over call/WhatsApp to discuss your 12th/UG marks, career goals, and budget.",
+    description: "1-on-1 guidance at Jagatpura office or WhatsApp.",
   },
   {
     stepNumber: "02",
-    title: "Course & University Shortlisting",
-    description:
-      "Compare verified UGC, AICTE, PCI, and BCI-approved private universities across India on fees, campus life, and placements.",
+    title: "University Shortlisting",
+    description: "Compare approved campuses on fees and placements.",
   },
   {
     stepNumber: "03",
-    title: "Scholarship & Direct Admission",
-    description:
-      "Apply for maximum merit/category scholarships and complete hassle-free documentation with dedicated counselor support.",
+    title: "Scholarship & Admission",
+    description: "Maximize merit waivers with smooth admission filing.",
   },
   {
     stepNumber: "04",
-    title: "Internship & Placement Support",
-    description:
-      "Receive ongoing internship connections and placement preparation guidance throughout your degree.",
+    title: "Internship & Placement",
+    description: "Ongoing internship and career placement guidance.",
   },
 ];
 

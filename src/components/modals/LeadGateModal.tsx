@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   Award,
   CheckCircle2,
   Gift,
   GraduationCap,
+  Lock,
   MapPin,
   MessageCircle,
   Phone,
@@ -29,6 +31,10 @@ export type LeadGateContext =
       serviceTitle: string;
     }
   | {
+      kind: "navigate";
+      targetUrl: string;
+    }
+  | {
       kind: "counseling";
     }
   | {
@@ -50,6 +56,8 @@ function LeadGateModalDialog({
   isUnlocked: boolean;
   onClose: () => void;
 }) {
+  const router = useRouter();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -76,6 +84,7 @@ function LeadGateModalDialog({
       : undefined;
 
   const isReferral = gateContext.kind === "referral";
+  const isNavigate = gateContext.kind === "navigate";
 
   const leadType: LeadType = isReferral ? "referral" : "counseling";
   const sourceSection: SourceSection = isReferral
@@ -87,35 +96,43 @@ function LeadGateModalDialog({
       ? `REGULAR COURSE • ${gateContext.courseName}`
       : gateContext.kind === "service"
         ? `FREE WGE DESK • ${gateContext.serviceTitle.toUpperCase()}`
-        : isReferral
-          ? "REFER & EARN INCENTIVES"
-          : "FREE 1-ON-1 COUNSELING • 2026–27";
+        : isNavigate
+          ? "STUDENT VERIFICATION REQUIRED"
+          : isReferral
+            ? "REFER & EARN INCENTIVES"
+            : "FREE 1-ON-1 COUNSELING • 2026–27";
 
   const title =
     gateContext.kind === "course"
       ? `Unlock Fee Structure, Universities & Scholarship for ${gateContext.courseName}`
       : gateContext.kind === "service"
         ? `Access Free ${gateContext.serviceTitle} — R-Tech Mall, Jagatpura Desk`
-        : isReferral
-          ? "Refer Students & Earn Attractive Incentives"
-          : "Compare Universities & Check 2026–27 Eligibility";
+        : isNavigate
+          ? "Login / Verify Details to Access All Courses"
+          : isReferral
+            ? "Refer Students & Earn Attractive Incentives"
+            : "Compare Universities & Check 2026–27 Eligibility";
 
   const subtitle =
     gateContext.kind === "course"
       ? `Enter your details once to unlock university comparisons, fee breakdowns, and merit scholarships for ${gateContext.courseName}.`
       : gateContext.kind === "service"
         ? `Submit your details to access ${gateContext.serviceTitle} directly with our R-Tech Mall, Jagatpura counselors.`
-        : isReferral
-          ? "Submit your contact details and the student's preferred regular course."
-          : "Get unbiased regular university comparisons, eligibility checks, and scholarship guidance in Jaipur.";
+        : isNavigate
+          ? "Enter your name, WhatsApp number, preferred course, and city once to unlock our complete courses directory."
+          : isReferral
+            ? "Submit your contact details and the student's preferred regular course."
+            : "Get unbiased regular university comparisons, eligibility checks, and scholarship guidance in Jaipur.";
 
   const Icon = isReferral
     ? Gift
-    : gateContext.kind === "course"
-      ? Award
-      : gateContext.kind === "service"
-        ? ShieldCheck
-        : GraduationCap;
+    : isNavigate
+      ? Lock
+      : gateContext.kind === "course"
+        ? Award
+        : gateContext.kind === "service"
+          ? ShieldCheck
+          : GraduationCap;
 
   const unlockedWhatsAppUrl =
     gateContext.kind === "course"
@@ -130,7 +147,7 @@ function LeadGateModalDialog({
             "Hello WGE Team, I would like 2026-27 regular college admission counseling."
           );
 
-  const showUnlockedView = isUnlocked && !isReferral;
+  const showUnlockedView = isUnlocked && !isReferral && !isNavigate;
 
   return (
     <div
@@ -154,7 +171,7 @@ function LeadGateModalDialog({
         </button>
 
         <div className="pr-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0F1E4A]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0D1F4F]">
             {showUnlockedView ? (
               <Unlock className="h-3.5 w-3.5 text-emerald-700" />
             ) : (
@@ -172,7 +189,7 @@ function LeadGateModalDialog({
                 ? `${gateContext.courseName} — Unlocked Counseling & Eligibility Guide`
                 : gateContext.kind === "service"
                   ? `${gateContext.serviceTitle} — Jagatpura Desk Access`
-                  : "Free 1-on-1 Counseling Desk Unlocked"
+                  : "Request Submitted — Counseling Desk Unlocked"
               : title}
           </h3>
 
@@ -191,12 +208,11 @@ function LeadGateModalDialog({
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                   <div className="space-y-1">
                     <p className="font-bold">
-                      Session Access Unlocked — No Form Needed Again
+                      Thank You! Your Request is Confirmed
                     </p>
                     <p className="text-xs leading-relaxed text-[#475569]">
-                      Your details are already registered for this session.
-                      Someone from our team will contact you soon, or connect
-                      directly below.
+                      Someone from our team will contact you soon. All regular
+                      course &amp; desk options are unlocked for this session.
                     </p>
                   </div>
                 </div>
@@ -208,7 +224,7 @@ function LeadGateModalDialog({
                     <span className="font-editorial text-base font-extrabold text-[#0F172A]">
                       {courseObj.name} — {courseObj.fullTitle}
                     </span>
-                    <span className="rounded-full bg-[#0F1E4A] px-2.5 py-0.5 text-[11px] font-bold text-[#F5B700]">
+                    <span className="rounded-full bg-[#0D1F4F] px-2.5 py-0.5 text-[11px] font-bold text-[#F5B700]">
                       {courseObj.level} • {courseObj.duration}
                     </span>
                   </div>
@@ -238,12 +254,12 @@ function LeadGateModalDialog({
               {serviceObj && (
                 <div className="space-y-2 rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] p-4 text-sm">
                   <p className="font-editorial text-base font-extrabold text-[#0F172A]">
-                    {serviceObj.title} ({serviceObj.highlight})
+                    {serviceObj.title}
                   </p>
                   <p className="text-xs leading-relaxed text-[#475569]">
                     {serviceObj.description}
                   </p>
-                  <p className="flex items-start gap-1.5 pt-1 text-xs font-semibold text-[#0F1E4A]">
+                  <p className="flex items-start gap-1.5 pt-1 text-xs font-semibold text-[#0D1F4F]">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8102E]" />
                     <span>Office: {SITE_CONFIG.address}</span>
                   </p>
@@ -258,7 +274,7 @@ function LeadGateModalDialog({
                   <p>Office: {SITE_CONFIG.address}</p>
                   <p>
                     100% Free 1-on-1 university shortlisting, scholarship
-                    assessment, and regular admission support across 27 courses.
+                    assessment, and regular admission support.
                   </p>
                 </div>
               )}
@@ -266,7 +282,7 @@ function LeadGateModalDialog({
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="tabular-nums inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0F1E4A] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#091332]"
+                  className="tabular-nums inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0D1F4F] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#091332]"
                 >
                   <Phone className="h-4 w-4 text-[#F5B700]" />
                   Call {SITE_CONFIG.phoneDisplay}
@@ -306,14 +322,22 @@ function LeadGateModalDialog({
               showCityField={!isReferral}
               compact
               onCloseModal={onClose}
+              onSubmitted={() => {
+                if (isNavigate) {
+                  onClose();
+                  router.push(gateContext.targetUrl);
+                }
+              }}
               submitLabel={
                 isReferral
                   ? "Submit Student Referral"
-                  : gateContext.kind === "course"
-                    ? `Unlock ${gateContext.courseName} Fees & Scholarship`
-                    : gateContext.kind === "service"
-                      ? `Access Free ${gateContext.serviceTitle}`
-                      : "Unlock University Comparison & Eligibility"
+                  : isNavigate
+                    ? "Verify & Access All Courses"
+                    : gateContext.kind === "course"
+                      ? `Unlock ${gateContext.courseName} Fees & Scholarship`
+                      : gateContext.kind === "service"
+                        ? `Access Free ${gateContext.serviceTitle}`
+                        : "Unlock University Comparison & Eligibility"
               }
             />
           )}
@@ -335,7 +359,9 @@ export default function LeadGateModal({
       ? gateContext.courseName
       : gateContext.kind === "service"
         ? gateContext.serviceId
-        : gateContext.kind;
+        : gateContext.kind === "navigate"
+          ? gateContext.targetUrl
+          : gateContext.kind;
 
   return (
     <LeadGateModalDialog

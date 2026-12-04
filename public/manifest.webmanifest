@@ -1,0 +1,21 @@
+{
+  "name": "Wisdom Group of Education (WGE)",
+  "short_name": "Wisdom Jaipur",
+  "description": "Offline regular college admission and career counseling consultancy in Jagatpura, Jaipur.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0D1F4F",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/wge-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
