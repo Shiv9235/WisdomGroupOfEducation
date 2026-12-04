@@ -111,7 +111,7 @@ export default function Footer({
             <h3 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#F5B700]">
               UG &amp; Professional Courses
             </h3>
-            <ul className="mt-4 grid grid-cols-4 gap-1.5 text-xs sm:grid-cols-2 sm:gap-2 sm:text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
               {UG_JUMP_LINKS.map((course) => (
                 <li key={course}>
                   <button
@@ -131,7 +131,7 @@ export default function Footer({
             <h3 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#F5B700]">
               PG, Diploma &amp; Ph.D
             </h3>
-            <ul className="mt-4 grid grid-cols-4 gap-1.5 text-xs sm:grid-cols-2 sm:gap-2 sm:text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
               {PG_JUMP_LINKS.map((course) => (
                 <li key={course}>
                   <button
@@ -181,9 +181,9 @@ export default function Footer({
         {/* Crawl-friendly Sitelinks Bar matching Google Search Hierarchy */}
         <nav
           aria-label="Wisdom Group of Education Quick Links"
-          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-white/15 py-4 text-xs font-semibold text-slate-200 sm:justify-between"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-white/15 py-4 text-sm font-semibold text-slate-200 sm:justify-between"
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5B700]">
+          <span className="text-sm font-bold uppercase tracking-wider text-[#F5B700]">
             Wisdom Jaipur • Wisdom Education
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
@@ -203,7 +203,7 @@ export default function Footer({
           </div>
         </nav>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-slate-300 sm:flex-row sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-sm text-slate-300 sm:flex-row sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
             reserved.

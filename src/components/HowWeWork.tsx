@@ -7,14 +7,9 @@ export default function HowWeWork() {
       className="scroll-mt-20 bg-[#FAF7F2] py-12 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
-            How It Works
-          </h2>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#D99B00] md:hidden">
-            Swipe →
-          </span>
-        </div>
+        <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+          How It Works
+        </h2>
 
         <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-8 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-4">
           {PROCESS_STEPS.map((step) => (

@@ -35,24 +35,22 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-40 shadow-md">
       {/* Tier 1: Top Address & Phone Strip */}
-      <div className="border-b border-white/10 bg-[#081438] px-4 py-2 text-xs text-slate-200 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#F5B700] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#091332]">
+      <div className="border-b border-white/10 bg-[#081438] px-3 py-1 text-xs text-slate-200 sm:px-6 sm:py-1.5 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="hidden items-center gap-1 rounded-md bg-[#F5B700] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#091332] sm:inline-flex">
               ADMISSIONS 2026–27
             </span>
-            <span className="hidden items-center gap-1.5 text-xs font-medium text-slate-200 sm:inline-flex">
-              <MapPin className="h-3.5 w-3.5 text-[#F5B700]" />
-              {SITE_CONFIG.address}
-            </span>
-            <span className="text-[11px] font-medium text-slate-200 sm:hidden">
-              R-Tech Mall, Jagatpura, Jaipur
+            <span className="inline-flex items-center gap-1 truncate text-xs font-medium text-slate-200 sm:text-sm">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F5B700]" />
+              <span className="hidden sm:inline">{SITE_CONFIG.address}</span>
+              <span className="truncate sm:hidden">R-Tech Mall, Jagatpura</span>
             </span>
           </div>
 
           <a
             href={SITE_CONFIG.phoneHref}
-            className="tabular-nums inline-flex items-center gap-1.5 font-bold text-white transition hover:text-[#F5B700]"
+            className="tabular-nums inline-flex shrink-0 items-center gap-1 text-xs font-bold text-white transition hover:text-[#F5B700] sm:text-sm"
           >
             <Phone className="h-3.5 w-3.5 text-[#F5B700]" />
             <span>{SITE_CONFIG.phoneDisplay}</span>
@@ -61,23 +59,23 @@ export default function Navbar({
       </div>
 
       {/* Tier 2: Main Deep Navy Navbar */}
-      <div className="bg-[#0D1F4F] px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <div className="bg-[#0D1F4F] px-3 py-2 sm:px-6 sm:py-3.5 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
-            className="flex min-h-[48px] items-center gap-3 focus:outline-none"
+            className="flex min-w-0 items-center gap-2.5 focus:outline-none sm:min-h-[48px] sm:gap-3"
           >
-            <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] shadow-sm ring-2 ring-[#F5B700]/70 sm:h-13 sm:w-13">
+            <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] shadow-sm ring-2 ring-[#F5B700]/70 sm:h-12 sm:w-12">
               <Image
                 src="/images/wge-logo.png"
                 alt="Wisdom Group of Education Logo"
-                width={52}
-                height={52}
+                width={48}
+                height={48}
                 priority
                 className="h-full w-full scale-105 object-cover"
               />
             </span>
-            <span className="font-editorial text-lg font-extrabold tracking-tight text-white sm:text-xl lg:text-2xl">
+            <span className="truncate font-editorial text-sm font-extrabold leading-tight tracking-tight text-white sm:text-xl lg:text-2xl">
               {SITE_CONFIG.brandTitle}
             </span>
           </Link>
@@ -110,7 +108,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenCounseling}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2.5 text-xs font-extrabold text-[#091332] shadow-sm transition hover:bg-[#D99B00] sm:px-5 sm:text-sm"
+            className="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#F5B700] px-3 py-1.5 text-xs font-extrabold text-[#091332] shadow-sm transition hover:bg-[#D99B00] sm:min-h-[44px] sm:px-5 sm:text-sm"
           >
             Free Counselling
           </button>
@@ -118,7 +116,7 @@ export default function Navbar({
       </div>
 
       {/* Tier 3: Gold Announcement Marquee Strip */}
-      <div className="overflow-hidden border-t border-[#D99B00]/40 bg-[#F5B700] py-2 text-xs font-bold text-[#091332] select-none sm:text-sm">
+      <div className="overflow-hidden border-t border-[#D99B00]/40 bg-[#F5B700] py-1 text-xs font-bold text-[#091332] select-none sm:py-2 sm:text-sm">
         <div className="animate-marquee hover:[animation-play-state:paused]">
           {tickerLoop.map((item, idx) => (
             <span

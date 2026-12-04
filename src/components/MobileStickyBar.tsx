@@ -10,7 +10,7 @@ export default function MobileStickyBar() {
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
         <a
           href={SITE_CONFIG.phoneHref}
-          className="tabular-nums inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#0F1E4A]/25 bg-white px-3 text-xs font-bold text-[#0F1E4A]"
+          className="tabular-nums inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#0F1E4A]/25 bg-white px-3 text-sm font-bold text-[#0F1E4A]"
         >
           <Phone className="h-4 w-4 text-[#D99B00]" />
           <span>Call {SITE_CONFIG.phoneDisplay}</span>
@@ -18,7 +18,7 @@ export default function MobileStickyBar() {
 
         <Link
           href="/#hero-form"
-          className="inline-flex min-h-[46px] items-center justify-center gap-1 rounded-xl bg-[#F5B700] px-3 text-xs font-extrabold text-[#091332]"
+          className="inline-flex min-h-[46px] items-center justify-center gap-1 rounded-xl bg-[#F5B700] px-3 text-sm font-extrabold text-[#091332]"
         >
           <span>Free Counseling</span>
           <ArrowUpRight className="h-4 w-4" />

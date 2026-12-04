@@ -196,7 +196,7 @@ export default function LeadCaptureForm({
           <div>
             <label
               htmlFor={`${sourceSection}-referrer-name`}
-              className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+              className={`mb-1 block text-sm font-bold ${labelTextClass}`}
             >
               Your Name <span className="text-[#C8102E]">*</span>
             </label>
@@ -210,7 +210,7 @@ export default function LeadCaptureForm({
               className={`${baseInputClass} ${getBorderClass(fieldErrors.referrer_name)}`}
             />
             {fieldErrors.referrer_name && (
-              <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+              <p className="mt-1 text-sm font-semibold text-[#C8102E]">
                 {fieldErrors.referrer_name}
               </p>
             )}
@@ -219,7 +219,7 @@ export default function LeadCaptureForm({
           <div>
             <label
               htmlFor={`${sourceSection}-referrer-phone`}
-              className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+              className={`mb-1 block text-sm font-bold ${labelTextClass}`}
             >
               Your WhatsApp / Mobile <span className="text-[#C8102E]">*</span>
             </label>
@@ -241,7 +241,7 @@ export default function LeadCaptureForm({
               />
             </div>
             {fieldErrors.referrer_phone && (
-              <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+              <p className="mt-1 text-sm font-semibold text-[#C8102E]">
                 {fieldErrors.referrer_phone}
               </p>
             )}
@@ -257,7 +257,7 @@ export default function LeadCaptureForm({
         <div>
           <label
             htmlFor={`${sourceSection}-full-name`}
-            className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+            className={`mb-1 block text-sm font-bold ${labelTextClass}`}
           >
             {isReferral ? "Student's Full Name" : "Full Name"}{" "}
             <span className="text-[#C8102E]">*</span>
@@ -274,7 +274,7 @@ export default function LeadCaptureForm({
             className={`${baseInputClass} ${getBorderClass(fieldErrors.full_name)}`}
           />
           {fieldErrors.full_name && (
-            <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+            <p className="mt-1 text-sm font-semibold text-[#C8102E]">
               {fieldErrors.full_name}
             </p>
           )}
@@ -283,7 +283,7 @@ export default function LeadCaptureForm({
         <div>
           <label
             htmlFor={`${sourceSection}-phone`}
-            className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+            className={`mb-1 block text-sm font-bold ${labelTextClass}`}
           >
             {isReferral ? "Student's Mobile Number" : "WhatsApp / Mobile Number"}{" "}
             <span className="text-[#C8102E]">*</span>
@@ -306,7 +306,7 @@ export default function LeadCaptureForm({
             />
           </div>
           {fieldErrors.phone_number && (
-            <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+            <p className="mt-1 text-sm font-semibold text-[#C8102E]">
               {fieldErrors.phone_number}
             </p>
           )}
@@ -325,7 +325,7 @@ export default function LeadCaptureForm({
             <div>
               <label
                 htmlFor={`${sourceSection}-course`}
-                className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+                className={`mb-1 block text-sm font-bold ${labelTextClass}`}
               >
                 {isReferral
                   ? "Course Student Wants to Join"
@@ -354,7 +354,7 @@ export default function LeadCaptureForm({
                 ))}
               </select>
               {fieldErrors.course_interest && (
-                <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+                <p className="mt-1 text-sm font-semibold text-[#C8102E]">
                   {fieldErrors.course_interest}
                 </p>
               )}
@@ -365,7 +365,7 @@ export default function LeadCaptureForm({
             <div>
               <label
                 htmlFor={`${sourceSection}-city`}
-                className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+                className={`mb-1 block text-sm font-bold ${labelTextClass}`}
               >
                 City / Area <span className="text-[#C8102E]">*</span>
               </label>
@@ -379,7 +379,7 @@ export default function LeadCaptureForm({
                 className={`${baseInputClass} ${getBorderClass(fieldErrors.city_area)}`}
               />
               {fieldErrors.city_area && (
-                <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+                <p className="mt-1 text-sm font-semibold text-[#C8102E]">
                   {fieldErrors.city_area}
                 </p>
               )}
@@ -392,7 +392,7 @@ export default function LeadCaptureForm({
         <div>
           <label
             htmlFor={`${sourceSection}-message`}
-            className={`mb-1 block text-xs font-bold uppercase tracking-wide ${labelTextClass}`}
+            className={`mb-1 block text-sm font-bold ${labelTextClass}`}
           >
             {messageLabel}
           </label>

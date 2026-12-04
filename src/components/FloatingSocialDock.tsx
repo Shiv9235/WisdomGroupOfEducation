@@ -14,7 +14,7 @@ export default function FloatingSocialDock() {
   return (
     <aside
       aria-label="Quick Contact Channels"
-      className="fixed bottom-20 right-3 z-30 flex flex-col gap-2.5 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2"
+      className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2.5 md:flex"
     >
       {/* WhatsApp */}
       <a
