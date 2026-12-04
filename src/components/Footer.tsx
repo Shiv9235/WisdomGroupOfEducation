@@ -3,11 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/siteConfig";
+import { buildWhatsAppUrl, SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 
 interface FooterProps {
   onSelectCourse: (courseName: string) => void;
   onOpenFooterCounseling: () => void;
+  onNavigatePage?: (targetUrl: string) => void;
+  isUnlocked?: boolean;
 }
 
 const UG_JUMP_LINKS = [
@@ -35,10 +37,22 @@ const PG_JUMP_LINKS = [
 export default function Footer({
   onSelectCourse,
   onOpenFooterCounseling,
+  onNavigatePage,
+  isUnlocked = false,
 }: FooterProps) {
   const whatsappFooterUrl = buildWhatsAppUrl(
     "Hello WGE Counselor, I am visiting wisdomjaipur.com and need 2026-27 regular admission guidance."
   );
+
+  function handleSitelinkClick(
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) {
+    if (!isUnlocked && onNavigatePage) {
+      e.preventDefault();
+      onNavigatePage(href);
+    }
+  }
 
   return (
     <footer className="border-t-2 border-[#D99B00]/60 bg-[#0D1F4F] pb-20 pt-12 text-slate-200 sm:pt-14 md:pb-12">
@@ -69,7 +83,7 @@ export default function Footer({
             <div className="space-y-2.5 text-sm">
               <p className="flex items-start gap-2 text-slate-200">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F5B700]" />
-                <span>{SITE_CONFIG.address}</span>
+                <span>{SITE_CONFIG.addressWithPin}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-[#F5B700]" />
@@ -163,6 +177,31 @@ export default function Footer({
             </a>
           </div>
         </div>
+
+        {/* Crawl-friendly Sitelinks Bar matching Google Search Hierarchy */}
+        <nav
+          aria-label="Wisdom Group of Education Quick Links"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-white/15 py-4 text-xs font-semibold text-slate-200 sm:justify-between"
+        >
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5B700]">
+            Wisdom Jaipur • Wisdom Education
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/" className="transition hover:text-[#F5B700]">
+              Home
+            </Link>
+            {SITE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleSitelinkClick(e, item.href)}
+                className="transition hover:text-[#F5B700]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-slate-300 sm:flex-row sm:text-left">
           <p>

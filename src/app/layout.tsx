@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { COURSES } from "@/data/courses";
 import { FAQS } from "@/data/faqs";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -20,15 +20,22 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
-  title: "Wisdom Jaipur | Wisdom Group of Education (WGE)",
+  title: {
+    default: "Wisdom Group of Education | Wisdom Jaipur",
+    template: "%s | Wisdom Group of Education (Wisdom Jaipur)",
+  },
   description:
-    "Wisdom Group of Education (WGE) Jaipur offers regular college admissions, free counseling & scholarships at R-Tech Mall, Jagatpura. Call +91 9119141611.",
+    "Wisdom Education & Wisdom Group of Education Jaipur (Wisdom Jaipur / WGE) offers regular college admissions, free 1-on-1 counseling & scholarships in Jagatpura.",
   applicationName: SITE_CONFIG.brandTitle,
   keywords: [
     "Wisdom Jaipur",
+    "Wisdom Group",
+    "Wisdom Education",
     "Wisdom Group of Education",
+    "Wisdom Group of Education Jaipur",
+    "Wisdom Education Jaipur",
+    "Wisdom Jagatpura",
     "WGE Jaipur",
-    "Wisdom Group of Education Jagatpura",
     "regular college admission Jaipur",
     "college admission consultancy Jagatpura Jaipur",
     "R-Tech Mall Jagatpura admission counseling",
@@ -53,9 +60,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     siteName: SITE_CONFIG.brandTitle,
     url: `${SITE_CONFIG.domain}/`,
-    title: "Wisdom Jaipur | Wisdom Group of Education (WGE)",
+    title: "Wisdom Group of Education | Wisdom Jaipur (WGE)",
     description:
-      "ADMISSION OPEN 2026–27 in India's Best Private Universities. Free 1-on-1 counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura, Jaipur.",
+      "Wisdom Education & Wisdom Group of Education Jaipur (WGE) — ADMISSION OPEN 2026–27 in India's Best Private Universities. Free counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura.",
     images: [
       {
         url: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
@@ -67,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wisdom Jaipur | Wisdom Group of Education (WGE)",
+    title: "Wisdom Group of Education | Wisdom Jaipur (WGE)",
     description:
-      "ADMISSION OPEN 2026–27 in India's Best Private Universities. Visit WGE at R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
+      "Wisdom Education & Wisdom Group Jaipur — ADMISSION OPEN 2026–27 in India's Best Private Universities. Visit R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
     images: [`${SITE_CONFIG.domain}/og-wge-jaipur.png`],
   },
   robots: {
@@ -97,10 +104,13 @@ const structuredData = {
       name: SITE_CONFIG.brandTitle,
       alternateName: [
         "Wisdom Jaipur",
-        "WGE",
-        "WGE Jaipur",
+        "Wisdom Group",
+        "Wisdom Education",
+        "Wisdom Education Jaipur",
         SITE_CONFIG.name,
         "Wisdom Group of Education Jaipur",
+        "WGE",
+        "WGE Jaipur",
       ],
       url: `${SITE_CONFIG.domain}/`,
       logo: {
@@ -111,11 +121,21 @@ const structuredData = {
       },
       image: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
       slogan: SITE_CONFIG.tagline,
+      priceRange: "Free Counseling",
       description:
-        "Wisdom Group of Education (Wisdom Jaipur / WGE) is an offline regular degree admission and career counseling consultancy at R-Tech Mall, Jagatpura, Jaipur offering College Counseling, Easy Loan Process, Free Campus Tour, and Internship & Placement Support.",
+        "Wisdom Group of Education (Wisdom Jaipur / Wisdom Education / Wisdom Group / WGE) is an offline regular degree admission and career counseling consultancy at R-Tech Mall, Jagatpura, Jaipur offering College Counseling, Easy Loan Process, Free Campus Tour, and Internship & Placement Support.",
       telephone: SITE_CONFIG.schemaPhone,
       email: SITE_CONFIG.email,
       hasMap: SITE_CONFIG.mapsUrl,
+      knowsAbout: [
+        "Wisdom Jaipur Regular College Admissions",
+        "Private University Admissions in India",
+        "Free Career Counseling",
+        "Merit Scholarship Assessment",
+        "Easy Education Loan Assistance",
+        "Free Campus Tours",
+        "Internship and Placement Support",
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         telephone: SITE_CONFIG.schemaPhone,
@@ -129,6 +149,7 @@ const structuredData = {
         streetAddress: SITE_CONFIG.streetAddress,
         addressLocality: SITE_CONFIG.city,
         addressRegion: SITE_CONFIG.region,
+        postalCode: SITE_CONFIG.postalCode,
         addressCountry: SITE_CONFIG.country,
       },
       areaServed: [
@@ -157,12 +178,24 @@ const structuredData = {
       "@id": `${SITE_CONFIG.domain}/#website`,
       url: `${SITE_CONFIG.domain}/`,
       name: SITE_CONFIG.brandTitle,
-      alternateName: ["Wisdom Jaipur", "WGE", "WGE Jaipur"],
+      alternateName: [
+        "Wisdom Jaipur",
+        "Wisdom Group",
+        "Wisdom Education",
+        "WGE",
+        "WGE Jaipur",
+      ],
       inLanguage: "en-IN",
       publisher: {
         "@id": `${SITE_CONFIG.domain}/#organization`,
       },
     },
+    ...SITE_LINKS.map((link) => ({
+      "@type": "SiteNavigationElement",
+      name: link.label,
+      description: link.description,
+      url: `${SITE_CONFIG.domain}${link.href}`,
+    })),
     {
       "@type": "ItemList",
       "@id": `${SITE_CONFIG.domain}/#courses`,

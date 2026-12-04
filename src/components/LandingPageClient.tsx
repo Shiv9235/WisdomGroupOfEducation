@@ -103,6 +103,8 @@ export default function LandingPageClient() {
       <Footer
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
+        onNavigatePage={handleNavigateCourses}
+        isUnlocked={isUnlocked}
       />
 
       <MobileStickyBar />

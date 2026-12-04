@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Lock, Search, X } from "lucide-react";
+import { ArrowLeft, Search, X } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
 import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
-import LeadCaptureForm from "@/components/LeadCaptureForm";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import Navbar from "@/components/Navbar";
+import { MandatoryGateDialog } from "@/components/SubpageGateShell";
 import LeadGateModal, {
   LeadGateContext,
 } from "@/components/modals/LeadGateModal";
@@ -84,12 +84,18 @@ export default function CoursesDirectoryClient() {
     setGateContext({ kind: "counseling" });
   }, []);
 
+  const handleNavigatePage = useCallback((targetUrl: string) => {
+    if (isLeadSubmittedInSession()) setIsUnlocked(true);
+    setGateContext({ kind: "navigate", targetUrl });
+  }, []);
+
   const showMandatoryGate = authChecked && !isUnlocked;
 
   return (
     <>
       <Navbar
         onOpenCounseling={handleOpenCounseling}
+        onNavigateCourses={handleNavigatePage}
         isUnlocked={isUnlocked}
       />
 
@@ -210,58 +216,21 @@ export default function CoursesDirectoryClient() {
       <Footer
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
+        onNavigatePage={handleNavigatePage}
+        isUnlocked={isUnlocked}
       />
 
       <MobileStickyBar />
 
       <FloatingSocialDock />
 
-      {/* Mandatory Lead-Gate Overlay when visiting /courses directly without verifying */}
       {showMandatoryGate && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="wge-courses-gate-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081438]/85 p-4 backdrop-blur-md"
-        >
-          <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0D1F4F]">
-              <Lock className="h-3.5 w-3.5 text-[#D99B00]" />
-              STUDENT VERIFICATION REQUIRED
-            </span>
-
-            <h2
-              id="wge-courses-gate-title"
-              className="mt-3 font-editorial text-xl font-bold leading-snug text-[#0F172A]"
-            >
-              Login / Verify Details to Access Courses
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-              Enter your details once to unlock our complete regular courses
-              directory, university options, and scholarship eligibility.
-            </p>
-
-            <div className="mt-5 border-t border-[#E7E0D5] pt-4">
-              <LeadCaptureForm
-                leadType="counseling"
-                sourceSection="feature_gate_modal"
-                compact
-                submitLabel="Verify & Access Courses"
-                onSubmitted={() => setIsUnlocked(true)}
-              />
-            </div>
-
-            <div className="mt-4 text-center">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D1F4F] underline underline-offset-4 hover:text-[#D99B00]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Home
-              </Link>
-            </div>
-          </div>
-        </div>
+        <MandatoryGateDialog
+          title="Login / Verify Details to Access Courses"
+          description="Enter your details once to unlock our complete regular courses directory, university options, and scholarship eligibility."
+          submitLabel="Verify & Access Courses"
+          onUnlocked={() => setIsUnlocked(true)}
+        />
       )}
 
       <LeadGateModal

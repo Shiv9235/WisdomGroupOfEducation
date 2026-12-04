@@ -34,7 +34,7 @@ export default function OfficeTrustFaq() {
             <div className="mt-4 space-y-2.5 text-sm text-[#475569]">
               <p className="flex items-start gap-2.5 font-semibold text-[#0F172A]">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D99B00]" />
-                <span>{SITE_CONFIG.address}</span>
+                <span>{SITE_CONFIG.addressWithPin}</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#D99B00]" />

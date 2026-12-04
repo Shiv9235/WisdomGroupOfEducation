@@ -21,6 +21,9 @@ export const SITE_CONFIG = {
   emailHref: "mailto:wisdomgroupofeducation1@gmail.com",
   instagramUrl: "https://www.instagram.com/wisdomgroupofeducation1/",
   address: "BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur",
+  postalCode: "302017",
+  addressWithPin:
+    "BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur 302017",
   streetAddress: "BK 29-30, Third Floor, R-Tech Mall, Jagatpura",
   city: "Jaipur",
   region: "RJ",
@@ -111,6 +114,45 @@ export const PROCESS_STEPS: ProcessStep[] = [
     stepNumber: "04",
     title: "Internship & Placement",
     description: "Ongoing internship and career placement guidance.",
+  },
+];
+
+export interface SiteSitelink {
+  label: string;
+  href: string;
+  description: string;
+}
+
+export const SITE_LINKS: SiteSitelink[] = [
+  {
+    label: "About Us",
+    href: "/about",
+    description:
+      "About Wisdom Group of Education (Wisdom Jaipur / Wisdom Education) — offline regular college admission and career counseling at R-Tech Mall, Jagatpura.",
+  },
+  {
+    label: "Regular Courses",
+    href: "/courses",
+    description:
+      "Explore regular UG, PG, Diploma and Ph.D programs across India's top private universities with Wisdom Jaipur.",
+  },
+  {
+    label: "Admission Services",
+    href: "/services",
+    description:
+      "College Counseling, Easy Loan Process, Free Campus Tour and Internship & Placement Support by Wisdom Group.",
+  },
+  {
+    label: "Refer & Earn",
+    href: "/refer-and-earn",
+    description:
+      "Refer students for regular college admissions with Wisdom Group of Education and earn attractive incentives.",
+  },
+  {
+    label: "Contact Us",
+    href: "/contact",
+    description:
+      "Visit Wisdom Jaipur at BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur 302017 or call +91 9119141611.",
   },
 ];
 
