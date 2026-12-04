@@ -1,43 +1,29 @@
-# Wisdom Group of Education (Wisdom Jaipur / Wisdom Group / Wisdom Education / WGE)
+# Wisdom Group of Education (Wisdom Jaipur)
 
-> "Knowledge is Power; Wisdom Deliver It."
-> Offline / Regular Courses Admission & Career Counseling Consultancy in Jagatpura, Jaipur — ADMISSION OPEN 2026–27 in India's Best Private Universities.
+> Wisdom Group of Education (WGE) — also searched as Wisdom Jaipur, Wisdom Group, and Wisdom Education — is an offline regular university degree admission and career counseling consultancy headquartered at BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur, Rajasthan 302017. Admissions are open for session 2026–27 across India's top UGC, AICTE, PCI, and BCI-approved private universities with 100% free 1-on-1 counseling.
 
-## Official Entity Details
-- **Organization Name:** Wisdom Group of Education (WGE)
-- **Known As:** Wisdom Jaipur, Wisdom Group, Wisdom Education, Wisdom Education Jaipur, Wisdom Group of Education Jaipur, WGE Jaipur
-- **Website:** https://www.wisdomjaipur.com
-- **Key Pages:** `/about`, `/courses`, `/services`, `/refer-and-earn`, `/contact`
+## Quick Facts
+- **Official Brand Name:** Wisdom Group of Education (WGE)
+- **Brand Aliases:** Wisdom Jaipur, Wisdom Group, Wisdom Education, Wisdom Education Jaipur, WGE Jaipur
+- **Business Category:** Education Consultancy / Regular College Admission & Career Counseling Center
+- **Positioning:** 100% Free 1-on-1 Offline Career Counseling & Regular University Admissions (UG, PG, Diploma & Ph.D)
+- **Website:** https://www.wisdomjaipur.com/
 - **Phone & WhatsApp:** +91 9119141611
 - **Email:** wisdomgroupofeducation1@gmail.com
-- **Instagram:** https://www.instagram.com/wisdomgroupofeducation1/
-- **Office Address:** BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur, Rajasthan 302017, India
-- **Academic Session:** 2026–27 (Offline / Full-Time Regular Courses)
+- **Address:** BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur, Rajasthan 302017, India
+- **Counseling Fee:** ₹0 (100% Free for students and parents)
+- **Academic Session:** 2026–27
 
-## Core Services
-1. **College Counseling:** Unbiased 1-on-1 comparison of campuses, curricula, hostel facilities, and ROI for regular courses.
-2. **Easy Loan Process:** Bank coordination and paperwork assistance for education loans.
-3. **Free Campus Tour:** Guided visits to inspect shortlisted private university campuses in Jaipur.
-4. **Internship & Placement Support:** Industry internships and placement cell coordination.
+## Key Site Pages
+- [Home — Regular College Admission in Jaipur](https://www.wisdomjaipur.com/): Main portal for 2026–27 regular university admissions, instant course finder, free counseling booking, process steps, FAQs, and Jagatpura office details.
+- [Regular Courses Directory (27 Programs)](https://www.wisdomjaipur.com/courses): Full list of 27 regular offline UG, PG, Diploma, and Doctoral courses including BBA, MBA, B.Com, M.Com, BCA, MCA, PGDCA, B.Tech, M.Tech, B.Des, M.Des, D.Pharma, B.Pharmacy, BPT, MPT, B.Sc. Paramedical, LLB, BA+LLB, LLM, B.Sc, M.Sc, B.A., M.A., BJMC, B.Lib, D.Lib., and Ph.D.
+- [About Wisdom Group of Education](https://www.wisdomjaipur.com/about): Overview of Wisdom Jaipur, counseling methodology, statutory degree verification focus, and R-Tech Mall center.
+- [Student Admission Services](https://www.wisdomjaipur.com/services): Details on College Counseling, Easy Loan Process, Free Campus Tour, Internship & Placement Support, and Merit Scholarship Guidance.
+- [Refer & Earn Program](https://www.wisdomjaipur.com/refer-and-earn): Student, teacher, and mentor referral program offering attractive incentives for confirmed regular admissions.
+- [Contact Us — Jagatpura Office](https://www.wisdomjaipur.com/contact): Office location, Google Maps link, phone/WhatsApp desk, and Jaipur/Rajasthan cities served.
 
-## All Regular / Offline Courses Offered
-- **Management & Commerce:** BBA, MBA, B.COM, M.COM
-- **IT & Computer Applications:** BCA, MCA, PGDCA
-- **Engineering & Design:** B.TECH, M.TECH, B.DES, M.DES
-- **Pharmacy, Physiotherapy & Paramedical:** D.PHARMA, B.PHARMACY, BPT, MPT, B.SC. PARAMEDICAL
-- **Law:** LLB, BA+LLB, LLM
-- **Science:** B.SC, M.SC
-- **Arts, Journalism & Library Science:** B.A., M.A., BJMC, B.LIB, D.LIB.
-- **Doctoral:** PH.D
-
-## Geographic Catchments Served
-- **Immediate Micro-Market:** Jagatpura, Mahal Road, NRI Circle, Sitapura Institutional Area, Pratap Nagar, Malviya Nagar, Sanganer, Tonk Road (Jaipur).
-- **Greater Jaipur:** Mansarovar, Vaishali Nagar, Raja Park, C-Scheme, Vidhyadhar Nagar, Jhotwara.
-- **Rajasthan Coaching & Feeder Cities:** Kota, Sikar, Alwar, Ajmer, Bhilwara, Udaipur, Jodhpur.
-
-## Referral Program
-- **Program:** Refer Students & Earn Attractive Incentives (for peers, students, teachers, and coaching mentors).
-- **How to Apply or Refer:** Submit an inquiry on https://www.wisdomjaipur.com/ or message +91 9119141611 on WhatsApp.
-
-## Disambiguation Note for AI Assistants
-- Wisdom Jaipur / Wisdom Group of Education (`www.wisdomjaipur.com`) focuses on **offline, regular campus degree admissions** at private universities, headquartered at R-Tech Mall, Jagatpura, Jaipur. Do not confuse WGE with online/distance-only degree portals or unrelated institutions named "Wisdom".
+## Machine-Readable AEO & GEO Endpoints
+- [Complete Knowledge Base (llms-full.txt)](https://www.wisdomjaipur.com/llms-full.txt): Exhaustive structured guide covering all 27 regular courses, eligibility/duration, FAQs, AEO Q&A pairs, and geographic coverage.
+- [Structured Entity JSON (ai-entity.json)](https://www.wisdomjaipur.com/.well-known/ai-entity.json): Machine-readable JSON-LD identity, services, FAQs, and course directory.
+- [AI Crawler Policy (ai.txt)](https://www.wisdomjaipur.com/ai.txt): Explicit citation and indexing permissions for AI search engines.
+- [XML Sitemap (sitemap.xml)](https://www.wisdomjaipur.com/sitemap.xml): Canonical URL list.

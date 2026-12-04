@@ -14,7 +14,7 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html)$">
+  <FilesMatch "\.(html|json|txt|xml|webmanifest)$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(js|css|png|jpg|jpeg|svg|webp|woff2|ico)$">

@@ -1,0 +1,95 @@
+{
+  "@context": "https://schema.org",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  "@id": "https://www.wisdomjaipur.com/#organization",
+  "name": "Wisdom Group of Education",
+  "legalName": "Wisdom Group of Education",
+  "alternateName": [
+    "Wisdom Jaipur",
+    "Wisdom Group",
+    "Wisdom Education",
+    "Wisdom Education Jaipur",
+    "Wisdom Group of Education Jaipur",
+    "WGE",
+    "WGE Jaipur"
+  ],
+  "slogan": "Knowledge is Power; Wisdom Deliver It.",
+  "url": "https://www.wisdomjaipur.com/",
+  "logo": "https://www.wisdomjaipur.com/images/wge-logo.png",
+  "image": "https://www.wisdomjaipur.com/og-wge-jaipur.png",
+  "telephone": "+91-9119141611",
+  "email": "wisdomgroupofeducation1@gmail.com",
+  "priceRange": "Free Counseling",
+  "academicSession": "2026-27",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "BK 29-30, Third Floor, R-Tech Mall, Jagatpura",
+    "addressLocality": "Jaipur",
+    "addressRegion": "RJ",
+    "postalCode": "302017",
+    "addressCountry": "IN"
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=R-Tech+Mall+Jagatpura+Jaipur",
+  "sameAs": [
+    "https://www.instagram.com/wisdomgroupofeducation1/",
+    "https://wa.me/919119141611"
+  ],
+  "areaServed": [
+    "Jagatpura, Jaipur",
+    "Mahal Road, Jaipur",
+    "NRI Circle, Jaipur",
+    "Sitapura Institutional Area, Jaipur",
+    "Pratap Nagar, Jaipur",
+    "Malviya Nagar, Jaipur",
+    "Sanganer, Jaipur",
+    "Mansarovar, Jaipur",
+    "Vaishali Nagar, Jaipur",
+    "Jaipur",
+    "Kota",
+    "Sikar",
+    "Alwar",
+    "Ajmer",
+    "Bhilwara",
+    "Udaipur",
+    "Jodhpur"
+  ],
+  "services": [
+    {
+      "name": "College Counseling",
+      "description": "Unbiased 1-on-1 comparison of recognized campuses, hostel facilities, fees, and ROI for regular courses."
+    },
+    {
+      "name": "Easy Loan Process",
+      "description": "Bank coordination and paperwork assistance for student education loans."
+    },
+    {
+      "name": "Free Campus Tour",
+      "description": "Guided campus visits to inspect shortlisted private universities in Jaipur."
+    },
+    {
+      "name": "Internship & Placement Support",
+      "description": "Industry internships and placement cell readiness guidance."
+    },
+    {
+      "name": "Merit Scholarship Guidance",
+      "description": "Evaluation of 12th/graduation scores alongside merit, domicile, sports, category, and early-bird university waivers."
+    }
+  ],
+  "regularCoursesCount": 27,
+  "regularCourses": [
+    "BBA", "MBA", "B.COM", "M.COM",
+    "BCA", "MCA", "PGDCA",
+    "B.TECH", "M.TECH", "B.DES", "M.DES",
+    "D.PHARMA", "B.PHARMACY", "BPT", "MPT", "B.SC. PARAMEDICAL",
+    "LLB", "BA+LLB", "LLM",
+    "B.SC", "M.SC",
+    "B.A.", "M.A.", "BJMC", "B.LIB", "D.LIB.",
+    "PH.D"
+  ],
+  "knowledgeEndpoints": {
+    "llmsTxt": "https://www.wisdomjaipur.com/llms.txt",
+    "llmsFullTxt": "https://www.wisdomjaipur.com/llms-full.txt",
+    "aiTxt": "https://www.wisdomjaipur.com/ai.txt",
+    "sitemap": "https://www.wisdomjaipur.com/sitemap.xml"
+  }
+}

@@ -238,6 +238,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.variable}>
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs Knowledge Summary (Wisdom Group of Education)"
+          href="/llms.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Complete LLMs Knowledge Dossier (Wisdom Group of Education)"
+          href="/llms-full.txt"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
