@@ -18,7 +18,7 @@ export default function ReferralSection({
   return (
     <section
       id="referral"
-      className="scroll-mt-20 border-y border-[#D99B00]/30 bg-[#0D1F4F] py-14 text-white sm:py-20"
+      className="scroll-mt-20 border-y border-[#D99B00]/30 bg-[#111111] py-14 text-white sm:py-20"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Pitch */}
@@ -42,7 +42,7 @@ export default function ReferralSection({
             <button
               type="button"
               onClick={onOpenReferralModal}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-bold text-[#091332] transition hover:bg-[#D99B00]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#D99B00]"
             >
               Refer via Popup
             </button>
@@ -51,7 +51,7 @@ export default function ReferralSection({
               href={partnerTermsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#F5B700]/45 bg-[#081438]/60 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#F5B700] hover:text-[#091332]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#F5B700]/45 bg-[#09090B]/60 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#F5B700] hover:text-[#0A0A0A]"
             >
               <MessageCircle className="h-4 w-4 text-[#F5B700]" />
               WhatsApp Partner Desk
@@ -60,8 +60,8 @@ export default function ReferralSection({
         </div>
 
         {/* Right Referral Form Card */}
-        <div className="rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 text-[#0F172A] shadow-2xl sm:p-6 lg:col-span-6">
-          <h3 className="mb-4 font-editorial text-xl font-bold text-[#0F172A]">
+        <div className="rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 text-[#111111] shadow-2xl sm:p-6 lg:col-span-6">
+          <h3 className="mb-4 font-editorial text-xl font-bold text-[#111111]">
             Submit a Student Referral
           </h3>
 

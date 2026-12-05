@@ -9,7 +9,7 @@ export default function FloatingSocialDock() {
   );
 
   const buttonClass =
-    "flex h-11 w-11 items-center justify-center rounded-full bg-[#0D1F4F] text-[#F5B700] shadow-lg ring-2 ring-[#F5B700]/80 transition hover:scale-110 hover:bg-[#F5B700] hover:text-[#091332]";
+    "flex h-11 w-11 items-center justify-center rounded-full bg-[#111111] text-[#F5B700] shadow-lg ring-2 ring-[#F5B700]/80 transition hover:scale-110 hover:bg-[#F5B700] hover:text-[#0A0A0A]";
 
   return (
     <aside

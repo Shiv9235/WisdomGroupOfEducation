@@ -39,17 +39,17 @@ export function MandatoryGateDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="wge-subpage-gate-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#081438]/85 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/85 p-4 backdrop-blur-md"
     >
       <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0D1F4F]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
           <Lock className="h-3.5 w-3.5 text-[#D99B00]" />
           STUDENT VERIFICATION REQUIRED
         </span>
 
         <h2
           id="wge-subpage-gate-title"
-          className="mt-3 font-editorial text-xl font-bold leading-snug text-[#0F172A]"
+          className="mt-3 font-editorial text-xl font-bold leading-snug text-[#111111]"
         >
           {title}
         </h2>
@@ -70,7 +70,7 @@ export function MandatoryGateDialog({
         <div className="mt-4 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D1F4F] underline underline-offset-4 hover:text-[#D99B00]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] underline underline-offset-4 hover:text-[#D99B00]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Home

@@ -154,7 +154,7 @@ function LeadGateModalDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="wge-gate-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#091332]/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/75 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -165,13 +165,13 @@ function LeadGateModalDialog({
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#475569] transition hover:bg-[#FAF7F2] hover:text-[#091332]"
+          className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#475569] transition hover:bg-[#FAF7F2] hover:text-[#0A0A0A]"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="pr-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0D1F4F]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
             {showUnlockedView ? (
               <Unlock className="h-3.5 w-3.5 text-emerald-700" />
             ) : (
@@ -182,7 +182,7 @@ function LeadGateModalDialog({
 
           <h3
             id="wge-gate-modal-title"
-            className="mt-3 font-editorial text-xl font-bold leading-snug text-[#0F172A]"
+            className="mt-3 font-editorial text-xl font-bold leading-snug text-[#111111]"
           >
             {showUnlockedView
               ? gateContext.kind === "course"
@@ -203,7 +203,7 @@ function LeadGateModalDialog({
         <div className="mt-5 border-t border-[#E7E0D5] pt-4">
           {showUnlockedView ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 text-sm text-[#0F172A]">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 text-sm text-[#111111]">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                   <div className="space-y-1">
@@ -221,10 +221,10 @@ function LeadGateModalDialog({
               {courseObj && (
                 <div className="space-y-2.5 rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] p-4 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-editorial text-base font-extrabold text-[#0F172A]">
+                    <span className="font-editorial text-base font-extrabold text-[#111111]">
                       {courseObj.name} — {courseObj.fullTitle}
                     </span>
-                    <span className="rounded-full bg-[#0D1F4F] px-2.5 py-0.5 text-[11px] font-bold text-[#F5B700]">
+                    <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[11px] font-bold text-[#F5B700]">
                       {courseObj.level} • {courseObj.duration}
                     </span>
                   </div>
@@ -232,7 +232,7 @@ function LeadGateModalDialog({
                     <strong>Stream:</strong> {courseObj.category} (Offline /
                     Full-Time Regular Campus Mode)
                   </p>
-                  <ul className="space-y-1.5 pt-1 text-xs text-[#0F172A]">
+                  <ul className="space-y-1.5 pt-1 text-xs text-[#111111]">
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                       Compare UGC / AICTE / PCI / BCI-approved private
@@ -253,13 +253,13 @@ function LeadGateModalDialog({
 
               {serviceObj && (
                 <div className="space-y-2 rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] p-4 text-sm">
-                  <p className="font-editorial text-base font-extrabold text-[#0F172A]">
+                  <p className="font-editorial text-base font-extrabold text-[#111111]">
                     {serviceObj.title}
                   </p>
                   <p className="text-xs leading-relaxed text-[#475569]">
                     {serviceObj.description}
                   </p>
-                  <p className="flex items-start gap-1.5 pt-1 text-xs font-semibold text-[#0D1F4F]">
+                  <p className="flex items-start gap-1.5 pt-1 text-xs font-semibold text-[#111111]">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8102E]" />
                     <span>Office: {SITE_CONFIG.address}</span>
                   </p>
@@ -268,7 +268,7 @@ function LeadGateModalDialog({
 
               {!courseObj && !serviceObj && (
                 <div className="space-y-2 rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] p-4 text-xs text-[#475569]">
-                  <p className="font-bold text-[#0F172A]">
+                  <p className="font-bold text-[#111111]">
                     Direct Counseling Desk — {SITE_CONFIG.brandTitle}
                   </p>
                   <p>Office: {SITE_CONFIG.address}</p>
@@ -282,7 +282,7 @@ function LeadGateModalDialog({
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="tabular-nums inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#0D1F4F] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#091332]"
+                  className="tabular-nums inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#0A0A0A]"
                 >
                   <Phone className="h-4 w-4 text-[#F5B700]" />
                   Call {SITE_CONFIG.phoneDisplay}
@@ -302,7 +302,7 @@ function LeadGateModalDialog({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#E7E0D5] bg-white px-4 py-2.5 text-sm font-bold text-[#0F172A] transition hover:bg-[#FAF7F2]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#E7E0D5] bg-white px-4 py-2.5 text-sm font-bold text-[#111111] transition hover:bg-[#FAF7F2]"
               >
                 Close
               </button>

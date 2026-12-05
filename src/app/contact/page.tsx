@@ -45,7 +45,7 @@ export default function ContactPage() {
 
       <section className="border-t border-[#E7E0D5] bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-editorial text-xl font-bold text-[#0F172A]">
+          <h2 className="font-editorial text-xl font-bold text-[#111111]">
             Cities &amp; Neighborhoods We Counsel From
           </h2>
           <p className="mt-1.5 text-sm text-[#475569]">
@@ -57,7 +57,7 @@ export default function ContactPage() {
             {allAreas.map((area) => (
               <span
                 key={area}
-                className="rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#0D1F4F]"
+                className="rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#111111]"
               >
                 {area}
               </span>

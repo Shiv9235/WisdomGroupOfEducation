@@ -35,10 +35,10 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-40 shadow-md">
       {/* Tier 1: Top Address & Phone Strip */}
-      <div className="border-b border-white/10 bg-[#081438] px-3 py-1 text-xs text-slate-200 sm:px-6 sm:py-1.5 lg:px-8">
+      <div className="border-b border-white/10 bg-[#09090B] px-3 py-1 text-xs text-slate-200 sm:px-6 sm:py-1.5 lg:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="hidden items-center gap-1 rounded-md bg-[#F5B700] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#091332] sm:inline-flex">
+            <span className="hidden items-center gap-1 rounded-md bg-[#F5B700] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#0A0A0A] sm:inline-flex">
               ADMISSIONS 2026–27
             </span>
             <span className="inline-flex items-center gap-1 truncate text-xs font-medium text-slate-200 sm:text-sm">
@@ -59,7 +59,7 @@ export default function Navbar({
       </div>
 
       {/* Tier 2: Main Deep Navy Navbar */}
-      <div className="bg-[#0D1F4F] px-3 py-2 sm:px-6 sm:py-3.5 lg:px-8">
+      <div className="bg-[#111111] px-3 py-2 sm:px-6 sm:py-3.5 lg:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
@@ -108,7 +108,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenCounseling}
-            className="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#F5B700] px-3 py-1.5 text-xs font-extrabold text-[#091332] shadow-sm transition hover:bg-[#D99B00] sm:min-h-[44px] sm:px-5 sm:text-sm"
+            className="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#F5B700] px-3 py-1.5 text-xs font-extrabold text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] sm:min-h-[44px] sm:px-5 sm:text-sm"
           >
             Free Counselling
           </button>
@@ -116,7 +116,7 @@ export default function Navbar({
       </div>
 
       {/* Tier 3: Gold Announcement Marquee Strip */}
-      <div className="overflow-hidden border-t border-[#D99B00]/40 bg-[#F5B700] py-1 text-xs font-bold text-[#091332] select-none sm:py-2 sm:text-sm">
+      <div className="overflow-hidden border-t border-[#D99B00]/40 bg-[#F5B700] py-1 text-xs font-bold text-[#0A0A0A] select-none sm:py-2 sm:text-sm">
         <div className="animate-marquee hover:[animation-play-state:paused]">
           {tickerLoop.map((item, idx) => (
             <span
@@ -124,7 +124,7 @@ export default function Navbar({
               className="inline-flex shrink-0 items-center gap-6 whitespace-nowrap px-4"
             >
               <span>{item}</span>
-              <span aria-hidden="true" className="text-[#091332]/50">
+              <span aria-hidden="true" className="text-[#0A0A0A]/50">
                 •
               </span>
             </span>

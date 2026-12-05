@@ -65,14 +65,14 @@ export default function ServicesPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0D1F4F] text-[#F5B700]">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#111111] text-[#F5B700]">
                         <Icon className="h-6 w-6" />
                       </span>
-                      <span className="rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#0D1F4F] ring-1 ring-[#E7E0D5]">
+                      <span className="rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#111111] ring-1 ring-[#E7E0D5]">
                         {service.highlight}
                       </span>
                     </div>
-                    <h2 className="mt-4 font-editorial text-xl font-bold text-[#0F172A]">
+                    <h2 className="mt-4 font-editorial text-xl font-bold text-[#111111]">
                       {service.title}
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -93,7 +93,7 @@ export default function ServicesPage() {
                     </a>
                     <Link
                       href="/contact"
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#E7E0D5] bg-white px-4 py-2 text-xs font-bold text-[#0D1F4F] transition hover:border-[#D99B00]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#E7E0D5] bg-white px-4 py-2 text-xs font-bold text-[#111111] transition hover:border-[#D99B00]"
                     >
                       Book Office Visit
                     </Link>

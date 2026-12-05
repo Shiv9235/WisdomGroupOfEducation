@@ -55,7 +55,7 @@ export default function Footer({
   }
 
   return (
-    <footer className="border-t-2 border-[#D99B00]/60 bg-[#0D1F4F] pb-20 pt-12 text-slate-200 sm:pt-14 md:pb-12">
+    <footer className="border-t-2 border-[#D99B00]/60 bg-[#111111] pb-20 pt-12 text-slate-200 sm:pt-14 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand & NAP */}
@@ -154,7 +154,7 @@ export default function Footer({
             <button
               type="button"
               onClick={onOpenFooterCounseling}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-bold text-[#091332] transition hover:bg-[#D99B00]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#D99B00]"
             >
               Book Free Counseling
             </button>

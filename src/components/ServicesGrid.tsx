@@ -31,7 +31,7 @@ export default function ServicesGrid({
       className="scroll-mt-20 border-y border-[#E7E0D5] bg-white py-12 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+        <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
           Our Services
         </h2>
 
@@ -47,11 +47,11 @@ export default function ServicesGrid({
                 className="royal-card group flex w-[76vw] max-w-[280px] shrink-0 cursor-pointer snap-start flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[#D99B00] sm:w-auto sm:max-w-none"
               >
                 <div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF7F2] text-[#0D1F4F] ring-1 ring-[#E7E0D5]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF7F2] text-[#111111] ring-1 ring-[#E7E0D5]">
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <h3 className="mt-4 font-editorial text-lg font-bold text-[#0F172A]">
+                  <h3 className="mt-4 font-editorial text-lg font-bold text-[#111111]">
                     {service.title}
                   </h3>
 
@@ -66,7 +66,7 @@ export default function ServicesGrid({
                     e.stopPropagation();
                     onSelectService(service.id, service.title);
                   }}
-                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0D1F4F] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#F5B700] group-hover:text-[#091332]"
+                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#F5B700] group-hover:text-[#0A0A0A]"
                 >
                   <span>
                     {isUnlocked ? "View Unlocked Desk" : "Get Free Support"}

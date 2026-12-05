@@ -38,7 +38,7 @@ export default function CourseExplorer({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-editorial text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+            <h2 className="font-editorial text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
               Explore Regular Courses
             </h2>
             <p className="mt-1.5 text-sm text-[#475569] sm:text-base">
@@ -59,7 +59,7 @@ export default function CourseExplorer({
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <GraduationCap className="h-4 w-4 shrink-0 text-[#D99B00]" />
-                    <span className="font-editorial text-base font-bold text-[#0D1F4F]">
+                    <span className="font-editorial text-base font-bold text-[#111111]">
                       {course.name}
                     </span>
                   </div>
@@ -67,7 +67,7 @@ export default function CourseExplorer({
                     {course.fullTitle}
                   </p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#0D1F4F] transition group-hover:translate-x-0.5 group-hover:text-[#D99B00]" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#111111] transition group-hover:translate-x-0.5 group-hover:text-[#D99B00]" />
               </button>
             </li>
           ))}
@@ -83,7 +83,7 @@ export default function CourseExplorer({
                 onExploreAllCourses("/courses");
               }
             }}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-7 py-3 text-sm font-extrabold text-[#091332] shadow-xs transition hover:bg-[#D99B00] sm:text-base"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-7 py-3 text-sm font-extrabold text-[#0A0A0A] shadow-xs transition hover:bg-[#D99B00] sm:text-base"
           >
             <span>Explore Courses</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

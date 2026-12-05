@@ -136,7 +136,7 @@ export default function ScholarshipPopup({
       role="dialog"
       aria-modal="true"
       aria-labelledby="wge-scholarship-popup-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#091332]/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/75 p-4 backdrop-blur-xs"
       onClick={handleDismiss}
     >
       <div
@@ -147,20 +147,20 @@ export default function ScholarshipPopup({
           type="button"
           onClick={handleDismiss}
           aria-label="Close scholarship popup"
-          className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#475569] transition hover:bg-[#FAF7F2] hover:text-[#091332]"
+          className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#475569] transition hover:bg-[#FAF7F2] hover:text-[#0A0A0A]"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="pr-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#091332]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0A0A0A]">
             <Award className="h-3.5 w-3.5" />
             2026–27 MERIT SCHOLARSHIP &amp; DIRECT ADMISSION
           </span>
 
           <h3
             id="wge-scholarship-popup-title"
-            className="mt-3 font-editorial text-xl font-bold leading-snug text-[#0F172A]"
+            className="mt-3 font-editorial text-xl font-bold leading-snug text-[#111111]"
           >
             Check Your 2026–27 Merit Scholarship &amp; Fee-Waiver Eligibility
           </h3>
@@ -185,7 +185,7 @@ export default function ScholarshipPopup({
           <button
             type="button"
             onClick={handleDismiss}
-            className="min-h-[36px] text-xs font-semibold text-[#475569] underline underline-offset-4 hover:text-[#091332]"
+            className="min-h-[36px] text-xs font-semibold text-[#475569] underline underline-offset-4 hover:text-[#0A0A0A]"
           >
             No thanks, I&apos;ll explore courses first
           </button>

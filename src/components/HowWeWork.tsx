@@ -7,7 +7,7 @@ export default function HowWeWork() {
       className="scroll-mt-20 bg-[#FAF7F2] py-12 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+        <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
           How It Works
         </h2>
 
@@ -18,11 +18,11 @@ export default function HowWeWork() {
               className="royal-card flex w-[76vw] max-w-[280px] shrink-0 snap-start flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[#D99B00]/70 md:w-auto md:max-w-none"
             >
               <div>
-                <span className="tabular-nums inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D1F4F] text-sm font-bold text-[#F5B700]">
+                <span className="tabular-nums inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-sm font-bold text-[#F5B700]">
                   {step.stepNumber}
                 </span>
 
-                <h3 className="mt-4 font-editorial text-lg font-bold text-[#0F172A]">
+                <h3 className="mt-4 font-editorial text-lg font-bold text-[#111111]">
                   {step.title}
                 </h3>
 

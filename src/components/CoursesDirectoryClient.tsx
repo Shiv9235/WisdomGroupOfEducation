@@ -101,7 +101,7 @@ export default function CoursesDirectoryClient() {
 
       <main className="bg-[#FAF7F2]">
         {/* Directory Header */}
-        <section className="border-b-2 border-[#F5B700]/40 bg-[#0D1F4F] py-10 text-white sm:py-14">
+        <section className="border-b-2 border-[#F5B700]/40 bg-[#111111] py-10 text-white sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
@@ -139,14 +139,14 @@ export default function CoursesDirectoryClient() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search courses (e.g. BBA, B.Tech, BPT, Law, Ph.D)..."
-                    className="min-h-[48px] w-full rounded-xl border border-[#E7E0D5] bg-white pl-10 pr-10 text-base text-[#0F172A] shadow-xs placeholder:text-slate-400 focus:border-[#0F1E4A] focus:outline-none focus:ring-2 focus:ring-[#D99B00]/30"
+                    className="min-h-[48px] w-full rounded-xl border border-[#E7E0D5] bg-white pl-10 pr-10 text-base text-[#111111] shadow-xs placeholder:text-slate-400 focus:border-[#141414] focus:outline-none focus:ring-2 focus:ring-[#D99B00]/30"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
                       aria-label="Clear search"
-                      className="absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#475569] hover:bg-[#FAF7F2] hover:text-[#091332]"
+                      className="absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#475569] hover:bg-[#FAF7F2] hover:text-[#0A0A0A]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -170,8 +170,8 @@ export default function CoursesDirectoryClient() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition sm:min-h-[44px] sm:text-sm ${
                         isActive
-                          ? "border-[#0D1F4F] bg-[#0D1F4F] text-white shadow-sm"
-                          : "border-[#E7E0D5] bg-white text-[#0F172A] hover:border-[#D99B00]"
+                          ? "border-[#111111] bg-[#111111] text-white shadow-sm"
+                          : "border-[#E7E0D5] bg-white text-[#111111] hover:border-[#D99B00]"
                       }`}
                     >
                       {tab.label}
@@ -194,7 +194,7 @@ export default function CoursesDirectoryClient() {
               </div>
             ) : (
               <div className="mt-6 rounded-2xl border border-[#E7E0D5] bg-white p-8 text-center">
-                <p className="font-editorial text-lg font-bold text-[#0F172A]">
+                <p className="font-editorial text-lg font-bold text-[#111111]">
                   No courses matched &ldquo;{searchQuery}&rdquo;
                 </p>
                 <button
@@ -203,7 +203,7 @@ export default function CoursesDirectoryClient() {
                     setSearchQuery("");
                     setActiveTab("all");
                   }}
-                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0D1F4F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#091332]"
+                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#111111] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0A0A0A]"
                 >
                   Show All Courses
                 </button>

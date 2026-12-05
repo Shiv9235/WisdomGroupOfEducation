@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { CourseLevel, RegularCourse } from "@/data/courses";
 
 const LEVEL_STYLES: Record<CourseLevel, string> = {
-  UG: "bg-[#0D1F4F]/10 text-[#0D1F4F]",
-  PG: "bg-[#F5B700]/20 text-[#091332]",
+  UG: "bg-[#111111]/10 text-[#111111]",
+  PG: "bg-[#F5B700]/20 text-[#0A0A0A]",
   Diploma: "bg-emerald-50 text-emerald-900",
   Doctoral: "bg-[#C8102E]/10 text-[#C8102E]",
 };
@@ -28,7 +28,7 @@ export default function CourseCard({
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-editorial text-xl font-bold text-[#0F172A]">
+          <h3 className="font-editorial text-xl font-bold text-[#111111]">
             {course.name}
           </h3>
           <span
@@ -49,7 +49,7 @@ export default function CourseCard({
           e.stopPropagation();
           onSelect(course.name);
         }}
-        className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0D1F4F] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#F5B700] group-hover:text-[#091332]"
+        className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#F5B700] group-hover:text-[#0A0A0A]"
       >
         <span>
           {isUnlocked ? "View Unlocked Details" : "Check Fees & Scholarship"}

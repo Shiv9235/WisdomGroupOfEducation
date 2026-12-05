@@ -52,11 +52,11 @@ export default function AboutPage() {
       <section className="py-10 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="royal-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/20 px-3 py-1 text-xs font-bold text-[#0D1F4F]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/20 px-3 py-1 text-xs font-bold text-[#111111]">
               <Building2 className="h-3.5 w-3.5 text-[#D99B00]" />
               Wisdom Jaipur • Since 2021
             </span>
-            <h2 className="mt-3 font-editorial text-2xl font-bold text-[#0F172A]">
+            <h2 className="mt-3 font-editorial text-2xl font-bold text-[#111111]">
               &ldquo;{SITE_CONFIG.tagline}&rdquo;
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
@@ -71,7 +71,7 @@ export default function AboutPage() {
               {HIGHLIGHTS.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium text-[#0F172A]"
+                  className="flex items-start gap-2.5 text-sm font-medium text-[#111111]"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D99B00]" />
                   <span>{item}</span>
@@ -83,7 +83,7 @@ export default function AboutPage() {
           <div className="space-y-4 lg:col-span-5">
             <div className="royal-card rounded-2xl p-6">
               <Award className="h-7 w-7 text-[#D99B00]" />
-              <h3 className="mt-3 font-editorial text-lg font-bold text-[#0F172A]">
+              <h3 className="mt-3 font-editorial text-lg font-bold text-[#111111]">
                 Unbiased University Shortlisting
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
@@ -94,8 +94,8 @@ export default function AboutPage() {
             </div>
 
             <div className="royal-card rounded-2xl p-6">
-              <ShieldCheck className="h-7 w-7 text-[#0D1F4F]" />
-              <h3 className="mt-3 font-editorial text-lg font-bold text-[#0F172A]">
+              <ShieldCheck className="h-7 w-7 text-[#111111]" />
+              <h3 className="mt-3 font-editorial text-lg font-bold text-[#111111]">
                 Visit Our R-Tech Mall Counseling Center
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
@@ -107,13 +107,13 @@ export default function AboutPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#0D1F4F] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#091332]"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0A0A0A]"
                 >
                   WhatsApp Counselor
                 </a>
                 <Link
                   href="/courses"
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2 text-xs font-bold text-[#091332] transition hover:bg-[#D99B00]"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2 text-xs font-bold text-[#0A0A0A] transition hover:bg-[#D99B00]"
                 >
                   Browse All Courses
                 </Link>
