@@ -14,9 +14,11 @@ import { buildWhatsAppUrl, CORE_SERVICES, SITE_CONFIG } from "@/data/siteConfig"
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Admission Services",
+  title: {
+    absolute: "Admission & Scholarship Services | WGE Jaipur",
+  },
   description:
-    "Explore student services by Wisdom Group of Education (Wisdom Jaipur): Free College Counseling, Easy Loan Process, Free Campus Tour & Internship and Placement Support.",
+    "Get free 1-on-1 counseling, direct regular admission, merit scholarships, education loan help, and placement support with WGE Jaipur.",
   keywords: [
     "Wisdom Group services",
     "Wisdom Education Jaipur services",

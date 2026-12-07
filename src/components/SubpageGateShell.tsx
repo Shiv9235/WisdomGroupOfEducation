@@ -133,28 +133,17 @@ export default function SubpageGateShell({
     setGateContext({ kind: "counseling" });
   }, []);
 
-  const handleNavigatePage = useCallback((targetUrl: string) => {
-    if (isLeadSubmittedInSession()) setIsUnlocked(true);
-    setGateContext({ kind: "navigate", targetUrl });
-  }, []);
-
   const showMandatoryGate = authChecked && !isUnlocked;
 
   return (
     <>
-      <Navbar
-        onOpenCounseling={handleOpenCounseling}
-        onNavigateCourses={handleNavigatePage}
-        isUnlocked={isUnlocked}
-      />
+      <Navbar onOpenCounseling={handleOpenCounseling} />
 
       <main className="bg-[#FAF7F2]">{children}</main>
 
       <Footer
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
-        onNavigatePage={handleNavigatePage}
-        isUnlocked={isUnlocked}
       />
 
       <MobileStickyBar />

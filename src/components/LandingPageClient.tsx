@@ -78,11 +78,7 @@ export default function LandingPageClient() {
 
   return (
     <>
-      <Navbar
-        onOpenCounseling={handleOpenCounseling}
-        onNavigateCourses={handleNavigateCourses}
-        isUnlocked={isUnlocked}
-      />
+      <Navbar onOpenCounseling={handleOpenCounseling} />
 
       <main>
         <HeroSection onSelectCourse={handleSelectCourse} />
@@ -103,8 +99,6 @@ export default function LandingPageClient() {
       <Footer
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
-        onNavigatePage={handleNavigateCourses}
-        isUnlocked={isUnlocked}
       />
 
       <MobileStickyBar />

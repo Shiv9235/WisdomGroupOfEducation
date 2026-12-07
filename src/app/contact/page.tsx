@@ -7,9 +7,11 @@ import { SITE_CONFIG } from "@/data/siteConfig";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Jagatpura Office",
+  title: {
+    absolute: "Contact Us & Jagatpura Office | WGE Jaipur",
+  },
   description:
-    "Contact Wisdom Group of Education (Wisdom Jaipur) at BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur 302017. Call +91 9119141611 for free admission counseling.",
+    "Visit WGE Jaipur at BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur during office hours or call +91 9119141611 for admission support.",
   keywords: [
     "Wisdom Jaipur contact number",
     "Wisdom Group of Education address R-Tech Mall Jagatpura",

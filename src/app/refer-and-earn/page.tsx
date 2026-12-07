@@ -7,9 +7,11 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/siteConfig";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Refer & Earn Incentives",
+  title: {
+    absolute: "Refer & Earn | Wisdom Group of Education",
+  },
   description:
-    "Refer students for regular UG, PG, Law, Pharmacy or Engineering admissions at Wisdom Group of Education (Wisdom Jaipur) and earn attractive incentives.",
+    "Refer 12th pass-outs and graduates for regular university admissions with Wisdom Group of Education Jaipur and earn student referral rewards.",
   keywords: [
     "Wisdom Group referral program",
     "Wisdom Jaipur refer and earn",

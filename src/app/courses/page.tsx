@@ -5,9 +5,11 @@ import { SITE_CONFIG } from "@/data/siteConfig";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Regular Courses & Universities",
+  title: {
+    absolute: "27 Regular Courses | Wisdom Group of Education",
+  },
   description:
-    "Explore regular degree & diploma courses (BBA, BCA, B.Tech, B.Pharm, BPT, Law, MBA, Ph.D) with Wisdom Jaipur / Wisdom Group of Education in Jagatpura.",
+    "Explore 27 regular offline courses including BBA, MBA, BCA, MCA, B.Tech, B.Pharm, LLB, B.Sc, BA, and Ph.D via Wisdom Group of Education.",
   keywords: [
     "Wisdom Jaipur courses",
     "Wisdom Education courses",

@@ -128,31 +128,31 @@ export const SITE_LINKS: SiteSitelink[] = [
     label: "About Us",
     href: "/about",
     description:
-      "About Wisdom Group of Education (Wisdom Jaipur / Wisdom Education) — offline regular college admission and career counseling at R-Tech Mall, Jagatpura.",
+      "Learn about Wisdom Group of Education (WGE) at R-Tech Mall, Jagatpura, Jaipur and our transparent 1-on-1 regular college admission mission.",
   },
   {
-    label: "Regular Courses",
+    label: "Courses",
     href: "/courses",
     description:
-      "Explore regular UG, PG, Diploma and Ph.D programs across India's top private universities with Wisdom Jaipur.",
+      "Explore 27 regular offline courses including BBA, MBA, BCA, MCA, B.Tech, B.Pharm, LLB, B.Sc, BA, and Ph.D via Wisdom Group of Education.",
   },
   {
-    label: "Admission Services",
+    label: "Services",
     href: "/services",
     description:
-      "College Counseling, Easy Loan Process, Free Campus Tour and Internship & Placement Support by Wisdom Group.",
+      "Get free 1-on-1 counseling, direct regular admission, merit scholarships, education loan help, and placement support with WGE Jaipur.",
   },
   {
     label: "Refer & Earn",
     href: "/refer-and-earn",
     description:
-      "Refer students for regular college admissions with Wisdom Group of Education and earn attractive incentives.",
+      "Refer 12th pass-outs and graduates for regular university admissions with Wisdom Group of Education Jaipur and earn student referral rewards.",
   },
   {
     label: "Contact Us",
     href: "/contact",
     description:
-      "Visit Wisdom Jaipur at BK 29-30, Third Floor, R-Tech Mall, Jagatpura, Jaipur 302017 or call +91 9119141611.",
+      "Visit WGE Jaipur at BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur during office hours or call +91 9119141611 for admission support.",
   },
 ];
 

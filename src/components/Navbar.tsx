@@ -3,12 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 
 interface NavbarProps {
   onOpenCounseling: () => void;
-  onNavigateCourses?: (targetUrl: string) => void;
-  isUnlocked?: boolean;
 }
 
 const TICKER_ITEMS = [
@@ -18,19 +16,8 @@ const TICKER_ITEMS = [
   "Refer Students & Earn Attractive Incentives • Call +91 9119141611",
 ];
 
-export default function Navbar({
-  onOpenCounseling,
-  onNavigateCourses,
-  isUnlocked = false,
-}: NavbarProps) {
+export default function Navbar({ onOpenCounseling }: NavbarProps) {
   const tickerLoop = [...TICKER_ITEMS, ...TICKER_ITEMS];
-
-  function handleCoursesClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (!isUnlocked && onNavigateCourses) {
-      e.preventDefault();
-      onNavigateCourses("/courses");
-    }
-  }
 
   return (
     <header className="sticky top-0 z-40 shadow-md">
@@ -82,27 +69,17 @@ export default function Navbar({
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-5 lg:flex xl:gap-7"
           >
-            <Link
-              href="/"
-              className="text-sm font-semibold text-[#F5B700] transition hover:text-white"
-            >
-              Home
-            </Link>
-            <Link
-              href="/courses"
-              onClick={handleCoursesClick}
-              className="text-sm font-semibold text-slate-100 transition hover:text-[#F5B700]"
-            >
-              Courses
-            </Link>
-            <Link
-              href="/#referral"
-              className="text-sm font-semibold text-slate-100 transition hover:text-[#F5B700]"
-            >
-              Refer &amp; Earn
-            </Link>
+            {SITE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="whitespace-nowrap text-sm font-semibold text-slate-100 transition hover:text-[#F5B700]"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           <button

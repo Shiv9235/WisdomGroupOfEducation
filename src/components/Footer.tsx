@@ -8,8 +8,6 @@ import { buildWhatsAppUrl, SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 interface FooterProps {
   onSelectCourse: (courseName: string) => void;
   onOpenFooterCounseling: () => void;
-  onNavigatePage?: (targetUrl: string) => void;
-  isUnlocked?: boolean;
 }
 
 const UG_JUMP_LINKS = [
@@ -37,22 +35,10 @@ const PG_JUMP_LINKS = [
 export default function Footer({
   onSelectCourse,
   onOpenFooterCounseling,
-  onNavigatePage,
-  isUnlocked = false,
 }: FooterProps) {
   const whatsappFooterUrl = buildWhatsAppUrl(
     "Hello WGE Counselor, I am visiting wisdomjaipur.com and need 2026-27 regular admission guidance."
   );
-
-  function handleSitelinkClick(
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) {
-    if (!isUnlocked && onNavigatePage) {
-      e.preventDefault();
-      onNavigatePage(href);
-    }
-  }
 
   return (
     <footer className="border-t-2 border-[#D99B00]/60 bg-[#111111] pb-20 pt-12 text-slate-200 sm:pt-14 md:pb-12">
@@ -194,7 +180,6 @@ export default function Footer({
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={(e) => handleSitelinkClick(e, item.href)}
                 className="transition hover:text-[#F5B700]"
               >
                 {item.label}

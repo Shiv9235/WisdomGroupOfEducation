@@ -9,9 +9,11 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/siteConfig";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: {
+    absolute: "About Us | Wisdom Group of Education Jaipur",
+  },
   description:
-    "About Wisdom Group of Education (Wisdom Jaipur / Wisdom Education) — trusted offline regular degree admission & career counseling consultancy at R-Tech Mall, Jagatpura, Jaipur.",
+    "Learn about Wisdom Group of Education (WGE) at R-Tech Mall, Jagatpura, Jaipur and our transparent 1-on-1 regular college admission mission.",
   keywords: [
     "About Wisdom Jaipur",
     "Wisdom Group of Education",
