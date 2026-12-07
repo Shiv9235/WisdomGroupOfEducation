@@ -21,12 +21,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Wisdom Group of Education | Wisdom Jaipur",
-    template: "%s | Wisdom Group of Education (Wisdom Jaipur)",
+    default:
+      "Wisdom Group of Education — College Admission Consultancy in Jaipur",
+    template: "%s | Wisdom Group of Education",
   },
   description:
-    "Wisdom Education & Wisdom Group of Education Jaipur (Wisdom Jaipur / WGE) offers regular college admissions, free 1-on-1 counseling & scholarships in Jagatpura.",
-  applicationName: SITE_CONFIG.brandTitle,
+    "Wisdom Education & Wisdom Group of Education Jaipur (WGE) offers regular college admissions, free 1-on-1 counseling & scholarships in Jagatpura.",
+  applicationName: "Wisdom Group of Education",
   keywords: [
     "Wisdom Jaipur",
     "Wisdom Group",
@@ -59,9 +60,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: SITE_CONFIG.brandTitle,
+    siteName: "Wisdom Group of Education",
     url: `${SITE_CONFIG.domain}/`,
-    title: "Wisdom Group of Education | Wisdom Jaipur (WGE)",
+    title:
+      "Wisdom Group of Education — College Admission Consultancy in Jaipur",
     description:
       "Wisdom Education & Wisdom Group of Education Jaipur (WGE) — ADMISSION OPEN 2026–27 in India's Best Private Universities. Free counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura.",
     images: [
@@ -69,15 +71,16 @@ export const metadata: Metadata = {
         url: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
         width: 1200,
         height: 630,
-        alt: "Wisdom Group of Education (WGE) — Wisdom Jaipur Admission Counseling",
+        alt: "Wisdom Group of Education — College Admission Consultancy in Jaipur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wisdom Group of Education | Wisdom Jaipur (WGE)",
+    title:
+      "Wisdom Group of Education — College Admission Consultancy in Jaipur",
     description:
-      "Wisdom Education & Wisdom Group Jaipur — ADMISSION OPEN 2026–27 in India's Best Private Universities. Visit R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
+      "Wisdom Group of Education Jaipur — ADMISSION OPEN 2026–27 in India's Best Private Universities. Visit R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
     images: [`${SITE_CONFIG.domain}/og-wge-jaipur.png`],
   },
   robots: {
@@ -178,24 +181,6 @@ const structuredData = {
         SITE_CONFIG.instagramUrl,
         `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
       ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_CONFIG.domain}/#website`,
-      url: `${SITE_CONFIG.domain}/`,
-      name: "Wisdom Group of Education",
-      alternateName: [
-        "Wisdom Jaipur",
-        "WGE",
-        "WGE Jaipur",
-        "Wisdom Education Jaipur",
-        "Wisdom Admission Consultancy Jaipur",
-        "Wisdom Consultancy Jagatpura",
-      ],
-      inLanguage: "en-IN",
-      publisher: {
-        "@id": `${SITE_CONFIG.domain}/#organization`,
-      },
     },
     ...SITE_LINKS.map((link) => ({
       "@type": "SiteNavigationElement",

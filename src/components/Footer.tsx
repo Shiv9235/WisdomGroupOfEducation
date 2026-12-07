@@ -170,7 +170,7 @@ export default function Footer({
           className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-white/15 py-4 text-sm font-semibold text-slate-200 sm:justify-between"
         >
           <span className="text-sm font-bold uppercase tracking-wider text-[#F5B700]">
-            Wisdom Jaipur • Wisdom Education
+            {SITE_CONFIG.brandTitle}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/" className="transition hover:text-[#F5B700]">
@@ -190,8 +190,8 @@ export default function Footer({
 
         <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-sm text-slate-300 sm:flex-row sm:text-left">
           <p>
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {SITE_CONFIG.brandTitle}. All
+            rights reserved.
           </p>
           <a
             href={SITE_CONFIG.instagramUrl}
