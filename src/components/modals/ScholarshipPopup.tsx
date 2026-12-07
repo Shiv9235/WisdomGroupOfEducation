@@ -140,7 +140,7 @@ export default function ScholarshipPopup({
       onClick={handleDismiss}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6"
+        className="relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button

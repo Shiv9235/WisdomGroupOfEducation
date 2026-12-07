@@ -140,10 +140,10 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
         </div>
 
         {/* Hero Foreground */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
             {/* Left Column */}
-            <div className="flex flex-col justify-center space-y-3 sm:space-y-5 lg:col-span-7">
+            <div className="flex flex-col justify-center space-y-4 sm:space-y-5 lg:col-span-7">
               <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-[#09090B]/80 px-3.5 py-1.5 text-sm text-white backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-[#F5B700] animate-ping" />
                 <span className="hidden font-semibold text-slate-200 sm:inline">
@@ -155,8 +155,8 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                 </span>
               </div>
 
-              <div className="space-y-1.5 sm:space-y-2">
-                <h1 className="font-editorial text-3xl font-extrabold uppercase leading-[1.08] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[54px]">
+              <div className="space-y-2">
+                <h1 className="font-editorial text-3xl font-extrabold uppercase leading-tight tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
                   YOUR ADMISSION,
                   <span className="block text-[#F5B700]">YOUR FUTURE</span>
                 </h1>
@@ -165,21 +165,21 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                 </p>
               </div>
 
-              {/* Regular Course Finder Card (Desktop/Tablet Only) */}
-              <div className="hidden max-w-xl rounded-2xl border border-white/60 bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5 md:block">
+              {/* Regular Course Finder Widget */}
+              <div className="w-full max-w-xl rounded-2xl border border-white/60 bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5">
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111]">
                     <GraduationCap className="h-4 w-4 text-[#D99B00]" />
                     Regular Course Finder
                   </span>
-                  <span className="rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#111111]">
+                  <span className="hidden rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-bold text-[#111111] sm:inline-flex">
                     Admissions in Rajasthan &amp; India
                   </span>
                 </div>
 
                 <form
                   onSubmit={handleCourseFinderSubmit}
-                  className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
+                  className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center"
                 >
                   <div className="relative w-full sm:w-48 sm:shrink-0">
                     <select
@@ -188,7 +188,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                       onChange={(e) =>
                         handleCategoryChange(e.target.value as CourseCategory)
                       }
-                      className="min-h-[44px] w-full cursor-pointer appearance-none truncate rounded-xl border border-[#E7E0D5] bg-white pl-3 pr-8 text-xs font-semibold text-[#111111] focus:border-[#111111] focus:outline-none sm:text-sm"
+                      className="min-h-[46px] w-full cursor-pointer appearance-none truncate rounded-xl border border-[#E7E0D5] bg-white pl-3 pr-8 text-base font-semibold text-[#111111] focus:border-[#111111] focus:outline-none sm:text-sm"
                     >
                       {COURSE_CATEGORIES.map((category) => (
                         <option key={category} value={category}>
@@ -204,7 +204,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                       aria-label="Select regular course"
                       value={selectedCourse}
                       onChange={(e) => setSelectedCourse(e.target.value)}
-                      className="min-h-[44px] w-full cursor-pointer appearance-none truncate rounded-xl border border-[#E7E0D5] bg-white pl-3 pr-8 text-xs font-semibold text-[#111111] focus:border-[#111111] focus:outline-none sm:text-sm"
+                      className="min-h-[46px] w-full cursor-pointer appearance-none truncate rounded-xl border border-[#E7E0D5] bg-white pl-3 pr-8 text-base font-semibold text-[#111111] focus:border-[#111111] focus:outline-none sm:text-sm"
                     >
                       {categoryCourses.map((course) => (
                         <option key={course.name} value={course.name}>
@@ -217,7 +217,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] sm:text-sm"
+                    className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] sm:w-auto"
                   >
                     <span>EXPLORE</span>
                     <ArrowRight className="h-4 w-4" />
@@ -225,7 +225,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                 </form>
 
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-200/70 pt-2.5">
-                  <span className="text-[11px] font-semibold text-slate-500">
+                  <span className="text-xs font-semibold text-slate-500">
                     Popular:
                   </span>
                   {POPULAR_HERO_COURSES.map((course) => (
@@ -233,7 +233,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                       key={course}
                       type="button"
                       onClick={() => onSelectCourse(course)}
-                      className="rounded-md bg-[#FAF7F2] px-2.5 py-1 text-[11px] font-bold text-[#111111] ring-1 ring-[#E7E0D5] transition hover:bg-[#F5B700] hover:text-[#0A0A0A]"
+                      className="rounded-md bg-[#FAF7F2] px-2.5 py-1 text-xs font-bold text-[#111111] ring-1 ring-[#E7E0D5] transition hover:bg-[#F5B700] hover:text-[#0A0A0A]"
                     >
                       {course}
                     </button>
@@ -242,12 +242,12 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Right Column: Compact Call Card */}
+            {/* Right Column: Full-Width Call Card on Mobile/Tablet */}
             <div
               id="hero-form"
-              className="scroll-mt-24 flex justify-center lg:col-span-5 lg:justify-end"
+              className="scroll-mt-24 mt-8 flex justify-center lg:col-span-5 lg:mt-0 lg:justify-end"
             >
-              <div className="w-full max-w-[380px] rounded-2xl border border-white/60 border-t-4 border-t-[#F5B700] bg-white p-3.5 text-[#111111] shadow-2xl sm:max-w-[430px] sm:p-6">
+              <div className="w-full rounded-2xl border border-white/60 border-t-4 border-t-[#F5B700] bg-white p-5 text-[#111111] shadow-2xl sm:p-7 lg:max-w-[430px] lg:p-6">
                 {isHeroSubmitted ? (
                   <div className="space-y-3 py-2 text-center">
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
@@ -327,7 +327,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                         aria-hidden="true"
                       />
 
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
                           <label
                             htmlFor="hero-compact-name"
@@ -344,7 +344,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                             onChange={(e) =>
                               setField("full_name", e.target.value)
                             }
-                            className={`min-h-[38px] w-full rounded-xl border bg-white px-3 py-1.5 text-sm text-[#111111] placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:min-h-[42px] sm:py-2 ${
+                            className={`min-h-[46px] w-full rounded-xl border bg-white px-3 py-2 text-base text-[#111111] placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
                               fieldErrors.full_name
                                 ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                 : "border-[#E7E0D5] focus:border-[#111111] focus:ring-[#D99B00]/30"
@@ -365,7 +365,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                             Phone Number <span className="text-[#C8102E]">*</span>
                           </label>
                           <div className="flex items-stretch">
-                            <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E7E0D5] bg-[#FAF7F2] px-2.5 text-sm font-bold text-[#111111]">
+                            <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E7E0D5] bg-[#FAF7F2] px-3 text-sm font-bold text-[#111111]">
                               +91
                             </span>
                             <input
@@ -380,7 +380,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                               onChange={(e) =>
                                 setField("phone_number", e.target.value)
                               }
-                              className={`min-h-[38px] w-full rounded-r-xl border bg-white px-2.5 py-1.5 text-sm text-[#111111] placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:min-h-[42px] sm:py-2 ${
+                              className={`min-h-[46px] w-full rounded-r-xl border bg-white px-3 py-2 text-base text-[#111111] placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
                                 fieldErrors.phone_number
                                   ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                   : "border-[#E7E0D5] focus:border-[#111111] focus:ring-[#D99B00]/30"
@@ -409,7 +409,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                             onChange={(e) =>
                               setField("course_interest", e.target.value)
                             }
-                            className={`min-h-[38px] w-full rounded-xl border bg-white px-2.5 py-1.5 text-sm text-[#111111] focus:outline-none focus:ring-2 sm:min-h-[42px] sm:py-2 ${
+                            className={`min-h-[46px] w-full rounded-xl border bg-white px-3 py-2 text-base text-[#111111] focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
                               fieldErrors.course_interest
                                 ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                 : "border-[#E7E0D5] focus:border-[#111111] focus:ring-[#D99B00]/30"
@@ -452,7 +452,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                             onChange={(e) =>
                               setField("city_area", e.target.value)
                             }
-                            className={`min-h-[38px] w-full rounded-xl border bg-white px-3 py-1.5 text-sm text-[#111111] placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:min-h-[42px] sm:py-2 ${
+                            className={`min-h-[46px] w-full rounded-xl border bg-white px-3 py-2 text-base text-[#111111] placeholder:text-slate-400 focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
                               fieldErrors.city_area
                                 ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                 : "border-[#E7E0D5] focus:border-[#111111] focus:ring-[#D99B00]/30"
@@ -469,7 +469,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-4 py-2 text-sm font-extrabold uppercase tracking-wide text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] disabled:opacity-75 sm:min-h-[46px] sm:px-5 sm:py-2.5"
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] disabled:opacity-75"
                       >
                         {isSubmitting ? (
                           <>
@@ -485,12 +485,12 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                       </button>
                     </form>
 
-                    <div className="mt-2.5 text-center sm:mt-3 sm:pt-1">
+                    <div className="mt-3">
                       <a
                         href={directWhatsAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="tabular-nums inline-flex items-center justify-center gap-1.5 text-sm font-bold text-[#111111] underline decoration-[#D99B00] underline-offset-4 hover:text-[#D99B00]"
+                        className="tabular-nums inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#16A34A]/30 bg-emerald-50/70 px-4 py-2 text-sm font-bold text-[#111111] transition hover:bg-emerald-100"
                       >
                         <MessageCircle className="h-4 w-4 text-[#16A34A]" />
                         WhatsApp ({SITE_CONFIG.phoneDisplay})

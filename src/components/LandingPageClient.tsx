@@ -6,7 +6,6 @@ import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import HowWeWork from "@/components/HowWeWork";
-import MobileStickyBar from "@/components/MobileStickyBar";
 import Navbar from "@/components/Navbar";
 import OfficeTrustFaq from "@/components/OfficeTrustFaq";
 import ReferralSection from "@/components/ReferralSection";
@@ -20,7 +19,11 @@ import {
   LEAD_SUBMITTED_EVENT,
 } from "@/lib/leadWebhook";
 
-export default function LandingPageClient() {
+export default function LandingPageClient({
+  studentGallery,
+}: {
+  studentGallery?: React.ReactNode;
+}) {
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
 
@@ -92,6 +95,7 @@ export default function LandingPageClient() {
           onExploreAllCourses={handleNavigateCourses}
           isUnlocked={isUnlocked}
         />
+        {studentGallery}
         <ReferralSection onOpenReferralModal={handleOpenReferralModal} />
         <OfficeTrustFaq />
       </main>
@@ -100,8 +104,6 @@ export default function LandingPageClient() {
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
       />
-
-      <MobileStickyBar />
 
       <FloatingSocialDock />
 

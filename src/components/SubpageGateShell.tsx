@@ -6,7 +6,6 @@ import { ArrowLeft, Lock } from "lucide-react";
 import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
-import MobileStickyBar from "@/components/MobileStickyBar";
 import Navbar from "@/components/Navbar";
 import LeadGateModal, {
   LeadGateContext,
@@ -41,7 +40,7 @@ export function MandatoryGateDialog({
       aria-labelledby="wge-subpage-gate-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/85 p-4 backdrop-blur-md"
     >
-      <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6">
+      <div className="relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
           <Lock className="h-3.5 w-3.5 text-[#D99B00]" />
           STUDENT VERIFICATION REQUIRED
@@ -145,8 +144,6 @@ export default function SubpageGateShell({
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
       />
-
-      <MobileStickyBar />
 
       <FloatingSocialDock />
 

@@ -6,7 +6,6 @@ import { ArrowLeft, Search, X } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
 import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
-import MobileStickyBar from "@/components/MobileStickyBar";
 import Navbar from "@/components/Navbar";
 import { MandatoryGateDialog } from "@/components/SubpageGateShell";
 import LeadGateModal, {
@@ -208,8 +207,6 @@ export default function CoursesDirectoryClient() {
         onSelectCourse={handleSelectCourse}
         onOpenFooterCounseling={handleOpenCounseling}
       />
-
-      <MobileStickyBar />
 
       <FloatingSocialDock />
 

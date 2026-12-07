@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LandingPageClient from "@/components/LandingPageClient";
+import StudentGalleryArc from "@/components/StudentGalleryArc";
 import { SITE_CONFIG } from "@/data/siteConfig";
 
 export const dynamic = "force-static";
@@ -26,7 +27,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <LandingPageClient />
+      <LandingPageClient studentGallery={<StudentGalleryArc />} />
     </>
   );
 }
