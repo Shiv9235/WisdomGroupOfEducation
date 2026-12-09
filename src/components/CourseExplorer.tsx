@@ -12,13 +12,13 @@ interface CourseExplorerProps {
 
 const FEATURED_COURSE_NAMES = [
   "BBA",
-  "BCA",
-  "B.TECH",
   "MBA",
   "B.PHARMACY",
   "BPT",
-  "BA+LLB",
+  "BCA",
   "MCA",
+  "B.TECH",
+  "BA+LLB",
 ];
 
 const FEATURED_COURSES = FEATURED_COURSE_NAMES.map((name) =>

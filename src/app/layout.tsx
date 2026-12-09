@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title:
       "Wisdom Group of Education — College Admission Consultancy in Jaipur",
     description:
-      "Wisdom Education & Wisdom Group of Education Jaipur (WGE) — ADMISSION OPEN 2026–27 in India's Best Private Universities. Free counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura.",
+      "Wisdom Education & Wisdom Group of Education Jaipur (WGE) — ADMISSION OPEN 2027–28 in India's Best Private Universities. Free counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura.",
     images: [
       {
         url: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title:
       "Wisdom Group of Education — College Admission Consultancy in Jaipur",
     description:
-      "Wisdom Group of Education Jaipur — ADMISSION OPEN 2026–27 in India's Best Private Universities. Visit R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
+      "Wisdom Group of Education Jaipur — ADMISSION OPEN 2027–28 in India's Best Private Universities. Visit R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
     images: [`${SITE_CONFIG.domain}/og-wge-jaipur.png`],
   },
   robots: {
@@ -186,7 +186,7 @@ const structuredData = {
     {
       "@type": "ItemList",
       "@id": `${SITE_CONFIG.domain}/#courses`,
-      name: "27 Regular Courses Offered via Wisdom Group of Education (2026-27)",
+      name: "27 Regular Courses Offered via Wisdom Group of Education (2027-28)",
       numberOfItems: COURSES.length,
       itemListElement: COURSES.map((course, index) => ({
         "@type": "ListItem",

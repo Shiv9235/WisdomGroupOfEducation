@@ -155,14 +155,14 @@ export default function ScholarshipPopup({
         <div className="pr-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0A0A0A]">
             <Award className="h-3.5 w-3.5" />
-            2026–27 MERIT SCHOLARSHIP &amp; DIRECT ADMISSION
+            2027–28 MERIT SCHOLARSHIP &amp; DIRECT ADMISSION
           </span>
 
           <h3
             id="wge-scholarship-popup-title"
             className="mt-3 font-editorial text-xl font-bold leading-snug text-[#111111]"
           >
-            Check Your 2026–27 Merit Scholarship &amp; Fee-Waiver Eligibility
+            Check Your 2027–28 Merit Scholarship &amp; Fee-Waiver Eligibility
           </h3>
 
           <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">

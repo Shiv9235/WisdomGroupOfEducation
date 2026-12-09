@@ -8,9 +8,9 @@ export const SITE_CONFIG = {
     "Offline / Regular Degree Courses Admission & Career Counseling Consultancy",
   statusBanner: "ADMISSION OPEN in India's Best Private Universities",
   topAnnouncement:
-    "ADMISSION OPEN 2026–27 • India's Best Private Universities • Office: BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur",
-  admissionBadge: "ADMISSION OPEN 2026–27 • OFFLINE REGULAR COURSES",
-  session: "2026–27",
+    "ADMISSION OPEN 2027–28 • India's Best Private Universities • Office: BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur",
+  admissionBadge: "ADMISSION OPEN 2027–28 • OFFLINE REGULAR COURSES",
+  session: "2027–28",
   domain: "https://www.wisdomjaipur.com",
   displayDomain: "www.wisdomjaipur.com",
   phoneDisplay: "+91 9119141611",
@@ -30,7 +30,7 @@ export const SITE_CONFIG = {
   country: "IN",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=R-Tech+Mall+Jagatpura+Jaipur",
-  referralHook: "Refer Students & Earn Attractive Incentives",
+  referralHook: "Work With Us and Get Rewards",
   catchments: {
     tier1: [
       "Jagatpura",
@@ -97,22 +97,22 @@ export interface ProcessStep {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     stepNumber: "01",
-    title: "Free 1-on-1 Counseling",
+    title: "Free Admission Guidance",
     description: "1-on-1 guidance at Jagatpura office or WhatsApp.",
   },
   {
     stepNumber: "02",
-    title: "University Shortlisting",
+    title: "Private University Shortlisting",
     description: "Compare approved campuses on fees and placements.",
   },
   {
     stepNumber: "03",
-    title: "Scholarship & Admission",
+    title: "Scholarship Support",
     description: "Maximize merit waivers with smooth admission filing.",
   },
   {
     stepNumber: "04",
-    title: "Internship & Placement",
+    title: "Internship and Placement Support",
     description: "Ongoing internship and career placement guidance.",
   },
 ];
@@ -147,6 +147,12 @@ export const SITE_LINKS: SiteSitelink[] = [
     href: "/refer-and-earn",
     description:
       "Refer 12th pass-outs and graduates for regular university admissions with Wisdom Group of Education Jaipur and earn student referral rewards.",
+  },
+  {
+    label: "FAQ",
+    href: "/faq",
+    description:
+      "Find answers to common questions about free 1-on-1 counseling, regular degree admissions, scholarships, education loans, and WGE Jagatpura.",
   },
   {
     label: "Contact Us",

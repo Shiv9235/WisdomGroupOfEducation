@@ -47,7 +47,7 @@ export default function ServicesGrid({
                 className="royal-card group flex w-[76vw] max-w-[280px] shrink-0 cursor-pointer snap-start flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[#D99B00] sm:w-auto sm:max-w-none"
               >
                 <div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF7F2] text-[#111111] ring-1 ring-[#E7E0D5]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#111111] text-[#F5B700]">
                     <Icon className="h-5 w-5" />
                   </span>
 

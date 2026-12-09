@@ -124,8 +124,8 @@ export function buildLeadWhatsAppUrl(
 
   const label =
     payload.lead_type === "scholarship"
-      ? "2026-27 Scholarship Assessment"
-      : "2026-27 Admission Counseling";
+      ? "2027-28 Scholarship Assessment"
+      : "2027-28 Admission Counseling";
   const msg = `Hello WGE Team, I submitted a ${label} request on wisdomjaipur.com.\nName: ${name}${phone ? `\nPhone: +91 ${phone}` : ""}\nCourse: ${course}\nCity/Area: ${city}${payload.message?.trim() ? `\nNote: ${payload.message.trim()}` : ""}\nPlease share university & fee details.`;
   return buildWhatsAppUrl(msg);
 }

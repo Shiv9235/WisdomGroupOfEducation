@@ -109,7 +109,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
   }
 
   const directWhatsAppUrl = buildWhatsAppUrl(
-    "Hello WGE Counselor, I want 2026-27 regular college admission & scholarship details."
+    "Hello WGE Counselor, I want 2027-28 regular college admission & scholarship details."
   );
 
   return (
@@ -151,7 +151,7 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                 </span>
                 <span className="hidden text-white/35 sm:inline">|</span>
                 <span className="font-bold text-[#F5B700]">
-                  Admissions 2026–27 Open
+                  Admissions 2027–28 Open
                 </span>
               </div>
 

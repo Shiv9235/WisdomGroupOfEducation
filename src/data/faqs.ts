@@ -12,7 +12,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question:
-      "How does scholarship eligibility work for 2026–27 regular university admissions?",
+      "How does scholarship eligibility work for 2027–28 regular university admissions?",
     answer:
       "Scholarship Guidance is a core WGE service. Counselors evaluate your 12th-board or graduation marks along with merit, sports, domicile, category, and early-bird fee waivers offered by private universities to reduce your annual tuition fees transparently.",
   },

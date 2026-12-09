@@ -100,7 +100,7 @@ function LeadGateModalDialog({
           ? "STUDENT VERIFICATION REQUIRED"
           : isReferral
             ? "REFER & EARN INCENTIVES"
-            : "FREE 1-ON-1 COUNSELING • 2026–27";
+            : "FREE 1-ON-1 COUNSELING • 2027–28";
 
   const title =
     gateContext.kind === "course"
@@ -111,7 +111,7 @@ function LeadGateModalDialog({
           ? "Login / Verify Details to Access All Courses"
           : isReferral
             ? "Refer Students & Earn Attractive Incentives"
-            : "Compare Universities & Check 2026–27 Eligibility";
+            : "Compare Universities & Check 2027–28 Eligibility";
 
   const subtitle =
     gateContext.kind === "course"
@@ -144,7 +144,7 @@ function LeadGateModalDialog({
             `Hello WGE Team, I want to access ${gateContext.serviceTitle} at your R-Tech Mall, Jagatpura desk.`
           )
         : buildWhatsAppUrl(
-            "Hello WGE Team, I would like 2026-27 regular college admission counseling."
+            "Hello WGE Team, I would like 2027-28 regular college admission counseling."
           );
 
   const showUnlockedView = isUnlocked && !isReferral && !isNavigate;
@@ -240,7 +240,7 @@ function LeadGateModalDialog({
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                      2026–27 tuition fee structure + merit/category scholarship
+                      2027–28 tuition fee structure + merit/category scholarship
                       eligibility review
                     </li>
                     <li className="flex items-center gap-2">

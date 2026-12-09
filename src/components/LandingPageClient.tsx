@@ -97,13 +97,10 @@ export default function LandingPageClient({
         />
         {studentGallery}
         <ReferralSection onOpenReferralModal={handleOpenReferralModal} />
-        <OfficeTrustFaq />
+        <OfficeTrustFaq showFaq={false} />
       </main>
 
-      <Footer
-        onSelectCourse={handleSelectCourse}
-        onOpenFooterCounseling={handleOpenCounseling}
-      />
+      <Footer />
 
       <FloatingSocialDock />
 

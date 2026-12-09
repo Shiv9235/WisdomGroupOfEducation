@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 const TICKER_ITEMS = [
-  "ADMISSION OPEN 2026–27 • India's Best Private Universities",
+  "ADMISSION OPEN 2027–28 • India's Best Private Universities",
   "Admissions in Rajasthan & India • UG, PG, Diploma & Ph.D",
   "100% Free 1-on-1 Career & Scholarship Counseling at R-Tech Mall, Jagatpura",
   "Refer Students & Earn Attractive Incentives • Call +91 9119141611",
@@ -28,7 +28,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <span className="hidden items-center gap-1 rounded-md bg-[#F5B700] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#0A0A0A] md:inline-flex">
-              ADMISSIONS 2026–27
+              ADMISSIONS 2027–28
             </span>
             <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-slate-200">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F5B700]" />

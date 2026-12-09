@@ -103,7 +103,7 @@ export default function CoursesDirectoryClient() {
 
             <h1 className="mt-4 font-editorial text-2xl font-extrabold leading-tight sm:text-4xl">
               All Registered Regular Courses{" "}
-              <span className="text-[#F5B700]">(2026–27)</span>
+              <span className="text-[#F5B700]">(2027–28)</span>
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
               Browse every offline, full-time regular degree and diploma offered
@@ -203,10 +203,7 @@ export default function CoursesDirectoryClient() {
         </section>
       </main>
 
-      <Footer
-        onSelectCourse={handleSelectCourse}
-        onOpenFooterCounseling={handleOpenCounseling}
-      />
+      <Footer />
 
       <FloatingSocialDock />
 

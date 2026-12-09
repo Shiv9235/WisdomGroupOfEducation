@@ -84,17 +84,19 @@ interface SubpageGateShellProps {
   gateTitle?: string;
   gateDescription?: string;
   gateSubmitLabel?: string;
+  requireVerification?: boolean;
   children: React.ReactNode;
 }
 
 /**
  * Shared subpage shell supplying site chrome, gated navigation handlers,
- * and mandatory credential verification for SEO sitelink pages.
+ * and optional credential verification for SEO sitelink pages.
  */
 export default function SubpageGateShell({
   gateTitle = "Login / Verify Details to Continue",
   gateDescription = "Enter your details once to access all Wisdom Group of Education (Wisdom Jaipur) pages, courses, and scholarship guidance.",
   gateSubmitLabel = "Verify & Continue",
+  requireVerification = true,
   children,
 }: SubpageGateShellProps) {
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
@@ -122,17 +124,12 @@ export default function SubpageGateShell({
     };
   }, []);
 
-  const handleSelectCourse = useCallback((courseName: string) => {
-    if (isLeadSubmittedInSession()) setIsUnlocked(true);
-    setGateContext({ kind: "course", courseName });
-  }, []);
-
   const handleOpenCounseling = useCallback(() => {
     if (isLeadSubmittedInSession()) setIsUnlocked(true);
     setGateContext({ kind: "counseling" });
   }, []);
 
-  const showMandatoryGate = authChecked && !isUnlocked;
+  const showMandatoryGate = requireVerification && authChecked && !isUnlocked;
 
   return (
     <>
@@ -140,10 +137,7 @@ export default function SubpageGateShell({
 
       <main className="bg-[#FAF7F2]">{children}</main>
 
-      <Footer
-        onSelectCourse={handleSelectCourse}
-        onOpenFooterCounseling={handleOpenCounseling}
-      />
+      <Footer />
 
       <FloatingSocialDock />
 
