@@ -13,6 +13,17 @@
     "WGE",
     "WGE Jaipur"
   ],
+  "description": "Wisdom Group of Education (WGE) is recognized as a Best Education Consultancy in Jaipur and Admission Consultancy in Jaipur offering Higher Education Counselling Jaipur, University Admission in Rajasthan, Private University Admission in India, and guided Online Education Admission and Distance Education Admission.",
+  "keywords": [
+    "Best Education Consultancy in Jaipur",
+    "Admission Consultancy in Jaipur",
+    "University Admission in Rajasthan",
+    "College Admission Consultant Jaipur",
+    "Online Education Admission",
+    "Distance Education Admission",
+    "Private University Admission in India",
+    "Higher Education Counselling Jaipur"
+  ],
   "slogan": "Knowledge is Power; Wisdom Deliver It.",
   "url": "https://www.wisdomjaipur.com/",
   "logo": "https://www.wisdomjaipur.com/images/wge-logo.png",
@@ -55,24 +66,28 @@
   ],
   "services": [
     {
-      "name": "College Counseling",
-      "description": "Unbiased 1-on-1 comparison of recognized campuses, hostel facilities, fees, and ROI for regular courses."
+      "name": "Scholarship Assistance",
+      "description": "Evaluation of 12th/graduation scores alongside merit, domicile, sports, category, and early-bird university waivers."
     },
     {
-      "name": "Easy Loan Process",
+      "name": "Education Loan Assistance",
       "description": "Bank coordination and paperwork assistance for student education loans."
     },
     {
-      "name": "Free Campus Tour",
+      "name": "Career Guidance",
+      "description": "Higher Education Counselling in Jaipur with 1-on-1 stream and career pathway planning."
+    },
+    {
+      "name": "University Selection Assistance",
+      "description": "Unbiased 1-on-1 comparison of recognized campuses for University Admission in Rajasthan, Private University Admission in India, Online Education Admission, and Distance Education Admission."
+    },
+    {
+      "name": "Campus Visit Assistance",
       "description": "Guided campus visits to inspect shortlisted private universities in Jaipur."
     },
     {
-      "name": "Internship & Placement Support",
-      "description": "Industry internships and placement cell readiness guidance."
-    },
-    {
-      "name": "Merit Scholarship Guidance",
-      "description": "Evaluation of 12th/graduation scores alongside merit, domicile, sports, category, and early-bird university waivers."
+      "name": "Training & Placement Assistance",
+      "description": "Industry internships, skill-building, and placement cell readiness guidance."
     }
   ],
   "regularCoursesCount": 27,

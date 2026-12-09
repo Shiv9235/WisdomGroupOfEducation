@@ -13,6 +13,12 @@ export const metadata: Metadata = {
   description:
     "Visit WGE Jaipur at BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur during office hours or call +91 9119141611 for admission support.",
   keywords: [
+    "Best Education Consultancy in Jaipur",
+    "Admission Consultancy in Jaipur",
+    "College Admission Consultant Jaipur",
+    "Higher Education Counselling Jaipur",
+    "University Admission in Rajasthan",
+    "Private University Admission in India",
     "Wisdom Jaipur contact number",
     "Wisdom Group of Education address R-Tech Mall Jagatpura",
     "Wisdom Education Jaipur phone",

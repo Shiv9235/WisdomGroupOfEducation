@@ -26,9 +26,23 @@ export const metadata: Metadata = {
     template: "%s | Wisdom Group of Education",
   },
   description:
-    "Wisdom Education & Wisdom Group of Education Jaipur (WGE) offers regular college admissions, free 1-on-1 counseling & scholarships in Jagatpura.",
+    "Wisdom Group of Education — Best Education Consultancy & Admission Consultancy in Jaipur for University Admission in Rajasthan & Private Universities in India.",
   applicationName: "Wisdom Group of Education",
   keywords: [
+    "Best Education Consultancy in Jaipur",
+    "Admission Consultancy in Jaipur",
+    "University Admission in Rajasthan",
+    "College Admission Consultant Jaipur",
+    "Online Education Admission",
+    "Distance Education Admission",
+    "Private University Admission in India",
+    "Higher Education Counselling Jaipur",
+    "Scholarship Assistance",
+    "Education Loan Assistance",
+    "Career Guidance",
+    "University Selection Assistance",
+    "Campus Visit Assistance",
+    "Training & Placement Assistance",
     "Wisdom Jaipur",
     "Wisdom Group",
     "Wisdom Education",
@@ -65,7 +79,7 @@ export const metadata: Metadata = {
     title:
       "Wisdom Group of Education — College Admission Consultancy in Jaipur",
     description:
-      "Wisdom Education & Wisdom Group of Education Jaipur (WGE) — ADMISSION OPEN 2027–28 in India's Best Private Universities. Free counseling, easy loan process, free campus tours & placement support at R-Tech Mall, Jagatpura.",
+      "Best Education Consultancy in Jaipur & Admission Consultancy in Jaipur (2027–28) — Wisdom Group of Education (WGE) guides University Admission in Rajasthan, Private University Admission in India, Online & Distance Education Admission, Scholarship Assistance & Campus Visit Assistance.",
     images: [
       {
         url: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
@@ -80,7 +94,7 @@ export const metadata: Metadata = {
     title:
       "Wisdom Group of Education — College Admission Consultancy in Jaipur",
     description:
-      "Wisdom Group of Education Jaipur — ADMISSION OPEN 2027–28 in India's Best Private Universities. Visit R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611.",
+      "Wisdom Group of Education — Best Education Consultancy & College Admission Consultant Jaipur (2027–28) for University Admission in Rajasthan & India. Call +91 9119141611.",
     images: [`${SITE_CONFIG.domain}/og-wge-jaipur.png`],
   },
   robots: {
@@ -127,18 +141,25 @@ const structuredData = {
       slogan: SITE_CONFIG.tagline,
       priceRange: "Free Counseling",
       description:
-        "Wisdom Group of Education (Wisdom Jaipur / Wisdom Education / Wisdom Group / WGE) is an offline regular degree admission and career counseling consultancy at R-Tech Mall, Jagatpura, Jaipur offering College Counseling, Easy Loan Process, Free Campus Tour, and Internship & Placement Support.",
+        "Wisdom Group of Education (Wisdom Jaipur / Wisdom Education / WGE) is the Best Education Consultancy in Jaipur and College Admission Consultant Jaipur at R-Tech Mall, Jagatpura offering Higher Education Counselling Jaipur, University Admission in Rajasthan, Private University Admission in India, Online Education Admission, Distance Education Admission, Scholarship Assistance, Education Loan Assistance, Campus Visit Assistance, and Training & Placement Assistance.",
       telephone: SITE_CONFIG.schemaPhone,
       email: SITE_CONFIG.email,
       hasMap: SITE_CONFIG.mapsUrl,
       knowsAbout: [
-        "Wisdom Jaipur Regular College Admissions",
-        "Private University Admissions in India",
-        "Free Career Counseling",
-        "Merit Scholarship Assessment",
-        "Easy Education Loan Assistance",
-        "Free Campus Tours",
-        "Internship and Placement Support",
+        "Best Education Consultancy in Jaipur",
+        "Admission Consultancy in Jaipur",
+        "University Admission in Rajasthan",
+        "College Admission Consultant Jaipur",
+        "Online Education Admission",
+        "Distance Education Admission",
+        "Private University Admission in India",
+        "Higher Education Counselling Jaipur",
+        "Scholarship Assistance",
+        "Education Loan Assistance",
+        "Career Guidance",
+        "University Selection Assistance",
+        "Campus Visit Assistance",
+        "Training & Placement Assistance",
       ],
       contactPoint: {
         "@type": "ContactPoint",

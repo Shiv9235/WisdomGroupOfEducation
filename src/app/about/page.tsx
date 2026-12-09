@@ -15,10 +15,13 @@ export const metadata: Metadata = {
   description:
     "Learn about Wisdom Group of Education (WGE) at R-Tech Mall, Jagatpura, Jaipur and our transparent 1-on-1 regular college admission mission.",
   keywords: [
+    "Best Education Consultancy in Jaipur",
+    "Admission Consultancy in Jaipur",
+    "College Admission Consultant Jaipur",
+    "Higher Education Counselling Jaipur",
     "About Wisdom Jaipur",
     "Wisdom Group of Education",
     "Wisdom Education Jaipur",
-    "Wisdom Group Jaipur consultancy",
   ],
   alternates: {
     canonical: `${SITE_CONFIG.domain}/about`,
@@ -63,11 +66,15 @@ export default function AboutPage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
               Headquartered at {SITE_CONFIG.addressWithPin},{" "}
-              <strong>Wisdom Group of Education (WGE)</strong> — widely known
-              as <strong>Wisdom Jaipur</strong> and{" "}
-              <strong>Wisdom Education</strong> — guides 12th-pass students,
-              graduates, and families in choosing the right full-time regular
-              college degree without hidden counseling fees.
+              <strong>Wisdom Group of Education (WGE)</strong> — recognized as
+              a trusted <strong>Admission Consultancy in Jaipur</strong> and{" "}
+              <strong>College Admission Consultant Jaipur</strong> — guides
+              12th-pass students, graduates, and families across{" "}
+              <strong>University Admission in Rajasthan</strong> and{" "}
+              <strong>Private University Admission in India</strong>, offering
+              Higher Education Counselling in Jaipur for regular on-campus as
+              well as UGC-approved online and distance programs without hidden
+              counseling fees.
             </p>
             <ul className="mt-5 space-y-2.5">
               {HIGHLIGHTS.map((item) => (

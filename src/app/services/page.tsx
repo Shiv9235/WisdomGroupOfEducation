@@ -20,10 +20,15 @@ export const metadata: Metadata = {
   description:
     "Get free 1-on-1 counseling, direct regular admission, merit scholarships, education loan help, and placement support with WGE Jaipur.",
   keywords: [
-    "Wisdom Group services",
-    "Wisdom Education Jaipur services",
-    "college counseling Jagatpura Jaipur",
-    "free campus tour Jaipur",
+    "Best Education Consultancy in Jaipur",
+    "Admission Consultancy in Jaipur",
+    "Higher Education Counselling Jaipur",
+    "Scholarship Assistance",
+    "Education Loan Assistance",
+    "Career Guidance",
+    "University Selection Assistance",
+    "Campus Visit Assistance",
+    "Training & Placement Assistance",
   ],
   alternates: {
     canonical: `${SITE_CONFIG.domain}/services`,
@@ -49,7 +54,7 @@ export default function ServicesPage() {
         accentWord="Services"
         breadcrumbLabel="Admission Services"
         canonicalPath="/services"
-        subtitle="End-to-end 1-on-1 guidance from Wisdom Group of Education (Wisdom Jaipur) — from comparing regular universities and merit scholarships to education loans and campus tours."
+        subtitle="End-to-end Career Guidance, University Selection Assistance, Scholarship Assistance, Education Loan Assistance, Campus Visit Assistance, and Training & Placement Assistance from WGE Jaipur."
       />
 
       <section className="py-12 sm:py-16">

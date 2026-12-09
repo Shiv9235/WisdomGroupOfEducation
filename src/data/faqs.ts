@@ -40,4 +40,10 @@ export const FAQS: FaqItem[] = [
     answer:
       "WGE covers 27 regular courses: BBA, MBA, B.COM, M.COM, BCA, MCA, PGDCA, B.TECH, M.TECH, B.DES, M.DES, D.PHARMA, B.PHARMACY, BPT, MPT, B.SC. PARAMEDICAL, LLB, BA+LLB, LLM, B.SC, M.SC, B.A., M.A., BJMC, B.LIB, D.LIB., and PH.D. Under 'Refer Students & Earn Attractive Incentives', peers and teachers can refer students via www.wisdomjaipur.com or +91 9119141611.",
   },
+  {
+    question:
+      "Does Wisdom Group of Education assist with Online Education Admission, Distance Education Admission, and Private Universities across Rajasthan & India?",
+    answer:
+      "Yes. Widely trusted as a leading Admission Consultancy in Jaipur and College Admission Consultant Jaipur, Wisdom Group of Education (WGE) offers Higher Education Counselling Jaipur covering regular on-campus programs alongside UGC-recognized Online Education Admission, Distance Education Admission, University Admission in Rajasthan, and Private University Admission in India — complete with University Selection Assistance, Scholarship Assistance, Education Loan Assistance, Campus Visit Assistance, and Training & Placement Assistance.",
+  },
 ];
