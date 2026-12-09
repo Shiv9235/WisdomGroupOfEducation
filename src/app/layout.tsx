@@ -108,7 +108,7 @@ const structuredData = {
     {
       "@type": ["EducationalOrganization", "LocalBusiness"],
       "@id": `${SITE_CONFIG.domain}/#organization`,
-      name: SITE_CONFIG.brandTitle,
+      name: "Wisdom Group of Education",
       alternateName: [
         "Wisdom Jaipur",
         "Wisdom Group",
@@ -122,12 +122,7 @@ const structuredData = {
         "WGE Jaipur",
       ],
       url: `${SITE_CONFIG.domain}/`,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_CONFIG.domain}/images/wge-logo.png`,
-        width: 512,
-        height: 512,
-      },
+      logo: `${SITE_CONFIG.domain}/favicon-192x192.png`,
       image: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
       slogan: SITE_CONFIG.tagline,
       priceRange: "Free Counseling",
