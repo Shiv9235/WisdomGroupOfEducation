@@ -1,0 +1,32 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+
+# Force HTTPS (supports LiteSpeed / proxy X-Forwarded-Proto safely)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [L,R=301]
+
+# Redirect non-www (wisdomjaipur.com) to canonical www.wisdomjaipur.com
+RewriteCond %{HTTP_HOST} ^wisdomjaipur\.com$ [NC]
+RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [L,R=301]
+
+# Route /api/lead to PHP Telegram handler
+RewriteRule ^api/lead/?$ api/lead.php [L,QSA]
+
+# Clean URLs for Next.js static HTML exports (e.g. /courses -> /courses.html)
+# Note: Do not check !-d because Next.js 16 creates a sibling /courses/ dir for RSC .txt payloads
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json|txt|xml|webmanifest)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|png|jpg|jpeg|svg|webp|woff2|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

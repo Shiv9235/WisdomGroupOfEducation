@@ -2,9 +2,14 @@ Options -Indexes
 DirectoryIndex index.html
 RewriteEngine On
 
-# Consolidate non-www to single canonical host for SEO, Sitelinks & Knowledge Graph
+# Force HTTPS (supports LiteSpeed / proxy X-Forwarded-Proto safely)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [L,R=301]
+
+# Redirect non-www (wisdomjaipur.com) to canonical www.wisdomjaipur.com
 RewriteCond %{HTTP_HOST} ^wisdomjaipur\.com$ [NC]
-RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [R=301,L]
+RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [L,R=301]
 
 # Route /api/lead to PHP Telegram handler
 RewriteRule ^api/lead/?$ api/lead.php [L,QSA]
