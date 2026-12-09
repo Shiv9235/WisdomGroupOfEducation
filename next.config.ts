@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   ...(isStaticExport ? { output: "export" } : {}),
   images: {
     unoptimized: true,
+    localPatterns: [{ pathname: "/**" }],
   },
   poweredByHeader: false,
 };
