@@ -11,24 +11,24 @@ export interface StudentScholar {
 
 export const studentScholars: StudentScholar[] = [
   {
-    id: "krishna-solanki",
-    name: "Krishna Solanki",
+    id: "prince-kumar",
+    name: "Prince Kumar",
     courseBadge: "Management • VGU Alumni",
     college: "Vivekananda Global University (VGU)",
     currentlyWorking: "Business Manager, EKC Production",
     workLabel: "Currently Working",
-    image: "/images/students/krishna-solanki.jpeg?v=20261209",
+    image: "/images/students/prince-kumar.jpeg?v=20261209",
     hoverMessage:
       "Walking into WGE's Jagatpura office cleared up all my confusion around VGU admissions and the fee structure. That guidance gave me the right foundation—today I'm managing business operations at EKC Production.",
   },
   {
-    id: "shruti-badan",
-    name: "Shruti Badan",
+    id: "harsh-vardhan-kanwar",
+    name: "Harsh Vardhan Kanwar",
     courseBadge: "M.Sc. Horticulture",
     college: "Suresh Gyan Vihar University (SGVU)",
     currentlyWorking: "M.Sc. Horticulture Scholar",
     workLabel: "Pursuing",
-    image: "/images/students/shruti-badan.jpeg?v=20261209",
+    image: "/images/students/harsh-vardhan-kanwar.jpeg?v=20261209",
     hoverMessage:
       "Finding the right university for M.Sc. Horticulture felt overwhelming until I visited WGE. Their counselors walked me through SGVU's agriculture facilities, eligibility, and admission steps clearly—making the entire process completely stress-free.",
   },
@@ -86,5 +86,27 @@ export const studentScholars: StudentScholar[] = [
     image: "/images/students/meghraj-singh.jpeg?v=20261209",
     hoverMessage:
       "Choosing B.Sc. Agriculture at VGU through WGE was one of my best decisions. Their team guided me through every step of the admission process without any hassle, and that strong practical foundation helped me land my role at AgroStar.",
+  },
+  {
+    id: "umesh-kumar-pingoliya",
+    name: "Umesh Kumar Pingoliya",
+    courseBadge: "M.Sc. Agronomy",
+    college: "Suresh Gyan Vihar University (SGVU)",
+    currentlyWorking: "AgroStar",
+    workLabel: "Currently Working",
+    image: "/images/students/umesh-kumar-pingoliya.jpeg?v=20261209",
+    hoverMessage:
+      "Selecting SGVU for M.Sc. Agronomy became clear once WGE counselors compared research facilities, specializations, and fee details honestly. That supportive start in Jaipur prepared me well for my role at AgroStar.",
+  },
+  {
+    id: "garima-bhindawat",
+    name: "Garima Bhindawat",
+    courseBadge: "MBA",
+    college: "Vivekananda Global University (VGU)",
+    currentlyWorking: "AgroStar",
+    workLabel: "Currently Working",
+    image: "/images/students/garima-bhindawat.jpeg?v=20261209",
+    hoverMessage:
+      "Pursuing my MBA at VGU was a smooth decision thanks to WGE's transparent 1-on-1 guidance on specializations, scholarships, and admission paperwork. Today I'm putting that management foundation to work at AgroStar.",
   },
 ];
