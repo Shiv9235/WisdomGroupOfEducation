@@ -74,7 +74,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            className="hidden items-center gap-4 lg:flex xl:gap-5"
           >
             {SITE_LINKS.map((item) => (
               <Link

@@ -11,7 +11,9 @@ import Navbar from "@/components/Navbar";
 import OfficeTrustFaq from "@/components/OfficeTrustFaq";
 import ReferralSection from "@/components/ReferralSection";
 import ServicesGrid from "@/components/ServicesGrid";
+import UniversityGridSection from "@/components/UniversityGridSection";
 import type { LeadGateContext } from "@/components/modals/LeadGateModal";
+import type { PartnerUniversity } from "@/data/universities";
 
 const LeadGateModal = dynamic(
   () => import("@/components/modals/LeadGateModal"),
@@ -71,6 +73,17 @@ export default function LandingPageClient({
     [openGate]
   );
 
+  const handleSelectUniversity = useCallback(
+    (university: PartnerUniversity) => {
+      openGate({
+        kind: "university",
+        universitySlug: university.slug,
+        universityName: university.name,
+      });
+    },
+    [openGate]
+  );
+
   const handleOpenCounseling = useCallback(() => {
     openGate({ kind: "counseling" });
   }, [openGate]);
@@ -91,7 +104,11 @@ export default function LandingPageClient({
       <Navbar onOpenCounseling={handleOpenCounseling} />
 
       <main>
-        <HeroSection onSelectCourse={handleSelectCourse} />
+        <HeroSection />
+        <UniversityGridSection
+          onSelectUniversity={handleSelectUniversity}
+          isUnlocked={isUnlocked}
+        />
         <HowWeWork />
         <ServicesGrid
           onSelectService={handleSelectService}

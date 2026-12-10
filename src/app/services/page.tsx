@@ -58,7 +58,7 @@ export default function ServicesPage() {
   return (
     <SubpageGateShell
       gateTitle="Verify Details to Access Admission Services"
-      gateDescription="Verify your contact details once to unlock full details on College Counseling, Easy Loan Process, Free Campus Tours & Placement Support."
+      gateDescription="Verify your contact details once to unlock full details on University Counselling, Easy Loan Process, Free Campus Tours & Placement Support."
       gateSubmitLabel="Verify & View Services"
     >
       <script

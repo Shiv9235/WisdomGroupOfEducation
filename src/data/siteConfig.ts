@@ -70,7 +70,7 @@ export const CORE_SERVICES: CoreService[] = [
   },
   {
     id: "college-counseling",
-    title: "College Counseling",
+    title: "University Counselling",
     highlight: "1-on-1 Comparison",
     description: "Compare top campuses, hostels, fees, and ROI.",
   },
@@ -124,6 +124,12 @@ export interface SiteSitelink {
 }
 
 export const SITE_LINKS: SiteSitelink[] = [
+  {
+    label: "Universities",
+    href: "/universities",
+    description:
+      "Compare 30 recognized private universities in Jaipur, Rajasthan, and across India with 2027–28 brochures, fee comparisons, and merit scholarships.",
+  },
   {
     label: "About Us",
     href: "/about",

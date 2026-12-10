@@ -5,17 +5,10 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  ChevronDown,
-  GraduationCap,
   Loader2,
   MessageCircle,
 } from "lucide-react";
-import {
-  COURSE_CATEGORIES,
-  COURSE_GROUPS,
-  CourseCategory,
-  COURSES,
-} from "@/data/courses";
+import { COURSE_GROUPS } from "@/data/courses";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/siteConfig";
 import {
   buildLeadWhatsAppUrl,
@@ -26,29 +19,7 @@ import {
 } from "@/lib/leadWebhook";
 import { useLeadForm } from "@/hooks/useLeadForm";
 
-interface HeroSectionProps {
-  onSelectCourse: (courseName: string) => void;
-}
-
-const POPULAR_HERO_COURSES = [
-  "BBA",
-  "BCA",
-  "B.TECH",
-  "MBA",
-  "B.PHARMACY",
-  "BA+LLB",
-];
-
-export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
-  const [selectedCategory, setSelectedCategory] = useState<CourseCategory>(
-    "Management & Commerce"
-  );
-  const categoryCourses = COURSES.filter(
-    (c) => c.category === selectedCategory
-  );
-  const [selectedCourse, setSelectedCourse] = useState<string>(
-    categoryCourses[0]?.name ?? "BBA"
-  );
+export default function HeroSection() {
 
   const {
     values,
@@ -91,21 +62,6 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
   const confirmedWhatsAppUrl = isSuccess
     ? whatsappSuccessUrl
     : buildLeadWhatsAppUrl(sessionLead ?? {});
-
-  function handleCategoryChange(nextCat: CourseCategory) {
-    setSelectedCategory(nextCat);
-    const first = COURSES.find((c) => c.category === nextCat);
-    if (first) {
-      setSelectedCourse(first.name);
-    }
-  }
-
-  function handleCourseFinderSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (selectedCourse) {
-      onSelectCourse(selectedCourse);
-    }
-  }
 
   const directWhatsAppUrl = buildWhatsAppUrl(
     "Hello WGE Counselor, I want 2027-28 regular college admission & scholarship details."
@@ -168,82 +124,6 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
                 <p className="pt-0.5 font-editorial text-base italic font-semibold text-[#F5B700] sm:pt-1 sm:text-2xl">
                   &ldquo;{SITE_CONFIG.tagline}&rdquo;
                 </p>
-              </div>
-
-              {/* Regular Course Finder Widget */}
-              <div className="w-full max-w-xl rounded-2xl border border-white/60 bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111]">
-                    <GraduationCap className="h-4 w-4 text-[#D99B00]" />
-                    Regular Course Finder
-                  </span>
-                  <span className="hidden rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-bold text-[#111111] sm:inline-flex">
-                    Admissions in Rajasthan &amp; India
-                  </span>
-                </div>
-
-                <form
-                  onSubmit={handleCourseFinderSubmit}
-                  className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center"
-                >
-                  <div className="relative w-full sm:w-48 sm:shrink-0">
-                    <select
-                      aria-label="Select course stream"
-                      value={selectedCategory}
-                      onChange={(e) =>
-                        handleCategoryChange(e.target.value as CourseCategory)
-                      }
-                      className="min-h-[46px] w-full cursor-pointer appearance-none truncate rounded-xl border border-[#E7E0D5] bg-white pl-3 pr-8 text-base font-semibold text-[#111111] focus:border-[#111111] focus:outline-none sm:text-sm"
-                    >
-                      {COURSE_CATEGORIES.map((category) => (
-                        <option key={category} value={category}>
-                          {category}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                  </div>
-
-                  <div className="relative w-full">
-                    <select
-                      aria-label="Select regular course"
-                      value={selectedCourse}
-                      onChange={(e) => setSelectedCourse(e.target.value)}
-                      className="min-h-[46px] w-full cursor-pointer appearance-none truncate rounded-xl border border-[#E7E0D5] bg-white pl-3 pr-8 text-base font-semibold text-[#111111] focus:border-[#111111] focus:outline-none sm:text-sm"
-                    >
-                      {categoryCourses.map((course) => (
-                        <option key={course.name} value={course.name}>
-                          {course.name} — {course.fullTitle}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] sm:w-auto"
-                  >
-                    <span>EXPLORE</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </form>
-
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-200/70 pt-2.5">
-                  <span className="text-xs font-semibold text-slate-500">
-                    Popular:
-                  </span>
-                  {POPULAR_HERO_COURSES.map((course) => (
-                    <button
-                      key={course}
-                      type="button"
-                      onClick={() => onSelectCourse(course)}
-                      className="rounded-md bg-[#FAF7F2] px-2.5 py-1 text-xs font-bold text-[#111111] ring-1 ring-[#E7E0D5] transition hover:bg-[#F5B700] hover:text-[#0A0A0A]"
-                    >
-                      {course}
-                    </button>
-                  ))}
-                </div>
               </div>
             </div>
 

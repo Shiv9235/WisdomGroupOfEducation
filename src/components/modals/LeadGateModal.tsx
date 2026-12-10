@@ -4,7 +4,9 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   Award,
+  Building2,
   CheckCircle2,
+  FileText,
   Gift,
   GraduationCap,
   Lock,
@@ -18,6 +20,7 @@ import {
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import { COURSES } from "@/data/courses";
 import { buildWhatsAppUrl, CORE_SERVICES, SITE_CONFIG } from "@/data/siteConfig";
+import { PARTNER_UNIVERSITIES } from "@/data/universities";
 import { LeadType, SourceSection } from "@/lib/leadWebhook";
 
 export type LeadGateContext =
@@ -29,6 +32,11 @@ export type LeadGateContext =
       kind: "service";
       serviceId: string;
       serviceTitle: string;
+    }
+  | {
+      kind: "university";
+      universitySlug: string;
+      universityName: string;
     }
   | {
       kind: "navigate";
@@ -83,6 +91,11 @@ function LeadGateModalDialog({
       ? CORE_SERVICES.find((s) => s.id === gateContext.serviceId)
       : undefined;
 
+  const universityObj =
+    gateContext.kind === "university"
+      ? PARTNER_UNIVERSITIES.find((u) => u.slug === gateContext.universitySlug)
+      : undefined;
+
   const isReferral = gateContext.kind === "referral";
   const isNavigate = gateContext.kind === "navigate";
 
@@ -96,33 +109,39 @@ function LeadGateModalDialog({
       ? `REGULAR COURSE • ${gateContext.courseName}`
       : gateContext.kind === "service"
         ? `FREE WGE DESK • ${gateContext.serviceTitle.toUpperCase()}`
-        : isNavigate
-          ? "STUDENT VERIFICATION REQUIRED"
-          : isReferral
-            ? "REFER & EARN INCENTIVES"
-            : "FREE 1-ON-1 COUNSELING • 2027–28";
+        : gateContext.kind === "university"
+          ? `PARTNER UNIVERSITY • 2027–28`
+          : isNavigate
+            ? "STUDENT VERIFICATION REQUIRED"
+            : isReferral
+              ? "REFER & EARN INCENTIVES"
+              : "FREE 1-ON-1 COUNSELING • 2027–28";
 
   const title =
     gateContext.kind === "course"
       ? `Unlock Fee Structure, Universities & Scholarship for ${gateContext.courseName}`
       : gateContext.kind === "service"
         ? `Access Free ${gateContext.serviceTitle} — R-Tech Mall, Jagatpura Desk`
-        : isNavigate
-          ? "Login / Verify Details to Access All Courses"
-          : isReferral
-            ? "Refer Students & Earn Attractive Incentives"
-            : "Compare Universities & Check 2027–28 Eligibility";
+        : gateContext.kind === "university"
+          ? `Check Fee Structure, Scholarships & 2027–28 Brochure for ${gateContext.universityName}`
+          : isNavigate
+            ? "Login / Verify Details to Access All Courses"
+            : isReferral
+              ? "Refer Students & Earn Attractive Incentives"
+              : "Compare Universities & Check 2027–28 Eligibility";
 
   const subtitle =
     gateContext.kind === "course"
       ? `Enter your details once to unlock university comparisons, fee breakdowns, and merit scholarships for ${gateContext.courseName}.`
       : gateContext.kind === "service"
         ? `Submit your details to access ${gateContext.serviceTitle} directly with our R-Tech Mall, Jagatpura counselors.`
-        : isNavigate
-          ? "Enter your name, WhatsApp number, preferred course, and city once to unlock our complete courses directory."
-          : isReferral
-            ? "Submit your contact details and the student's preferred regular course."
-            : "Get unbiased regular university comparisons, eligibility checks, and scholarship guidance in Jaipur.";
+        : gateContext.kind === "university"
+          ? `Submit your details once to unlock 2027–28 regular degree fees, brochure access, and merit scholarship eligibility for ${gateContext.universityName}.`
+          : isNavigate
+            ? "Enter your name, WhatsApp number, preferred course, and city once to unlock our complete courses directory."
+            : isReferral
+              ? "Submit your contact details and the student's preferred regular course."
+              : "Get unbiased regular university comparisons, eligibility checks, and scholarship guidance in Jaipur.";
 
   const Icon = isReferral
     ? Gift
@@ -132,7 +151,9 @@ function LeadGateModalDialog({
         ? Award
         : gateContext.kind === "service"
           ? ShieldCheck
-          : GraduationCap;
+          : gateContext.kind === "university"
+            ? Building2
+            : GraduationCap;
 
   const unlockedWhatsAppUrl =
     gateContext.kind === "course"
@@ -143,9 +164,13 @@ function LeadGateModalDialog({
         ? buildWhatsAppUrl(
             `Hello WGE Team, I want to access ${gateContext.serviceTitle} at your R-Tech Mall, Jagatpura desk.`
           )
-        : buildWhatsAppUrl(
-            "Hello WGE Team, I would like 2027-28 regular college admission counseling."
-          );
+        : gateContext.kind === "university"
+          ? buildWhatsAppUrl(
+              `Hello WGE Team, I unlocked details for ${gateContext.universityName} on wisdomjaipur.com. Please share 2027-28 fee structure & scholarship details.`
+            )
+          : buildWhatsAppUrl(
+              "Hello WGE Team, I would like 2027-28 regular college admission counseling."
+            );
 
   const showUnlockedView = isUnlocked && !isReferral && !isNavigate;
 
@@ -189,7 +214,9 @@ function LeadGateModalDialog({
                 ? `${gateContext.courseName} — Unlocked Counseling & Eligibility Guide`
                 : gateContext.kind === "service"
                   ? `${gateContext.serviceTitle} — Jagatpura Desk Access`
-                  : "Request Submitted — Counseling Desk Unlocked"
+                  : gateContext.kind === "university"
+                    ? `${gateContext.universityName} — Unlocked 2027–28 Desk`
+                    : "Request Submitted — Counseling Desk Unlocked"
               : title}
           </h3>
 
@@ -266,7 +293,39 @@ function LeadGateModalDialog({
                 </div>
               )}
 
-              {!courseObj && !serviceObj && (
+              {universityObj && (
+                <div className="space-y-2.5 rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] p-4 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-editorial text-base font-extrabold text-[#111111]">
+                      {universityObj.name}
+                    </span>
+                    <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[11px] font-bold text-[#F5B700]">
+                      {universityObj.accreditation}
+                    </span>
+                  </div>
+                  <p className="flex items-center gap-1.5 text-xs text-[#475569]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D99B00]" />
+                    <span>{universityObj.location}</span>
+                  </p>
+                  <p className="text-xs text-[#475569]">
+                    <strong>Programs:</strong>{" "}
+                    {universityObj.popularPrograms.join(", ")}
+                  </p>
+                  {universityObj.brochureUrl && (
+                    <a
+                      href={universityObj.brochureUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-[#F5B700] px-3 py-2 text-xs font-extrabold text-[#0A0A0A] transition hover:bg-[#D99B00]"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      Download Official Brochure PDF
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {!courseObj && !serviceObj && !universityObj && (
                 <div className="space-y-2 rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] p-4 text-xs text-[#475569]">
                   <p className="font-bold text-[#111111]">
                     Direct Counseling Desk — {SITE_CONFIG.brandTitle}
@@ -317,6 +376,13 @@ function LeadGateModalDialog({
               messageLabel={
                 gateContext.kind === "service"
                   ? "Selected Service Context"
+                  : gateContext.kind === "university"
+                    ? "Selected University"
+                    : undefined
+              }
+              messagePlaceholder={
+                gateContext.kind === "university"
+                  ? gateContext.universityName
                   : undefined
               }
               showCityField={!isReferral}
@@ -337,7 +403,9 @@ function LeadGateModalDialog({
                       ? `Unlock ${gateContext.courseName} Fees & Scholarship`
                       : gateContext.kind === "service"
                         ? `Access Free ${gateContext.serviceTitle}`
-                        : "Unlock University Comparison & Eligibility"
+                        : gateContext.kind === "university"
+                          ? `Unlock ${gateContext.universityName} Fees & Brochure`
+                          : "Unlock University Comparison & Eligibility"
               }
             />
           )}
