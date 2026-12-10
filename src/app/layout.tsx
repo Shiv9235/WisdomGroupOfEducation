@@ -150,6 +150,12 @@ const structuredData = {
         `${SITE_CONFIG.domain}/images/campus-hero.jpg`,
       ],
       slogan: SITE_CONFIG.tagline,
+      founder: {
+        "@type": "Person",
+        name: "Mr. Fateh Singh Rajawat",
+        jobTitle: "CEO & Founder, Director",
+        image: `${SITE_CONFIG.domain}/images/director-ceo.webp`,
+      },
       priceRange: "Free Counseling",
       currenciesAccepted: "INR",
       description:

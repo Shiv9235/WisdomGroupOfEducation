@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
+  ArrowUpRight,
   Award,
   CheckCircle2,
   Compass,
@@ -16,14 +16,14 @@ import {
 } from "lucide-react";
 import { buildWhatsAppUrl, SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 
-const POPULAR_FOOTER_PROGRAMS = [
-  { label: "BBA — Business Admin", href: "/courses?q=BBA" },
-  { label: "MBA — Management", href: "/courses?q=MBA" },
-  { label: "BCA — Computer Apps", href: "/courses?q=BCA" },
-  { label: "B.Tech — Engineering", href: "/courses?q=B.TECH" },
-  { label: "B.Pharmacy — Pharmacy", href: "/courses?q=B.PHARMACY" },
-  { label: "BA+LLB / LLB — Law", href: "/courses?q=LLB" },
-];
+const QUICK_LINK_HINTS: Record<string, string> = {
+  "/about": "Mission, Jaipur desk & recognition",
+  "/courses": "Explore 27 regular & online degrees",
+  "/services": "Scholarships, loans & placement help",
+  "/refer-and-earn": "Refer students & earn rewards",
+  "/faq": "Answers on fees, documents & validity",
+  "/contact": "R-Tech Mall, Jagatpura office details",
+};
 
 export default function Footer() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -77,7 +77,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Main Footer Grid: Left (Contact & Address) • Center (Programs & Useful Tools) • Right (Director / CEO Card) */}
+        {/* Main Footer Grid: Left (Contact & Address) • Center (Expanded Quick Links + Toolkit) • Right (Director / CEO Card) */}
         <div className="grid grid-cols-1 gap-8 border-b border-white/15 py-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* LEFT COLUMN: Contact & Address */}
           <div className="space-y-5 lg:col-span-4">
@@ -145,58 +145,45 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* CENTER-LEFT COLUMN: Popular Guided Programs */}
-          <div className="space-y-4 lg:col-span-2">
-            <h2 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#F5B700]">
-              <span className="h-2 w-2 rounded-full bg-[#F5B700]" />
-              Popular Courses
-            </h2>
-            <ul className="space-y-2.5 text-sm">
-              {POPULAR_FOOTER_PROGRAMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-xs font-medium text-slate-300 transition hover:text-[#F5B700] sm:text-sm"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-1">
-                <Link
-                  href="/courses"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#F5B700] underline-offset-4 hover:underline sm:text-sm"
-                >
-                  Explore All 27 Courses
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* CENTER-RIGHT COLUMN: Explore Links + Useful Student Toolkit */}
-          <div className="space-y-5 lg:col-span-3">
+          {/* CENTER COLUMN: Expanded Quick Links + Useful Student Toolkit */}
+          <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
             <nav aria-label="Wisdom Group Of Education Quick Links">
               <h2 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#F5B700]">
                 <span className="h-2 w-2 rounded-full bg-[#F5B700]" />
                 Quick Links
               </h2>
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm font-medium">
+              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <li>
                   <Link
                     href="/"
-                    className="text-slate-200 transition hover:text-[#F5B700]"
+                    className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#17171A] px-3.5 py-2.5 transition hover:border-[#F5B700]/50 hover:bg-[#1E1E22]"
                   >
-                    Home
+                    <div>
+                      <p className="text-sm font-bold text-white group-hover:text-[#F5B700]">
+                        Home
+                      </p>
+                      <p className="text-[11px] text-slate-400">
+                        Counseling desk &amp; scholars
+                      </p>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-[#F5B700]" />
                   </Link>
                 </li>
                 {SITE_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-slate-200 transition hover:text-[#F5B700]"
+                      className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#17171A] px-3.5 py-2.5 transition hover:border-[#F5B700]/50 hover:bg-[#1E1E22]"
                     >
-                      {item.label}
+                      <div className="min-w-0 pr-2">
+                        <p className="truncate text-sm font-bold text-white group-hover:text-[#F5B700]">
+                          {item.label}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-400">
+                          {QUICK_LINK_HINTS[item.href] ?? item.label}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-[#F5B700]" />
                     </Link>
                   </li>
                 ))}
@@ -204,12 +191,12 @@ export default function Footer() {
             </nav>
 
             {/* Useful Website Admission Checklist Box */}
-            <div className="rounded-xl border border-white/10 bg-[#17171A] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[#17171A] p-4 sm:p-5">
               <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white">
-                <Compass className="h-3.5 w-3.5 text-[#F5B700]" />
+                <Compass className="h-4 w-4 text-[#F5B700]" />
                 Free Student Toolkit
               </p>
-              <ul className="mt-2.5 space-y-1.5 text-xs text-slate-300">
+              <ul className="mt-3 grid grid-cols-1 gap-2 text-xs text-slate-300 sm:grid-cols-2">
                 <li className="flex items-start gap-1.5">
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F5B700]" />
                   <Link href="/services" className="hover:text-white">
@@ -228,6 +215,12 @@ export default function Footer() {
                     Book Guided Jaipur Campus Visit
                   </Link>
                 </li>
+                <li className="flex items-start gap-1.5">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F5B700]" />
+                  <Link href="/refer-and-earn" className="hover:text-white">
+                    Student Referral Rewards Desk
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
@@ -240,10 +233,10 @@ export default function Footer() {
             </h2>
 
             <div className="overflow-hidden rounded-2xl border border-[#F5B700]/35 bg-[#17171A] shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
-              <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#0A0A0A]">
+              <div className="relative aspect-square w-full overflow-hidden bg-[#0A0A0A]">
                 <Image
                   src="/images/director-ceo.webp"
-                  alt="CEO and Founder, Director of Wisdom Group Of Education"
+                  alt="Mr. Fateh Singh Rajawat — CEO and Founder, Director of Wisdom Group Of Education"
                   width={520}
                   height={693}
                   loading="lazy"
@@ -257,9 +250,14 @@ export default function Footer() {
               </div>
 
               <div className="space-y-2 p-4 pt-3">
-                <p className="font-editorial text-sm font-bold text-white">
-                  {SITE_CONFIG.brandTitle}
-                </p>
+                <div>
+                  <p className="font-editorial text-base font-extrabold text-white">
+                    Mr. Fateh Singh Rajawat
+                  </p>
+                  <p className="text-xs font-medium text-slate-400">
+                    {SITE_CONFIG.brandTitle}
+                  </p>
+                </div>
                 <p className="rounded-lg border border-[#F5B700]/25 bg-[#F5B700]/10 px-2.5 py-1.5 text-xs italic font-semibold text-[#F5B700]">
                   &ldquo;{SITE_CONFIG.tagline}&rdquo;
                 </p>
