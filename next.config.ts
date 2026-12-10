@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     localPatterns: [{ pathname: "/**" }],
   },
+  experimental: {
+    inlineCss: true,
+    optimizePackageImports: ["lucide-react"],
+  },
   poweredByHeader: false,
 };
 

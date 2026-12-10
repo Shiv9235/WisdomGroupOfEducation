@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -116,24 +115,30 @@ export default function HeroSection({ onSelectCourse }: HeroSectionProps) {
     <section className="relative">
       {/* Large Pulsing Campus Hero Matching Reference Layout */}
       <div className="relative flex items-center overflow-hidden bg-[#0A0A0A] md:min-h-[680px] lg:min-h-[720px]">
-        {/* Animated Campus Backdrop (Mobile Portrait + Desktop Widescreen) */}
+        {/* Animated Campus Backdrop (Responsive WebP Art Direction + High LCP Priority) */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/campus-hero-mobile.jpg"
-            alt="University Campus and Entrance Pathway"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center motion-safe:animate-pulse [animation-duration:14s] md:hidden"
-          />
-          <Image
-            src="/images/campus-hero.jpg"
-            alt="University Campus and Entrance Pathway"
-            fill
-            priority
-            sizes="100vw"
-            className="hidden object-cover object-[center_72%] motion-safe:animate-pulse [animation-duration:14s] md:block"
-          />
+          <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+            <source
+              media="(min-width: 768px)"
+              srcSet="/images/campus-hero.webp"
+              type="image/webp"
+            />
+            <source
+              media="(max-width: 767px)"
+              srcSet="/images/campus-hero-mobile.webp"
+              type="image/webp"
+            />
+            <img
+              src="/images/campus-hero.webp"
+              alt="University Campus and Entrance Pathway"
+              width={1376}
+              height={768}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="h-full w-full object-cover object-center md:object-[center_72%] motion-safe:animate-pulse [animation-duration:14s]"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/92 via-[#111111]/80 to-[#111111]/45" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#09090B]/75 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#09090B]/85 to-transparent" />

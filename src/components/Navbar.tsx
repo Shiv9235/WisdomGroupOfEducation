@@ -57,11 +57,12 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
           >
             <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] shadow-sm ring-2 ring-[#F5B700]/70 sm:h-12 sm:w-12">
               <Image
-                src="/images/wge-logo.png"
-                alt="Wisdom Group of Education Logo"
+                src="/images/wge-logo-96.webp"
+                alt="Wisdom Group Of Education Logo"
                 width={48}
                 height={48}
-                priority
+                loading="eager"
+                decoding="async"
                 className="h-full w-full scale-105 object-cover"
               />
             </span>

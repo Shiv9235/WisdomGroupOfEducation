@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import CourseExplorer from "@/components/CourseExplorer";
 import FloatingSocialDock from "@/components/FloatingSocialDock";
@@ -10,10 +11,16 @@ import Navbar from "@/components/Navbar";
 import OfficeTrustFaq from "@/components/OfficeTrustFaq";
 import ReferralSection from "@/components/ReferralSection";
 import ServicesGrid from "@/components/ServicesGrid";
-import LeadGateModal, {
-  LeadGateContext,
-} from "@/components/modals/LeadGateModal";
-import ScholarshipPopup from "@/components/modals/ScholarshipPopup";
+import type { LeadGateContext } from "@/components/modals/LeadGateModal";
+
+const LeadGateModal = dynamic(
+  () => import("@/components/modals/LeadGateModal"),
+  { ssr: false }
+);
+const ScholarshipPopup = dynamic(
+  () => import("@/components/modals/ScholarshipPopup"),
+  { ssr: false }
+);
 import {
   isLeadSubmittedInSession,
   LEAD_SUBMITTED_EVENT,
@@ -104,11 +111,13 @@ export default function LandingPageClient({
 
       <FloatingSocialDock />
 
-      <LeadGateModal
-        gateContext={gateContext}
-        isUnlocked={isUnlocked}
-        onClose={() => setGateContext(null)}
-      />
+      {gateContext ? (
+        <LeadGateModal
+          gateContext={gateContext}
+          isUnlocked={isUnlocked}
+          onClose={() => setGateContext(null)}
+        />
+      ) : null}
 
       <ScholarshipPopup hasOtherModalOpen={Boolean(gateContext)} />
     </>

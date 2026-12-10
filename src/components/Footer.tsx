@@ -14,10 +14,11 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#FAF7F2] p-0.5 ring-2 ring-[#D99B00]/70">
               <Image
-                src="/images/wge-logo.png"
-                alt="Wisdom Group of Education Logo"
+                src="/images/wge-logo-96.webp"
+                alt="Wisdom Group Of Education Logo"
                 width={48}
                 height={48}
+                loading="lazy"
                 className="h-full w-full scale-105 rounded-full object-cover"
               />
             </span>

@@ -42,48 +42,82 @@ export default function StudentGalleryArc() {
   const dragStartX = useRef(0);
   const dragStartScrollLeft = useRef(0);
   const isWrappingRef = useRef(false);
+  const trackClientWidthRef = useRef(0);
+  const singleSetWidthRef = useRef(0);
+  const cardMetricsRef = useRef<Array<{ offsetLeft: number; width: number }>>(
+    []
+  );
 
   const activeRealIndex = ((activeVirtualIndex % TOTAL) + TOTAL) % TOTAL;
+
+  const measureLayout = useCallback(() => {
+    const container = trackRef.current;
+    if (!container) return;
+
+    // Single batched read pass so scroll frames never trigger forced reflows
+    const trackClientWidth = container.clientWidth;
+    const metrics = cardRefs.current.map((card) =>
+      card
+        ? { offsetLeft: card.offsetLeft, width: card.offsetWidth }
+        : { offsetLeft: 0, width: 0 }
+    );
+
+    trackClientWidthRef.current = trackClientWidth;
+    cardMetricsRef.current = metrics;
+    singleSetWidthRef.current =
+      metrics[TOTAL] && metrics[0]
+        ? metrics[TOTAL].offsetLeft - metrics[0].offsetLeft
+        : 0;
+  }, []);
 
   const updateArcTransforms = useCallback(() => {
     const container = trackRef.current;
     if (!container) return;
 
-    const firstCard = cardRefs.current[0];
-    const secondSetFirstCard = cardRefs.current[TOTAL];
+    if (cardMetricsRef.current.length === 0) {
+      measureLayout();
+    }
 
-    // Seamless infinite wrap when scrolling into the outer clones
-    if (firstCard && secondSetFirstCard && !isWrappingRef.current) {
-      const singleSetWidth =
-        secondSetFirstCard.offsetLeft - firstCard.offsetLeft;
-      if (singleSetWidth > 0) {
-        if (container.scrollLeft < singleSetWidth * 0.45) {
-          isWrappingRef.current = true;
-          container.scrollLeft += singleSetWidth;
-          requestAnimationFrame(() => {
-            isWrappingRef.current = false;
-          });
-        } else if (container.scrollLeft > singleSetWidth * 1.55) {
-          isWrappingRef.current = true;
-          container.scrollLeft -= singleSetWidth;
-          requestAnimationFrame(() => {
-            isWrappingRef.current = false;
-          });
-        }
+    // Read only container.scrollLeft once (zero per-card layout reads)
+    let scrollLeft = container.scrollLeft;
+    const singleSetWidth = singleSetWidthRef.current;
+
+    // Seamless infinite wrap when scrolling into outer clones
+    if (singleSetWidth > 0 && !isWrappingRef.current) {
+      if (scrollLeft < singleSetWidth * 0.45) {
+        isWrappingRef.current = true;
+        scrollLeft += singleSetWidth;
+        container.scrollLeft = scrollLeft;
+        requestAnimationFrame(() => {
+          isWrappingRef.current = false;
+        });
+      } else if (scrollLeft > singleSetWidth * 1.55) {
+        isWrappingRef.current = true;
+        scrollLeft -= singleSetWidth;
+        container.scrollLeft = scrollLeft;
+        requestAnimationFrame(() => {
+          isWrappingRef.current = false;
+        });
       }
     }
 
-    const containerRect = container.getBoundingClientRect();
-    const viewportCenter = containerRect.left + containerRect.width / 2;
+    const viewportCenter = scrollLeft + trackClientWidthRef.current / 2;
 
     let closestIdx = INITIAL_VIRTUAL_INDEX;
     let closestDist = Infinity;
+    const writes: Array<{
+      card: HTMLDivElement;
+      rotateDeg: string;
+      translateY: string;
+      scale: string;
+    }> = [];
 
     cardRefs.current.forEach((card, idx) => {
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const cardCenter = rect.left + rect.width / 2;
-      const rawOffset = (cardCenter - viewportCenter) / (rect.width + 28);
+      const metric = cardMetricsRef.current[idx];
+      if (!card || !metric || metric.width === 0) return;
+
+      const cardCenter = metric.offsetLeft + metric.width / 2;
+      const rawOffset = (cardCenter - viewportCenter) / (metric.width + 28);
       const clampedOffset = Math.max(-2.6, Math.min(2.6, rawOffset));
       const absOffset = Math.abs(clampedOffset);
 
@@ -92,50 +126,70 @@ export default function StudentGalleryArc() {
         closestIdx = idx;
       }
 
-      const rotateDeg = clampedOffset * 2.5;
-      const translateY = Math.min(absOffset * absOffset * 10, 42);
-      const scale = 1.04 - Math.min(absOffset * 0.042, 0.11);
-
-      card.style.setProperty("--arc-rotate", `${rotateDeg.toFixed(2)}deg`);
-      card.style.setProperty("--arc-y", `${translateY.toFixed(1)}px`);
-      card.style.setProperty("--arc-scale", `${scale.toFixed(3)}`);
+      writes.push({
+        card,
+        rotateDeg: `${(clampedOffset * 2.5).toFixed(2)}deg`,
+        translateY: `${Math.min(absOffset * absOffset * 10, 42).toFixed(1)}px`,
+        scale: (1.04 - Math.min(absOffset * 0.042, 0.11)).toFixed(3),
+      });
     });
 
-    setActiveVirtualIndex(closestIdx);
-  }, []);
+    // Pure batched write pass
+    for (let i = 0; i < writes.length; i += 1) {
+      const { card, rotateDeg, translateY, scale } = writes[i];
+      card.style.setProperty("--arc-rotate", rotateDeg);
+      card.style.setProperty("--arc-y", translateY);
+      card.style.setProperty("--arc-scale", scale);
+    }
 
-  // Center the middle scholar immediately on initial render so left & right sides are full
+    setActiveVirtualIndex(closestIdx);
+  }, [measureLayout]);
+
+  // Center the middle scholar immediately on initial render without interleaved reads/writes
   useEffect(() => {
     const container = trackRef.current;
-    const initialCard = cardRefs.current[INITIAL_VIRTUAL_INDEX];
-    if (container && initialCard) {
+    measureLayout();
+    const initialMetric = cardMetricsRef.current[INITIAL_VIRTUAL_INDEX];
+    if (container && initialMetric && initialMetric.width > 0) {
       const targetLeft =
-        initialCard.offsetLeft -
-        (container.clientWidth - initialCard.clientWidth) / 2;
+        initialMetric.offsetLeft -
+        (trackClientWidthRef.current - initialMetric.width) / 2;
       container.scrollLeft = targetLeft;
     }
     updateArcTransforms();
-  }, [updateArcTransforms]);
+  }, [measureLayout, updateArcTransforms]);
 
   useEffect(() => {
     const container = trackRef.current;
     if (!container) return;
 
-    let rafId = 0;
+    let scrollRafId = 0;
     const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateArcTransforms);
+      cancelAnimationFrame(scrollRafId);
+      scrollRafId = requestAnimationFrame(updateArcTransforms);
     };
+
+    const onResize = () => {
+      measureLayout();
+      updateArcTransforms();
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(onResize)
+        : null;
+    resizeObserver?.observe(container);
 
     container.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateArcTransforms);
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(scrollRafId);
+      resizeObserver?.disconnect();
       container.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateArcTransforms);
+      window.removeEventListener("resize", onResize);
     };
-  }, [updateArcTransforms]);
+  }, [measureLayout, updateArcTransforms]);
 
   useEffect(() => {
     if (tappedVirtualIndex === null) return;
@@ -154,11 +208,11 @@ export default function StudentGalleryArc() {
     behavior: ScrollBehavior = "smooth"
   ) => {
     const container = trackRef.current;
-    const target = cardRefs.current[virtualIdx];
-    if (!container || !target) return;
+    const metric = cardMetricsRef.current[virtualIdx];
+    if (!container || !metric || metric.width === 0) return;
 
     const targetScrollLeft =
-      target.offsetLeft - (container.clientWidth - target.clientWidth) / 2;
+      metric.offsetLeft - (trackClientWidthRef.current - metric.width) / 2;
     container.scrollTo({ left: targetScrollLeft, behavior });
   };
 
@@ -168,12 +222,12 @@ export default function StudentGalleryArc() {
     const nextIdx = activeVirtualIndex + direction;
 
     if (container && (nextIdx < 1 || nextIdx >= LOOP_SCHOLARS.length - 1)) {
-      const centerCopyCard = cardRefs.current[currentNormalizedIdx];
-      if (centerCopyCard) {
+      const centerMetric = cardMetricsRef.current[currentNormalizedIdx];
+      if (centerMetric && centerMetric.width > 0) {
         isWrappingRef.current = true;
         container.scrollLeft =
-          centerCopyCard.offsetLeft -
-          (container.clientWidth - centerCopyCard.clientWidth) / 2;
+          centerMetric.offsetLeft -
+          (trackClientWidthRef.current - centerMetric.width) / 2;
         isWrappingRef.current = false;
       }
       scrollToVirtualCard(currentNormalizedIdx + direction, "smooth");
@@ -203,7 +257,7 @@ export default function StudentGalleryArc() {
     setIsDraggingTrack(false);
   };
 
-  // Scrub full-width bottom scrollbar across the 7 scholars in the center set
+  // Scrub full-width bottom scrollbar across the scholars in the center set
   const scrubFromClientX = useCallback((clientX: number) => {
     setTappedVirtualIndex(null);
     const bar = scrollbarRef.current;
@@ -214,12 +268,12 @@ export default function StudentGalleryArc() {
     const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
     const targetRealIdx = Math.min(TOTAL - 1, Math.floor(ratio * TOTAL));
     const targetVirtualIdx = TOTAL + targetRealIdx;
-    const targetCard = cardRefs.current[targetVirtualIdx];
+    const targetMetric = cardMetricsRef.current[targetVirtualIdx];
 
-    if (targetCard) {
+    if (targetMetric && targetMetric.width > 0) {
       const targetLeft =
-        targetCard.offsetLeft -
-        (container.clientWidth - targetCard.clientWidth) / 2;
+        targetMetric.offsetLeft -
+        (trackClientWidthRef.current - targetMetric.width) / 2;
       container.scrollTo({ left: targetLeft, behavior: "auto" });
     }
   }, []);
@@ -312,6 +366,8 @@ export default function StudentGalleryArc() {
                   src={student.image}
                   alt={`${student.name} — ${student.courseBadge} at ${student.college}`}
                   fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="(max-width: 640px) 290px, 325px"
                   draggable={false}
                   className={`object-cover object-top transition-all duration-500 ease-out ${
