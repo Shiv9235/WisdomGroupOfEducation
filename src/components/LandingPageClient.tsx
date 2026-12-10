@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import HowWeWork from "@/components/HowWeWork";
 import Navbar from "@/components/Navbar";
-import OfficeTrustFaq from "@/components/OfficeTrustFaq";
 import ReferralSection from "@/components/ReferralSection";
 import ServicesGrid from "@/components/ServicesGrid";
 import UniversityGridSection from "@/components/UniversityGridSection";
@@ -121,7 +120,6 @@ export default function LandingPageClient({
         />
         {studentGallery}
         <ReferralSection onOpenReferralModal={handleOpenReferralModal} />
-        <OfficeTrustFaq showFaq={false} />
       </main>
 
       <Footer />
