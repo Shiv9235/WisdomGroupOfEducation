@@ -10,10 +10,10 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "About Us | Wisdom Group of Education Jaipur",
+    absolute: "About Us | Wisdom Group Of Education",
   },
   description:
-    "Learn about Wisdom Group of Education (WGE) at R-Tech Mall, Jagatpura, Jaipur and our transparent 1-on-1 regular college admission mission.",
+    "Learn how Wisdom Group of Education (WGE) at R-Tech Mall, Jagatpura guides students in Jaipur with transparent university comparisons and admission support.",
   keywords: [
     "Best Education Consultancy in Jaipur",
     "Admission Consultancy in Jaipur",
@@ -40,12 +40,28 @@ export default function AboutPage() {
     "Hello Wisdom Group of Education (Wisdom Jaipur), I want free 1-on-1 regular college admission counseling."
   );
 
+  const aboutPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${SITE_CONFIG.domain}/about#webpage`,
+    url: `${SITE_CONFIG.domain}/about`,
+    name: "About Us | Wisdom Group Of Education",
+    description:
+      "Learn how Wisdom Group of Education (WGE) at R-Tech Mall, Jagatpura guides students in Jaipur with transparent university comparisons and admission support.",
+    isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+    about: { "@id": `${SITE_CONFIG.domain}/#organization` },
+  };
+
   return (
     <SubpageGateShell
       gateTitle="Verify Details to View About Wisdom Group"
       gateDescription="Submit your contact details once to explore Wisdom Group of Education (Wisdom Jaipur), our counseling model, and university network."
       gateSubmitLabel="Verify & View About Us"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
+      />
       <SubpageBanner
         title="About"
         accentWord="Wisdom Group of Education"

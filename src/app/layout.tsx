@@ -21,13 +21,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default:
-      "Wisdom Group of Education — College Admission Consultancy in Jaipur",
-    template: "%s | Wisdom Group of Education",
+    default: "Wisdom group of Education",
+    template: "%s | Wisdom Group Of Education",
   },
   description:
-    "Wisdom Group of Education — Best Education Consultancy & Admission Consultancy in Jaipur for University Admission in Rajasthan & Private Universities in India.",
-  applicationName: "Wisdom Group of Education",
+    "Get into top UGC-approved universities with Wisdom Group of Education, Jaipur. Book free 1-on-1 admission & scholarship counseling at R-Tech Mall, Jagatpura.",
+  applicationName: "Wisdom Group Of Education",
   keywords: [
     "Best Education Consultancy in Jaipur",
     "Admission Consultancy in Jaipur",
@@ -74,27 +73,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Wisdom Group of Education",
+    siteName: "Wisdom Group Of Education",
     url: `${SITE_CONFIG.domain}/`,
-    title:
-      "Wisdom Group of Education — College Admission Consultancy in Jaipur",
+    title: "Wisdom group of Education",
     description:
-      "Best Education Consultancy in Jaipur & Admission Consultancy in Jaipur (2027–28) — Wisdom Group of Education (WGE) guides University Admission in Rajasthan, Private University Admission in India, Online & Distance Education Admission, Scholarship Assistance & Campus Visit Assistance.",
+      "Get into top UGC-approved universities with Wisdom Group of Education, Jaipur. Book free 1-on-1 admission & scholarship counseling at R-Tech Mall, Jagatpura.",
     images: [
       {
         url: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
         width: 1200,
         height: 630,
-        alt: "Wisdom Group of Education — College Admission Consultancy in Jaipur",
+        alt: "Wisdom Group Of Education — College Admission Consultancy in Jaipur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Wisdom Group of Education — College Admission Consultancy in Jaipur",
+    title: "Wisdom group of Education",
     description:
-      "Wisdom Group of Education — Best Education Consultancy & College Admission Consultant Jaipur (2027–28) for University Admission in Rajasthan & India. Call +91 9119141611.",
+      "Get into top UGC-approved universities with Wisdom Group of Education, Jaipur. Book free 1-on-1 admission & scholarship counseling at R-Tech Mall, Jagatpura.",
     images: [`${SITE_CONFIG.domain}/og-wge-jaipur.png`],
   },
   robots: {
@@ -122,8 +119,11 @@ const structuredData = {
     {
       "@type": ["EducationalOrganization", "LocalBusiness"],
       "@id": `${SITE_CONFIG.domain}/#organization`,
-      name: "Wisdom Group of Education",
+      name: "Wisdom Group Of Education",
+      legalName: "Wisdom Group Of Education",
       alternateName: [
+        "Wisdom group of Education",
+        "Wisdom Group of Education",
         "Wisdom Jaipur",
         "Wisdom Group",
         "Wisdom Education",
@@ -136,12 +136,24 @@ const structuredData = {
         "WGE Jaipur",
       ],
       url: `${SITE_CONFIG.domain}/`,
-      logo: `${SITE_CONFIG.domain}/favicon-192x192.png`,
-      image: `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE_CONFIG.domain}/#logo`,
+        url: `${SITE_CONFIG.domain}/favicon-192x192.png`,
+        contentUrl: `${SITE_CONFIG.domain}/favicon-192x192.png`,
+        width: 192,
+        height: 192,
+        caption: "Wisdom Group Of Education Logo",
+      },
+      image: [
+        `${SITE_CONFIG.domain}/og-wge-jaipur.png`,
+        `${SITE_CONFIG.domain}/images/campus-hero.jpg`,
+      ],
       slogan: SITE_CONFIG.tagline,
       priceRange: "Free Counseling",
+      currenciesAccepted: "INR",
       description:
-        "Wisdom Group of Education (Wisdom Jaipur / Wisdom Education / WGE) is the Best Education Consultancy in Jaipur and College Admission Consultant Jaipur at R-Tech Mall, Jagatpura offering Higher Education Counselling Jaipur, University Admission in Rajasthan, Private University Admission in India, Online Education Admission, Distance Education Admission, Scholarship Assistance, Education Loan Assistance, Campus Visit Assistance, and Training & Placement Assistance.",
+        "Wisdom Group Of Education (Wisdom Jaipur / Wisdom Education / WGE) is the Best Education Consultancy in Jaipur and College Admission Consultant Jaipur at R-Tech Mall, Jagatpura offering Higher Education Counselling Jaipur, University Admission in Rajasthan, Private University Admission in India, Online Education Admission, Distance Education Admission, Scholarship Assistance, Education Loan Assistance, Campus Visit Assistance, and Training & Placement Assistance.",
       telephone: SITE_CONFIG.schemaPhone,
       email: SITE_CONFIG.email,
       hasMap: SITE_CONFIG.mapsUrl,
@@ -165,9 +177,9 @@ const structuredData = {
         "@type": "ContactPoint",
         telephone: SITE_CONFIG.schemaPhone,
         email: SITE_CONFIG.email,
-        contactType: "admissions",
+        contactType: "admissions consultancy",
         areaServed: "IN",
-        availableLanguage: ["en", "hi"],
+        availableLanguage: ["English", "Hindi"],
       },
       address: {
         "@type": "PostalAddress",
@@ -178,6 +190,8 @@ const structuredData = {
         addressCountry: SITE_CONFIG.country,
       },
       areaServed: [
+        { "@type": "AdministrativeArea", name: "Rajasthan" },
+        { "@type": "Country", name: "India" },
         { "@type": "Place", name: "Jagatpura, Jaipur" },
         { "@type": "Place", name: "Sitapura, Jaipur" },
         { "@type": "Place", name: "Pratap Nagar, Jaipur" },
@@ -193,21 +207,102 @@ const structuredData = {
         { "@type": "City", name: "Udaipur" },
         { "@type": "City", name: "Jodhpur" },
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        "@id": `${SITE_CONFIG.domain}/#service-catalog`,
+        name: "Admission & Higher Education Counseling Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "University Selection Assistance",
+              description:
+                "Unbiased 1-on-1 comparison of UGC, AICTE, PCI, and BCI-approved private universities for University Admission in Rajasthan and India.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Career Guidance & Higher Education Counselling Jaipur",
+              description:
+                "Personalized stream and degree counseling for regular on-campus, Online Education Admission, and Distance Education Admission.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Scholarship Assistance",
+              description:
+                "Evaluation of 12th/graduation scores, domicile, sports, and early-bird university merit fee waivers.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Education Loan Assistance",
+              description:
+                "Documentation support and bank coordination for student education loans.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Campus Visit Assistance",
+              description:
+                "Guided campus visits to inspect shortlisted private university campuses in Jaipur.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Training & Placement Assistance",
+              description:
+                "Ongoing guidance for industry internships, skill-building, and campus placement readiness.",
+            },
+          },
+        ],
+      },
       sameAs: [
         SITE_CONFIG.instagramUrl,
         `https://wa.me/${SITE_CONFIG.whatsappNumber}`,
       ],
     },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_CONFIG.domain}/#sitelinks`,
+      name: "Wisdom Group Of Education Primary Sitelinks",
+      numberOfItems: SITE_LINKS.length,
+      itemListElement: SITE_LINKS.map((link, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "SiteNavigationElement",
+          "@id": `${SITE_CONFIG.domain}${link.href}#nav`,
+          name: link.label,
+          description: link.description,
+          url: `${SITE_CONFIG.domain}${link.href}`,
+        },
+      })),
+    },
     ...SITE_LINKS.map((link) => ({
-      "@type": "SiteNavigationElement",
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.domain}${link.href}#sitelink-page`,
       name: link.label,
       description: link.description,
       url: `${SITE_CONFIG.domain}${link.href}`,
+      isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+      about: { "@id": `${SITE_CONFIG.domain}/#organization` },
     })),
     {
       "@type": "ItemList",
       "@id": `${SITE_CONFIG.domain}/#courses`,
-      name: "27 Regular Courses Offered via Wisdom Group of Education (2027-28)",
+      name: "27 Regular Courses Guided via Wisdom Group Of Education (2027-28)",
       numberOfItems: COURSES.length,
       itemListElement: COURSES.map((course, index) => ({
         "@type": "ListItem",
@@ -216,6 +311,7 @@ const structuredData = {
           "@type": "Course",
           name: course.name,
           description: `${course.fullTitle} — ${course.level} Regular Course`,
+          educationalLevel: course.level,
           courseMode: "onsite",
           provider: {
             "@id": `${SITE_CONFIG.domain}/#organization`,

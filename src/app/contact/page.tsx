@@ -8,10 +8,10 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Contact Us & Jagatpura Office | WGE Jaipur",
+    absolute: "Contact Us | Wisdom Group Of Education",
   },
   description:
-    "Visit WGE Jaipur at BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur during office hours or call +91 9119141611 for admission support.",
+    "Visit Wisdom Group of Education at BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611 for free 1-on-1 admission counseling.",
   keywords: [
     "Best Education Consultancy in Jaipur",
     "Admission Consultancy in Jaipur",
@@ -35,12 +35,28 @@ export default function ContactPage() {
     ...SITE_CONFIG.catchments.tier3,
   ];
 
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${SITE_CONFIG.domain}/contact#webpage`,
+    url: `${SITE_CONFIG.domain}/contact`,
+    name: "Contact Us | Wisdom Group Of Education",
+    description:
+      "Visit Wisdom Group of Education at BK 29-30, 3rd Floor, R-Tech Mall, Jagatpura, Jaipur or call +91 9119141611 for free 1-on-1 admission counseling.",
+    isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+    mainEntity: { "@id": `${SITE_CONFIG.domain}/#organization` },
+  };
+
   return (
     <SubpageGateShell
       gateTitle="Verify Details to View Office Contact & FAQ"
       gateDescription="Enter your details once to unlock full contact details, walk-in directions for R-Tech Mall Jagatpura, and FAQs."
       gateSubmitLabel="Verify & View Contact"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
       <SubpageBanner
         title="Contact"
         accentWord="Wisdom Jaipur"

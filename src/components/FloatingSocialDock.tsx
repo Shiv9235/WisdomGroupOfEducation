@@ -5,7 +5,7 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/siteConfig";
 
 export default function FloatingSocialDock() {
   const whatsappUrl = buildWhatsAppUrl(
-    "Hello WGE Team, I am visiting www.wisdomjaipur.com and need regular admission guidance."
+    "Hello WGE Team, I am visiting wisdomjaipur.com and need regular admission guidance."
   );
 
   const buttonClass =

@@ -6,10 +6,10 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "27 Regular Courses | Wisdom Group of Education",
+    absolute: "Courses | Wisdom Group Of Education",
   },
   description:
-    "Explore 27 regular offline courses including BBA, MBA, BCA, MCA, B.Tech, B.Pharm, LLB, B.Sc, BA, and Ph.D via Wisdom Group of Education.",
+    "Explore UG, PG, Diploma & Ph.D. programs with Wisdom Group of Education—B.Tech, MBA, B.Pharma, BPT, Agriculture & Law admissions in Jaipur and across India.",
   keywords: [
     "Best Education Consultancy in Jaipur",
     "Admission Consultancy in Jaipur",
@@ -29,6 +29,47 @@ export const metadata: Metadata = {
   },
 };
 
+const coursesPageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_CONFIG.domain}/courses#webpage`,
+      url: `${SITE_CONFIG.domain}/courses`,
+      name: "Courses | Wisdom Group Of Education",
+      description:
+        "Explore UG, PG, Diploma & Ph.D. programs with Wisdom Group of Education—B.Tech, MBA, B.Pharma, BPT, Agriculture & Law admissions in Jaipur and across India.",
+      isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+      about: { "@id": `${SITE_CONFIG.domain}/#courses` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_CONFIG.domain}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Courses",
+          item: `${SITE_CONFIG.domain}/courses`,
+        },
+      ],
+    },
+  ],
+};
+
 export default function CoursesPage() {
-  return <CoursesDirectoryClient />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesPageSchema) }}
+      />
+      <CoursesDirectoryClient />
+    </>
+  );
 }

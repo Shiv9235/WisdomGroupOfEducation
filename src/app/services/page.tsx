@@ -15,10 +15,10 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Admission & Scholarship Services | WGE Jaipur",
+    absolute: "Services | Wisdom Group Of Education",
   },
   description:
-    "Get free 1-on-1 counseling, direct regular admission, merit scholarships, education loan help, and placement support with WGE Jaipur.",
+    "Free 1-on-1 career counseling, university shortlisting, fee comparison, and scholarship assistance by Wisdom Group of Education in Jagatpura, Jaipur.",
   keywords: [
     "Best Education Consultancy in Jaipur",
     "Admission Consultancy in Jaipur",
@@ -43,12 +43,28 @@ const SERVICE_ICONS: Record<string, typeof Landmark> = {
 };
 
 export default function ServicesPage() {
+  const servicesPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_CONFIG.domain}/services#webpage`,
+    url: `${SITE_CONFIG.domain}/services`,
+    name: "Services | Wisdom Group Of Education",
+    description:
+      "Free 1-on-1 career counseling, university shortlisting, fee comparison, and scholarship assistance by Wisdom Group of Education in Jagatpura, Jaipur.",
+    isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+    mainEntity: { "@id": `${SITE_CONFIG.domain}/#service-catalog` },
+  };
+
   return (
     <SubpageGateShell
       gateTitle="Verify Details to Access Admission Services"
       gateDescription="Verify your contact details once to unlock full details on College Counseling, Easy Loan Process, Free Campus Tours & Placement Support."
       gateSubmitLabel="Verify & View Services"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesPageSchema) }}
+      />
       <SubpageBanner
         title="Student Admission"
         accentWord="Services"

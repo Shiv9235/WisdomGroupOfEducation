@@ -2,14 +2,14 @@ Options -Indexes
 DirectoryIndex index.html
 RewriteEngine On
 
-# Force HTTPS (supports LiteSpeed / proxy X-Forwarded-Proto safely)
+# Redirect www.wisdomjaipur.com (HTTP or HTTPS) to canonical root domain (https://wisdomjaipur.com)
+RewriteCond %{HTTP_HOST} ^www\.wisdomjaipur\.com$ [NC]
+RewriteRule ^(.*)$ https://wisdomjaipur.com/$1 [L,R=301]
+
+# Force HTTPS on root domain (supports LiteSpeed / proxy X-Forwarded-Proto safely)
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [L,R=301]
-
-# Redirect non-www (wisdomjaipur.com) to canonical www.wisdomjaipur.com
-RewriteCond %{HTTP_HOST} ^wisdomjaipur\.com$ [NC]
-RewriteRule ^(.*)$ https://www.wisdomjaipur.com/$1 [L,R=301]
+RewriteRule ^(.*)$ https://wisdomjaipur.com/$1 [L,R=301]
 
 # Route /api/lead to PHP Telegram handler
 RewriteRule ^api/lead/?$ api/lead.php [L,QSA]

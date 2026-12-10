@@ -1,9 +1,9 @@
 {
   "@context": "https://schema.org",
   "@type": ["EducationalOrganization", "LocalBusiness"],
-  "@id": "https://www.wisdomjaipur.com/#organization",
-  "name": "Wisdom Group of Education",
-  "legalName": "Wisdom Group of Education",
+  "@id": "https://wisdomjaipur.com/#organization",
+  "name": "Wisdom Group Of Education",
+  "legalName": "Wisdom Group Of Education",
   "alternateName": [
     "Wisdom Jaipur",
     "Wisdom Group",
@@ -25,13 +25,13 @@
     "Higher Education Counselling Jaipur"
   ],
   "slogan": "Knowledge is Power; Wisdom Deliver It.",
-  "url": "https://www.wisdomjaipur.com/",
-  "logo": "https://www.wisdomjaipur.com/images/wge-logo.png",
-  "image": "https://www.wisdomjaipur.com/og-wge-jaipur.png",
+  "url": "https://wisdomjaipur.com/",
+  "logo": "https://wisdomjaipur.com/favicon-192x192.png",
+  "image": "https://wisdomjaipur.com/og-wge-jaipur.png",
   "telephone": "+91-9119141611",
   "email": "wisdomgroupofeducation1@gmail.com",
   "priceRange": "Free Counseling",
-  "academicSession": "2026-27",
+  "academicSession": "2027-28",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "BK 29-30, Third Floor, R-Tech Mall, Jagatpura",
@@ -102,9 +102,9 @@
     "PH.D"
   ],
   "knowledgeEndpoints": {
-    "llmsTxt": "https://www.wisdomjaipur.com/llms.txt",
-    "llmsFullTxt": "https://www.wisdomjaipur.com/llms-full.txt",
-    "aiTxt": "https://www.wisdomjaipur.com/ai.txt",
-    "sitemap": "https://www.wisdomjaipur.com/sitemap.xml"
+    "llmsTxt": "https://wisdomjaipur.com/llms.txt",
+    "llmsFullTxt": "https://wisdomjaipur.com/llms-full.txt",
+    "aiTxt": "https://wisdomjaipur.com/ai.txt",
+    "sitemap": "https://wisdomjaipur.com/sitemap.xml"
   }
 }

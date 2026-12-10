@@ -8,10 +8,10 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Refer & Earn | Wisdom Group of Education",
+    absolute: "Refer & Earn | Wisdom Group Of Education",
   },
   description:
-    "Refer 12th pass-outs and graduates for regular university admissions with Wisdom Group of Education Jaipur and earn student referral rewards.",
+    "Refer students for college admissions with Wisdom Group of Education Jaipur and earn attractive referral rewards. Connect with our Jagatpura counseling team.",
   keywords: [
     "Wisdom Group referral program",
     "Wisdom Jaipur refer and earn",
@@ -27,12 +27,28 @@ export default function ReferAndEarnPage() {
     "Hello Wisdom Group of Education, I would like details on your Refer Students & Earn Attractive Incentives program."
   );
 
+  const referPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_CONFIG.domain}/refer-and-earn#webpage`,
+    url: `${SITE_CONFIG.domain}/refer-and-earn`,
+    name: "Refer & Earn | Wisdom Group Of Education",
+    description:
+      "Refer students for college admissions with Wisdom Group of Education Jaipur and earn attractive referral rewards. Connect with our Jagatpura counseling team.",
+    isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+    about: { "@id": `${SITE_CONFIG.domain}/#organization` },
+  };
+
   return (
     <SubpageGateShell
       gateTitle="Verify Details to Access Referral Desk"
       gateDescription="Verify your details once to submit student referrals and partner with Wisdom Group of Education (Wisdom Jaipur)."
       gateSubmitLabel="Verify & Open Referral Desk"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(referPageSchema) }}
+      />
       <SubpageBanner
         title="Refer Students &"
         accentWord="Earn Incentives"

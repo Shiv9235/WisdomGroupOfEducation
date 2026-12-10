@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Frequently Asked Questions (FAQ) | Wisdom Group of Education",
+    absolute: "FAQ | Wisdom Group Of Education",
   },
   description:
     "Answers to common questions about free admission guidance, private university shortlisting, merit scholarships, education loans, and WGE Jagatpura.",
@@ -29,8 +29,24 @@ export default function FaqPage() {
     "Hello WGE Team, I checked the FAQ page and have a question about 2027-28 regular college admissions."
   );
 
+  const faqPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_CONFIG.domain}/faq#webpage`,
+    url: `${SITE_CONFIG.domain}/faq`,
+    name: "FAQ | Wisdom Group Of Education",
+    description:
+      "Answers to common questions about free admission guidance, private university shortlisting, merit scholarships, education loans, and WGE Jagatpura.",
+    isPartOf: { "@id": `${SITE_CONFIG.domain}/#website` },
+    mainEntity: { "@id": `${SITE_CONFIG.domain}/#faq` },
+  };
+
   return (
     <SubpageGateShell requireVerification={false}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
+      />
       <SubpageBanner
         title="Frequently Asked"
         accentWord="Questions"

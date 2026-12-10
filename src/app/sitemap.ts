@@ -3,7 +3,7 @@ import { SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 
 export const dynamic = "force-static";
 
-const LAST_MODIFIED_ISO = "2026-12-09";
+const LAST_MODIFIED_ISO = "2026-12-10";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
