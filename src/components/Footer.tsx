@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Award,
   CheckCircle2,
   Compass,
   Mail,
@@ -69,10 +68,6 @@ export default function Footer() {
             <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#18181B] px-3.5 py-2.5 text-xs font-semibold text-slate-100">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#F5B700]" />
               UGC / AICTE / PCI / BCI Approved
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-xl border border-[#F5B700]/40 bg-[#F5B700]/10 px-3.5 py-2.5 text-xs font-bold text-[#F5B700]">
-              <Award className="h-4 w-4 shrink-0" />
-              ₹0 Student Counseling Fee
             </span>
           </div>
         </div>
