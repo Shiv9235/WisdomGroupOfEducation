@@ -47,42 +47,42 @@ export default function UniversityGridSection({
   return (
     <section
       id="universities"
-      className="scroll-mt-20 border-b border-[#E7E0D5] bg-white py-12 sm:py-16"
+      className="scroll-mt-20 border-b border-[#E5E9F0] bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mx-auto mb-7 max-w-3xl text-center">
-          <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#D99B00]/40 bg-[#F5B700]/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-            <Sparkles className="h-3.5 w-3.5 text-[#D99B00]" />
+        <div className="mx-auto mb-8 max-w-3xl text-center">
+          <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#FFF3D3] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#B87305]">
+            <Sparkles className="h-3.5 w-3.5 text-[#B87305]" />
             <span>Top Partner Universities</span>
           </span>
-          <h2 className="font-editorial text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+          <h2 className="font-editorial text-2xl font-extrabold tracking-[-0.02em] text-[#182845] sm:text-4xl">
             Compare &amp; Apply to India&apos;s Top Private Universities
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-[#526179] sm:text-base">
             Explore UGC, AICTE, PCI &amp; BCI-approved regular degree campuses in
             Jaipur and across India with 2027–28 brochures, fee comparison, and
             merit scholarships.
           </p>
         </div>
 
-        {/* Search & Filter Bar (Jet Black + Gold Theme) */}
-        <div className="mb-7 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#D99B00]/35 bg-[#111111] p-4 shadow-lg sm:p-5 lg:flex-row">
+        {/* G-UniBridge Deep Sapphire Search & Filter Card */}
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 rounded-[20px] border border-[#2F3E67]/30 bg-[#1C2747] p-4 shadow-[0_18px_40px_rgba(20,30,60,0.12)] sm:p-5 lg:flex-row">
           <div className="relative w-full lg:w-96">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#526179]" />
             <input
               type="text"
               placeholder="Search universities, cities, or courses..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl bg-white py-2.5 pl-10 pr-8 text-xs font-medium text-[#111111] placeholder-[#475569] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#F5B700] sm:text-sm"
+              className="w-full rounded-full bg-white py-2.5 pl-10 pr-8 text-xs font-medium text-[#182845] placeholder-[#526179] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#F4B52D] sm:text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear university search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#475569] hover:text-[#111111]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#526179] hover:text-[#182845]"
               >
                 ✕
               </button>
@@ -93,7 +93,7 @@ export default function UniversityGridSection({
             <div className="flex w-full items-center gap-2 sm:w-auto">
               <label
                 htmlFor="home-uni-stream"
-                className="shrink-0 text-xs font-bold text-[#F5B700]"
+                className="shrink-0 text-xs font-bold text-[#F9C765]"
               >
                 Filter by Stream:
               </label>
@@ -101,7 +101,7 @@ export default function UniversityGridSection({
                 id="home-uni-stream"
                 value={filterStream}
                 onChange={(e) => setFilterStream(e.target.value)}
-                className="w-full cursor-pointer rounded-xl border border-[#D99B00]/40 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#111111] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#F5B700] sm:w-auto sm:text-sm"
+                className="w-full cursor-pointer rounded-full border border-white/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#182845] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#F4B52D] sm:w-auto sm:text-sm"
               >
                 <option value="all">All Streams</option>
                 {UNIVERSITY_STREAMS.map((stream) => (
@@ -114,20 +114,20 @@ export default function UniversityGridSection({
 
             <Link
               href="/universities"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F5B700] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#F4B52D] px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#182845] shadow-xs transition hover:bg-[#f7c04a]"
             >
               <span>Explore All</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="whitespace-nowrap text-xs font-medium text-slate-300">
+          <div className="whitespace-nowrap text-xs font-medium text-[#E2EAF8]">
             Showing{" "}
             <strong className="font-bold text-white">
               {displayedUniversities.length}
             </strong>{" "}
             of{" "}
-            <strong className="font-bold text-[#F5B700]">
+            <strong className="font-bold text-[#F4B52D]">
               {filteredUniversities.length}
             </strong>{" "}
             Universities
@@ -136,11 +136,11 @@ export default function UniversityGridSection({
 
         {/* 3-Column University Cards Grid */}
         {displayedUniversities.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#E7E0D5] bg-[#FAF7F2] py-14 text-center">
-            <h3 className="font-editorial text-lg font-bold text-[#111111]">
+          <div className="rounded-[20px] border border-dashed border-[#E5E9F0] bg-[#F7F8FA] py-14 text-center">
+            <h3 className="font-editorial text-lg font-bold text-[#182845]">
               No universities matched your search
             </h3>
-            <p className="mt-1 text-sm text-[#475569]">
+            <p className="mt-1 text-sm text-[#526179]">
               Try clearing your search or choosing &ldquo;All Streams&rdquo; to
               browse all partner campuses.
             </p>
@@ -150,7 +150,7 @@ export default function UniversityGridSection({
                 setSearchQuery("");
                 setFilterStream("all");
               }}
-              className="mt-4 rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#F5B700] hover:text-[#0A0A0A]"
+              className="mt-4 rounded-full bg-[#2F3E67] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#26365D]"
             >
               Reset Filters
             </button>
@@ -169,10 +169,10 @@ export default function UniversityGridSection({
         )}
 
         {/* Centered CTA Button */}
-        <div className="mt-8 flex justify-center">
+        <div className="mt-9 flex justify-center">
           <Link
             href="/universities"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:bg-[#D99B00]"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F4B52D] px-8 py-3 text-sm font-extrabold uppercase tracking-wider text-[#182845] shadow-sm transition hover:bg-[#f7c04a] hover:shadow-[0_8px_20px_rgba(244,181,45,0.35)]"
           >
             <span>Show All {PARTNER_UNIVERSITIES.length} Universities</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

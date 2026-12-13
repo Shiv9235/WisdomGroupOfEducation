@@ -66,26 +66,26 @@ export default function LeadCaptureForm({
     onSuccess: onSubmitted,
   });
 
-  const labelTextClass = darkSurface ? "text-slate-100" : "text-[#111111]";
+  const labelTextClass = darkSurface ? "text-slate-100" : "text-[#182845]";
   const baseInputClass =
-    "w-full min-h-[44px] rounded-xl border bg-[#FAF7F2]/60 px-3.5 py-2.5 text-base text-[#111111] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-700";
+    "w-full min-h-[44px] rounded-xl border bg-[#F7F8FA]/80 px-3.5 py-2.5 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-700";
 
   const getBorderClass = (hasError?: string) =>
     hasError
       ? "border-[#C8102E] focus:border-[#C8102E] focus:ring-[#C8102E]/20"
-      : "border-[#E7E0D5] focus:border-[#141414] focus:ring-[#D99B00]/30";
+      : "border-[#E5E9F0] focus:border-[#2F3E67] focus:ring-[#2F3E67]/15";
 
   if (isSuccess && submittedData) {
     return (
       <div
         className={`rounded-xl border p-5 sm:p-6 ${
           darkSurface
-            ? "border-emerald-400/40 bg-white/10 text-white"
-            : "border-emerald-200 bg-emerald-50/90 text-[#111111]"
+            ? "border-[#25A244]/40 bg-white/10 text-white"
+            : "border-[#25A244]/30 bg-[#E3F7EA] text-[#182845]"
         }`}
       >
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 ring-1 ring-emerald-300">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E3F7EA] text-[#1A8C4D] ring-1 ring-[#1A8C4D]/30">
             <CheckCircle2 className="h-6 w-6" />
           </span>
           <div className="space-y-1.5">
@@ -94,14 +94,14 @@ export default function LeadCaptureForm({
             </h4>
             <p
               className={`text-sm font-bold ${
-                darkSurface ? "text-emerald-300" : "text-emerald-800"
+                darkSurface ? "text-emerald-300" : "text-[#1A8C4D]"
               }`}
             >
               Someone from our team will contact you soon.
             </p>
             <p
               className={`text-xs leading-relaxed ${
-                darkSurface ? "text-slate-200" : "text-[#475569]"
+                darkSurface ? "text-slate-200" : "text-[#526179]"
               }`}
             >
               Our admission counselor at R-Tech Mall, Jagatpura, Jaipur will
@@ -116,7 +116,7 @@ export default function LeadCaptureForm({
             href={whatsappSuccessUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="tabular-nums inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D]"
+            className="tabular-nums inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#25A244] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1f8d3a]"
           >
             <MessageCircle className="h-4 w-4" />
             Chat on WhatsApp Now
@@ -126,10 +126,10 @@ export default function LeadCaptureForm({
             <button
               type="button"
               onClick={onCloseModal}
-              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border px-4 py-2.5 text-sm font-bold transition ${
+              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-full border px-4 py-2.5 text-sm font-bold transition ${
                 darkSurface
                   ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
-                  : "border-[#E7E0D5] bg-white text-[#111111] hover:bg-[#FAF7F2]"
+                  : "border-[#E5E9F0] bg-white text-[#182845] hover:bg-[#F7F8FA]"
               }`}
             >
               Close
@@ -141,7 +141,7 @@ export default function LeadCaptureForm({
               className={`inline-flex min-h-[40px] items-center justify-center text-xs font-bold underline underline-offset-4 ${
                 darkSurface
                   ? "text-slate-200 hover:text-white"
-                  : "text-[#141414] hover:text-[#D99B00]"
+                  : "text-[#2F3E67] hover:text-[#B87305]"
               }`}
             >
               Refer Another Student
@@ -224,7 +224,7 @@ export default function LeadCaptureForm({
               Your WhatsApp / Mobile <span className="text-[#C8102E]">*</span>
             </label>
             <div className="flex items-stretch">
-              <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E7E0D5] bg-[#FAF7F2] px-3 text-sm font-bold text-[#141414]">
+              <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E5E9F0] bg-[#F7F8FA] px-3 text-sm font-bold text-[#182845]">
                 +91
               </span>
               <input
@@ -289,7 +289,7 @@ export default function LeadCaptureForm({
             <span className="text-[#C8102E]">*</span>
           </label>
           <div className="flex items-stretch">
-            <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E7E0D5] bg-[#FAF7F2] px-3 text-sm font-bold text-[#141414]">
+            <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E5E9F0] bg-[#F7F8FA] px-3 text-sm font-bold text-[#182845]">
               +91
             </span>
             <input
@@ -402,7 +402,7 @@ export default function LeadCaptureForm({
             value={values.message}
             onChange={(e) => setField("message", e.target.value)}
             placeholder={messagePlaceholder}
-            className={`${baseInputClass} border-[#E7E0D5] focus:border-[#141414] focus:ring-[#D99B00]/30`}
+            className={`${baseInputClass} border-[#E5E9F0] focus:border-[#2F3E67] focus:ring-[#2F3E67]/15`}
           />
         </div>
       )}
@@ -410,7 +410,7 @@ export default function LeadCaptureForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-5 py-3 text-base font-bold text-[#0A0A0A] shadow-sm transition hover:bg-[#D99B00] focus:outline-none focus:ring-2 focus:ring-[#F5B700] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-75"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#F4B52D] px-5 py-3 text-base font-bold text-[#182845] shadow-xs transition hover:bg-[#f7c04a] hover:shadow-[0_8px_20px_rgba(244,181,45,0.3)] focus:outline-none focus:ring-2 focus:ring-[#F4B52D] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-75"
       >
         {isSubmitting ? (
           <>

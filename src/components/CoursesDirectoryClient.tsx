@@ -89,23 +89,23 @@ export default function CoursesDirectoryClient() {
     <>
       <Navbar onOpenCounseling={handleOpenCounseling} />
 
-      <main className="bg-[#FAF7F2]">
+      <main className="bg-[#F7F8FA]">
         {/* Directory Header */}
-        <section className="border-b-2 border-[#F5B700]/40 bg-[#111111] py-10 text-white sm:py-14">
+        <section className="border-b-2 border-[#F4B52D]/45 bg-[#1C2747] py-10 text-white sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold text-white transition hover:bg-white/20"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-1 text-xs font-bold text-white transition hover:bg-white/20"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#F5B700]" />
+              <ArrowLeft className="h-3.5 w-3.5 text-[#F4B52D]" />
               Back to Home
             </Link>
 
-            <h1 className="mt-4 font-editorial text-2xl font-extrabold leading-tight sm:text-4xl">
+            <h1 className="mt-4 font-editorial text-2xl font-extrabold leading-tight tracking-[-0.02em] sm:text-4xl">
               All Registered Regular Courses{" "}
-              <span className="text-[#F5B700]">(2027–28)</span>
+              <span className="text-[#F4B52D]">(2027–28)</span>
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#E2EAF8] sm:text-base">
               Browse every offline, full-time regular degree and diploma offered
               through {SITE_CONFIG.name}. Tap any course to check university
               options, fee structures, and merit scholarships.
@@ -122,21 +122,21 @@ export default function CoursesDirectoryClient() {
                   Search all registered courses
                 </label>
                 <div className="relative flex items-center">
-                  <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#475569]" />
+                  <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[#526179]" />
                   <input
                     id="all-courses-search"
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search courses (e.g. BBA, B.Tech, BPT, Law, Ph.D)..."
-                    className="min-h-[48px] w-full rounded-xl border border-[#E7E0D5] bg-white pl-10 pr-10 text-base text-[#111111] shadow-xs placeholder:text-slate-400 focus:border-[#141414] focus:outline-none focus:ring-2 focus:ring-[#D99B00]/30"
+                    className="min-h-[48px] w-full rounded-full border border-[#E5E9F0] bg-white pl-11 pr-10 text-base text-[#182845] shadow-xs placeholder:text-[#526179]/70 focus:border-[#2F3E67] focus:outline-none focus:ring-2 focus:ring-[#2F3E67]/15"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
                       aria-label="Clear search"
-                      className="absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#475569] hover:bg-[#FAF7F2] hover:text-[#0A0A0A]"
+                      className="absolute right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full text-[#526179] hover:bg-[#F7F8FA] hover:text-[#182845]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -160,8 +160,8 @@ export default function CoursesDirectoryClient() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition sm:min-h-[44px] sm:text-sm ${
                         isActive
-                          ? "border-[#111111] bg-[#111111] text-white shadow-sm"
-                          : "border-[#E7E0D5] bg-white text-[#111111] hover:border-[#D99B00]"
+                          ? "border-[#1C2747] bg-[#1C2747] text-white shadow-sm"
+                          : "border-[#E5E9F0] bg-white text-[#182845] hover:border-[#2F3E67]"
                       }`}
                     >
                       {tab.label}
@@ -183,8 +183,8 @@ export default function CoursesDirectoryClient() {
                 ))}
               </div>
             ) : (
-              <div className="mt-6 rounded-2xl border border-[#E7E0D5] bg-white p-8 text-center">
-                <p className="font-editorial text-lg font-bold text-[#111111]">
+              <div className="mt-6 rounded-[20px] border border-[#E5E9F0] bg-white p-8 text-center">
+                <p className="font-editorial text-lg font-bold text-[#182845]">
                   No courses matched &ldquo;{searchQuery}&rdquo;
                 </p>
                 <button
@@ -193,7 +193,7 @@ export default function CoursesDirectoryClient() {
                     setSearchQuery("");
                     setActiveTab("all");
                   }}
-                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#111111] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0A0A0A]"
+                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#2F3E67] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#26365D]"
                 >
                   Show All Courses
                 </button>

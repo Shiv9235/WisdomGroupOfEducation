@@ -67,12 +67,12 @@ export default function ContactPage() {
 
       <OfficeTrustFaq />
 
-      <section className="border-t border-[#E7E0D5] bg-white py-10 sm:py-12">
+      <section className="border-t border-[#E5E9F0] bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-editorial text-xl font-bold text-[#111111]">
+          <h2 className="font-editorial text-xl font-extrabold text-[#182845]">
             Cities &amp; Neighborhoods We Counsel From
           </h2>
-          <p className="mt-1.5 text-sm text-[#475569]">
+          <p className="mt-1.5 text-sm text-[#526179]">
             Families across Jaipur and Rajasthan visit Wisdom Education at
             R-Tech Mall, Jagatpura or connect via WhatsApp ({SITE_CONFIG.phoneDisplay}
             ):
@@ -81,7 +81,7 @@ export default function ContactPage() {
             {allAreas.map((area) => (
               <span
                 key={area}
-                className="rounded-full border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#111111]"
+                className="rounded-full border border-[#E5E9F0] bg-[#F7F8FA] px-3.5 py-1 text-xs font-semibold text-[#182845]"
               >
                 {area}
               </span>

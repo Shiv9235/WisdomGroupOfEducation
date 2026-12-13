@@ -296,21 +296,21 @@ export default function StudentGalleryArc() {
   return (
     <section
       id="student-gallery"
-      className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip bg-[#F8F9FA] py-20 md:py-28 select-none"
+      className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip border-b border-[#E5E9F0] bg-[#F7F8FA] py-20 md:py-28 select-none"
     >
       {/* Section Header */}
       <div className="mx-auto max-w-5xl px-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800]">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#1C2747] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#F4B52D]">
           <Sparkles className="h-3.5 w-3.5" />
           WGE Hall of Scholars
         </span>
 
-        <h2 className="mt-5 text-3xl font-extrabold uppercase tracking-tight text-[#111111] sm:text-5xl">
+        <h2 className="mt-5 text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#182845] sm:text-5xl">
           Real Students.{" "}
-          <span className="text-[#F5B800]">Real Campuses.</span>
+          <span className="text-[#B87305]">Real Campuses.</span>
         </h2>
 
-        <p className="mx-auto mt-3 max-w-2xl text-base text-[#4B5563] sm:text-lg">
+        <p className="mx-auto mt-3 max-w-2xl text-base text-[#526179] sm:text-lg">
           From 1-on-1 counseling at R-Tech Mall, Jagatpura to top universities
           and careers—hover over any scholar to read their WGE story.
         </p>
@@ -352,16 +352,16 @@ export default function StudentGalleryArc() {
                   ? "rotate(0deg) translateY(-10px) scale(1.05)"
                   : "rotate(var(--arc-rotate, 0deg)) translateY(var(--arc-y, 0px)) scale(var(--arc-scale, 1))",
               }}
-              className={`group relative w-[82vw] max-w-[325px] shrink-0 snap-center rounded-[26px] border bg-white p-3.5 transition-all duration-500 ease-out sm:w-[325px] ${
+              className={`group relative w-[82vw] max-w-[325px] shrink-0 snap-center rounded-[24px] border bg-white p-3.5 transition-all duration-500 ease-out sm:w-[325px] ${
                 isRevealed
-                  ? "z-30 border-[#F5B800] ring-2 ring-[#F5B800]/60 shadow-[0_28px_65px_rgba(17,17,17,0.18)]"
+                  ? "z-30 border-[#F4B52D] ring-2 ring-[#F4B52D]/60 shadow-[0_24px_56px_rgba(20,30,60,0.2)]"
                   : isCenter
-                    ? "z-20 border-black/10 ring-1 ring-[#F5B800]/40 shadow-[0_26px_55px_rgba(17,17,17,0.14)]"
-                    : "z-10 border-black/[0.06] shadow-[0_14px_35px_rgba(17,17,17,0.07)]"
+                    ? "z-20 border-[#2F3E67]/20 ring-1 ring-[#F4B52D]/45 shadow-[0_18px_40px_rgba(20,30,60,0.14)]"
+                    : "z-10 border-[#E5E9F0] shadow-[0_10px_28px_rgba(20,30,60,0.07)]"
               }`}
             >
               {/* Scholar Portrait + Blur-on-Hover WGE Testimonial Reveal */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-[#111111]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-[#182845]">
                 <Image
                   src={student.image}
                   alt={`${student.name} — ${student.courseBadge} at ${student.college}`}
@@ -385,11 +385,11 @@ export default function StudentGalleryArc() {
                       : "opacity-100 group-hover:opacity-0"
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#111111]/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
-                    <BadgeCheck className="h-3.5 w-3.5 text-[#F5B800]" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#1C2747]/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+                    <BadgeCheck className="h-3.5 w-3.5 text-[#F4B52D]" />
                     Verified Scholar
                   </span>
-                  <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#111111] shadow-xs">
+                  <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#182845] shadow-xs">
                     <span className="md:hidden">Tap for story →</span>
                     <span className="hidden md:inline">Hover for story →</span>
                   </span>
@@ -397,19 +397,19 @@ export default function StudentGalleryArc() {
 
                 {/* Humanized WGE Testimonial Overlay on Blur */}
                 <div
-                  className={`absolute inset-0 flex flex-col justify-between bg-[#111111]/35 p-5 text-white backdrop-blur-[2px] transition-all duration-400 ease-out ${
+                  className={`absolute inset-0 flex flex-col justify-between bg-[#141C34]/45 p-5 text-white backdrop-blur-[2px] transition-all duration-400 ease-out ${
                     isRevealed
                       ? "translate-y-0 opacity-100"
                       : "translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B800] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4B52D] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#182845]">
                       <Quote className="h-3 w-3 fill-current" />
                       WGE Story
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                      <BadgeCheck className="h-3 w-3 text-[#F5B800]" />
+                      <BadgeCheck className="h-3 w-3 text-[#F4B52D]" />
                       Verified
                     </span>
                   </div>
@@ -418,7 +418,7 @@ export default function StudentGalleryArc() {
                     &ldquo;{student.hoverMessage}&rdquo;
                   </p>
 
-                  <div className="border-t border-white/15 pt-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#F5B800]">
+                  <div className="border-t border-white/15 pt-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#F9C765]">
                     Guided by WGE • Jagatpura
                   </div>
                 </div>
@@ -430,8 +430,8 @@ export default function StudentGalleryArc() {
                   <span
                     className={`inline-block max-w-full truncate rounded-full px-3.5 py-1 text-xs font-bold shadow-sm transition-colors duration-300 ${
                       isCenter || isRevealed
-                        ? "bg-[#F5B800] text-[#111111]"
-                        : "bg-[#111111] text-white"
+                        ? "bg-[#F4B52D] text-[#182845]"
+                        : "bg-[#1C2747] text-white"
                     }`}
                   >
                     {student.courseBadge}
@@ -439,33 +439,33 @@ export default function StudentGalleryArc() {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <h3 className="truncate text-lg font-extrabold tracking-tight text-[#111111]">
+                  <h3 className="truncate text-lg font-extrabold tracking-tight text-[#182845]">
                     {student.name}
                   </h3>
-                  <BadgeCheck className="h-4 w-4 shrink-0 text-[#F5B800]" />
+                  <BadgeCheck className="h-4 w-4 shrink-0 text-[#F4B52D]" />
                 </div>
 
                 {/* Structured College + Currently Working / Pursuing Rows */}
-                <div className="mt-2.5 space-y-2 border-t border-black/[0.06] pt-2.5">
+                <div className="mt-2.5 space-y-2 border-t border-[#E5E9F0] pt-2.5">
                   <div className="flex items-start gap-2">
-                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" />
+                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#2F3E67]" />
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#4B5563]">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#526179]">
                         College
                       </p>
-                      <p className="truncate text-xs font-semibold text-[#111111]">
+                      <p className="truncate text-xs font-semibold text-[#182845]">
                         {student.college}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-2">
-                    <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-[#D99B00]" />
+                    <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-[#B87305]" />
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#4B5563]">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#526179]">
                         {student.workLabel}
                       </p>
-                      <p className="truncate text-xs font-semibold text-[#111111]">
+                      <p className="truncate text-xs font-semibold text-[#182845]">
                         {student.currentlyWorking}
                       </p>
                     </div>
@@ -492,14 +492,14 @@ export default function StudentGalleryArc() {
           )}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="relative h-2.5 flex-1 touch-none cursor-pointer rounded-full bg-[#E2E8F0] transition-colors hover:bg-[#CBD5E1]"
+          className="relative h-2.5 flex-1 touch-none cursor-pointer rounded-full bg-[#E5E9F0] transition-colors hover:bg-[#CBD5E1]"
         >
           <div
             style={{
               width: `${thumbWidthPercent}%`,
               left: `${thumbLeftPercent}%`,
             }}
-            className="absolute top-0 h-full rounded-full bg-[#111111] transition-all duration-300 hover:bg-[#F5B800]"
+            className="absolute top-0 h-full rounded-full bg-[#2F3E67] transition-all duration-300 hover:bg-[#F4B52D]"
           />
         </div>
 
@@ -508,7 +508,7 @@ export default function StudentGalleryArc() {
             type="button"
             onClick={() => handleStep(-1)}
             aria-label="Previous student"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#111111] text-white shadow-md transition-transform hover:scale-105"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2F3E67] text-white shadow-md transition hover:scale-105 hover:bg-[#26365D]"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -517,7 +517,7 @@ export default function StudentGalleryArc() {
             type="button"
             onClick={() => handleStep(1)}
             aria-label="Next student"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5B800] text-[#111111] shadow-md transition-transform hover:scale-105"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4B52D] text-[#182845] shadow-md transition hover:scale-105 hover:bg-[#f7c04a]"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

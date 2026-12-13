@@ -72,33 +72,46 @@ export default function AboutPage() {
 
       <section className="py-10 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="royal-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/20 px-3 py-1 text-xs font-bold text-[#111111]">
-              <Building2 className="h-3.5 w-3.5 text-[#D99B00]" />
+          <div className="royal-card rounded-[20px] p-6 sm:p-8 lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3D3] px-3 py-1 text-xs font-bold text-[#B87305]">
+              <Building2 className="h-3.5 w-3.5 text-[#B87305]" />
               Wisdom Jaipur • Since 2021
             </span>
-            <h2 className="mt-3 font-editorial text-2xl font-bold text-[#111111]">
+            <h2 className="mt-3 font-editorial text-2xl font-extrabold text-[#182845]">
               &ldquo;{SITE_CONFIG.tagline}&rdquo;
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#526179] sm:text-base">
               Headquartered at {SITE_CONFIG.addressWithPin},{" "}
-              <strong>Wisdom Group of Education (WGE)</strong> — recognized as
-              a trusted <strong>Admission Consultancy in Jaipur</strong> and{" "}
-              <strong>College Admission Consultant Jaipur</strong> — guides
-              12th-pass students, graduates, and families across{" "}
-              <strong>University Admission in Rajasthan</strong> and{" "}
-              <strong>Private University Admission in India</strong>, offering
-              Higher Education Counselling in Jaipur for regular on-campus as
-              well as UGC-approved online and distance programs without hidden
-              counseling fees.
+              <strong className="text-[#182845]">
+                Wisdom Group of Education (WGE)
+              </strong>{" "}
+              — recognized as a trusted{" "}
+              <strong className="text-[#182845]">
+                Admission Consultancy in Jaipur
+              </strong>{" "}
+              and{" "}
+              <strong className="text-[#182845]">
+                College Admission Consultant Jaipur
+              </strong>{" "}
+              — guides 12th-pass students, graduates, and families across{" "}
+              <strong className="text-[#182845]">
+                University Admission in Rajasthan
+              </strong>{" "}
+              and{" "}
+              <strong className="text-[#182845]">
+                Private University Admission in India
+              </strong>
+              , offering Higher Education Counselling in Jaipur for regular
+              on-campus as well as UGC-approved online and distance programs
+              without hidden counseling fees.
             </p>
             <ul className="mt-5 space-y-2.5">
               {HIGHLIGHTS.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium text-[#111111]"
+                  className="flex items-start gap-2.5 text-sm font-medium text-[#182845]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D99B00]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B87305]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -106,24 +119,24 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-4 lg:col-span-5">
-            <div className="royal-card rounded-2xl p-6">
-              <Award className="h-7 w-7 text-[#D99B00]" />
-              <h3 className="mt-3 font-editorial text-lg font-bold text-[#111111]">
+            <div className="royal-card rounded-[20px] p-6">
+              <Award className="h-7 w-7 text-[#B87305]" />
+              <h3 className="mt-3 font-editorial text-lg font-extrabold text-[#182845]">
                 Unbiased University Shortlisting
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#526179]">
                 Compare recognized private campuses in Jaipur, Rajasthan, and
                 across India side-by-side on tuition fees, hostel quality, labs,
                 and placement records before you enroll.
               </p>
             </div>
 
-            <div className="royal-card rounded-2xl p-6">
-              <ShieldCheck className="h-7 w-7 text-[#111111]" />
-              <h3 className="mt-3 font-editorial text-lg font-bold text-[#111111]">
+            <div className="royal-card rounded-[20px] p-6">
+              <ShieldCheck className="h-7 w-7 text-[#2F3E67]" />
+              <h3 className="mt-3 font-editorial text-lg font-extrabold text-[#182845]">
                 Visit Our R-Tech Mall Counseling Center
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#526179]">
                 {SITE_CONFIG.addressWithPin}. Call {SITE_CONFIG.phoneDisplay}{" "}
                 or chat directly on WhatsApp.
               </p>
@@ -132,13 +145,13 @@ export default function AboutPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0A0A0A]"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#2F3E67] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#26365D]"
                 >
                   WhatsApp Counselor
                 </a>
                 <Link
                   href="/courses"
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#F5B700] px-4 py-2 text-xs font-bold text-[#0A0A0A] transition hover:bg-[#D99B00]"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#F4B52D] px-5 py-2 text-xs font-bold text-[#182845] transition hover:bg-[#f7c04a]"
                 >
                   Browse All Courses
                 </Link>

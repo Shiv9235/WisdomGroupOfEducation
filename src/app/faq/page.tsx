@@ -59,12 +59,12 @@ export default function FaqPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion showHeading={false} />
 
-          <div className="royal-card mt-10 flex flex-col justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-7">
+          <div className="royal-card mt-10 flex flex-col justify-between gap-5 rounded-[20px] p-6 sm:flex-row sm:items-center sm:p-7">
             <div>
-              <h2 className="font-editorial text-xl font-bold text-[#111111]">
+              <h2 className="font-editorial text-xl font-extrabold text-[#182845]">
                 Still have a question?
               </h2>
-              <p className="mt-1 text-sm text-[#475569]">
+              <p className="mt-1 text-sm text-[#526179]">
                 Connect with our counselors at {SITE_CONFIG.addressWithPin} or
                 reach us directly on WhatsApp and phone.
               </p>
@@ -75,7 +75,7 @@ export default function FaqPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#15803D]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#25A244] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1f8d3a]"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
@@ -83,7 +83,7 @@ export default function FaqPage() {
 
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#D99B00]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#F4B52D] px-5 py-2.5 text-sm font-bold text-[#182845] transition hover:bg-[#f7c04a]"
               >
                 <Phone className="h-4 w-4" />
                 Call Now

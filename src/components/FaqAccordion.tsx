@@ -19,7 +19,7 @@ export default function FaqAccordion({
   return (
     <div id="faq" className="scroll-mt-20">
       {showHeading && (
-        <h2 className="font-editorial text-2xl font-bold text-[#111111] sm:text-3xl">
+        <h2 className="font-editorial text-2xl font-extrabold text-[#182845] sm:text-3xl">
           Frequently Asked Questions
         </h2>
       )}
@@ -31,7 +31,7 @@ export default function FaqAccordion({
           return (
             <div
               key={faq.question}
-              className="royal-card overflow-hidden rounded-2xl transition"
+              className="royal-card overflow-hidden rounded-[18px] transition"
             >
               <button
                 type="button"
@@ -40,11 +40,11 @@ export default function FaqAccordion({
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left"
               >
-                <span className="font-editorial text-sm font-semibold leading-snug text-[#111111] sm:text-base">
+                <span className="font-editorial text-sm font-bold leading-snug text-[#182845] sm:text-base">
                   {faq.question}
                 </span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-[#D99B00] transition-transform duration-200 ${
+                  className={`h-5 w-5 shrink-0 text-[#B87305] transition-transform duration-200 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -53,11 +53,11 @@ export default function FaqAccordion({
                 id={panelId}
                 className={
                   isOpen
-                    ? "border-t border-[#E7E0D5] bg-[#FAF7F2]/50 px-5 py-4"
+                    ? "border-t border-[#E5E9F0] bg-[#F7F8FA] px-5 py-4"
                     : "hidden"
                 }
               >
-                <p className="text-sm leading-relaxed text-[#475569]">
+                <p className="text-sm leading-relaxed text-[#526179]">
                   {faq.answer}
                 </p>
               </div>

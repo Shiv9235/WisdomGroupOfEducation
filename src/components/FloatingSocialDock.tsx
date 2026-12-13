@@ -9,21 +9,21 @@ export default function FloatingSocialDock() {
   );
 
   const buttonClass =
-    "flex h-11 w-11 items-center justify-center rounded-full bg-[#111111] text-[#F5B700] shadow-lg ring-2 ring-[#F5B700]/80 transition hover:scale-110 hover:bg-[#F5B700] hover:text-[#0A0A0A]";
+    "flex h-11 w-11 items-center justify-center rounded-full bg-[#1C2747] text-[#F4B52D] shadow-lg ring-2 ring-[#F4B52D]/80 transition hover:scale-110 hover:bg-[#F4B52D] hover:text-[#182845]";
 
   return (
     <>
       {/* Mobile / Small Viewport: Non-Intrusive Bottom-Right Quick-Action Pill */}
       <aside
         aria-label="Mobile Quick Contact Pill"
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-[#F5B800]/60 bg-[#111111]/95 p-1.5 shadow-[0_12px_30px_rgba(17,17,17,0.35)] backdrop-blur-md md:hidden"
+        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-[#F4B52D]/60 bg-[#1C2747]/95 p-1.5 shadow-[0_12px_30px_rgba(20,30,60,0.35)] backdrop-blur-md md:hidden"
       >
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Wisdom Group of Education on WhatsApp"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#16A34A] px-3.5 py-2 text-sm font-bold text-white transition hover:bg-[#15803D]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#25A244] px-3.5 py-2 text-sm font-bold text-white transition hover:bg-[#1f8d3a]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -38,7 +38,7 @@ export default function FloatingSocialDock() {
         <a
           href={SITE_CONFIG.phoneHref}
           aria-label={`Call Wisdom Group of Education (${SITE_CONFIG.phoneDisplay})`}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F5B800] px-3.5 py-2 text-sm font-extrabold text-[#111111] transition hover:bg-[#D99B00]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F4B52D] px-3.5 py-2 text-sm font-extrabold text-[#182845] transition hover:bg-[#f7c04a]"
         >
           <Phone className="h-4 w-4 shrink-0" />
           <span>Call</span>

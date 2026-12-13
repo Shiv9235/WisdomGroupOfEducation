@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Inter } from "next/font/google";
 import { COURSES } from "@/data/courses";
 import { FAQS } from "@/data/faqs";
 import { SITE_CONFIG, SITE_LINKS } from "@/data/siteConfig";
 import "./globals.css";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-inter",
   weight: ["400", "500", "600", "700", "800"],
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111111",
+  themeColor: "#1C2747",
 };
 
 export const metadata: Metadata = {
@@ -346,7 +346,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={inter.variable}>
       <head>
         <link
           rel="alternate"
@@ -365,7 +365,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen bg-[#FAF7F2] text-[#475569] antialiased selection:bg-[#F5B700]/30 selection:text-[#0A0A0A]">
+      <body className="min-h-screen bg-[#F7F8FA] text-[#526179] antialiased selection:bg-[#F4B52D]/30 selection:text-[#182845]">
         {children}
       </body>
     </html>

@@ -121,7 +121,7 @@ export default function UniversitiesDirectoryClient() {
     <>
       <Navbar onOpenCounseling={handleOpenCounseling} />
 
-      <main className="min-h-screen bg-[#FAF7F2]">
+      <main className="min-h-screen bg-[#F7F8FA]">
         <SubpageBanner
           title="Explore Partner"
           accentWord="Universities"
@@ -133,9 +133,9 @@ export default function UniversitiesDirectoryClient() {
         <section className="py-10 sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Search Control */}
-            <div className="mb-8 rounded-2xl border border-[#D99B00]/35 bg-[#111111] p-4 shadow-xl sm:p-5">
+            <div className="mb-8 rounded-[20px] border border-[#2F3E67]/30 bg-[#1C2747] p-4 shadow-[0_18px_40px_rgba(20,30,60,0.12)] sm:p-5">
               <div className="relative w-full max-w-md">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#526179]" />
                 <input
                   type="text"
                   placeholder="Search university name, city, or course..."
@@ -144,7 +144,7 @@ export default function UniversitiesDirectoryClient() {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-xl bg-white py-2.5 pl-10 pr-9 text-xs font-medium text-[#111111] placeholder-[#475569] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#F5B700] sm:text-sm"
+                  className="w-full rounded-full bg-white py-2.5 pl-10 pr-9 text-xs font-medium text-[#182845] placeholder-[#526179] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#F4B52D] sm:text-sm"
                 />
                 {searchQuery && (
                   <button
@@ -154,7 +154,7 @@ export default function UniversitiesDirectoryClient() {
                       setCurrentPage(1);
                     }}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#475569] hover:text-[#111111]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#526179] hover:text-[#182845]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -165,11 +165,11 @@ export default function UniversitiesDirectoryClient() {
             {/* Cards Grid */}
             <div id="universities-directory-grid" className="scroll-mt-24">
               {paginatedUniversities.length === 0 ? (
-                <div className="royal-card rounded-2xl p-12 text-center">
-                  <h2 className="font-editorial text-xl font-bold text-[#111111]">
+                <div className="royal-card rounded-[20px] p-12 text-center">
+                  <h2 className="font-editorial text-xl font-bold text-[#182845]">
                     No universities matched your search
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#475569]">
+                  <p className="mt-1.5 text-sm text-[#526179]">
                     Reset your search to view all {PARTNER_UNIVERSITIES.length}{" "}
                     partner universities.
                   </p>
@@ -179,7 +179,7 @@ export default function UniversitiesDirectoryClient() {
                       setSearchQuery("");
                       setCurrentPage(1);
                     }}
-                    className="mt-5 rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-extrabold text-[#0A0A0A] transition hover:bg-[#D99B00]"
+                    className="mt-5 rounded-full bg-[#F4B52D] px-6 py-2.5 text-sm font-extrabold text-[#182845] transition hover:bg-[#f7c04a]"
                   >
                     Reset Search
                   </button>
@@ -207,7 +207,7 @@ export default function UniversitiesDirectoryClient() {
                     onClick={() => handlePageChange(safePage - 1)}
                     disabled={safePage <= 1}
                     aria-label="Previous page"
-                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-xl border border-[#E7E0D5] bg-white px-3.5 py-2 text-xs font-bold text-[#111111] transition hover:border-[#D99B00] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full border border-[#E5E9F0] bg-white px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#2F3E67] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>Prev</span>
@@ -221,10 +221,10 @@ export default function UniversitiesDirectoryClient() {
                         onClick={() => handlePageChange(pageNum)}
                         aria-label={`Page ${pageNum}`}
                         aria-current={safePage === pageNum ? "page" : undefined}
-                        className={`min-h-[42px] min-w-[42px] cursor-pointer rounded-xl text-xs font-extrabold transition ${
+                        className={`min-h-[42px] min-w-[42px] cursor-pointer rounded-full text-xs font-extrabold transition ${
                           safePage === pageNum
-                            ? "bg-[#111111] text-[#F5B700] ring-2 ring-[#F5B700]"
-                            : "border border-[#E7E0D5] bg-white text-[#111111] hover:border-[#D99B00]"
+                            ? "bg-[#1C2747] text-[#F4B52D] ring-2 ring-[#F4B52D]"
+                            : "border border-[#E5E9F0] bg-white text-[#182845] hover:border-[#2F3E67]"
                         }`}
                       >
                         {pageNum}
@@ -237,14 +237,14 @@ export default function UniversitiesDirectoryClient() {
                     onClick={() => handlePageChange(safePage + 1)}
                     disabled={safePage >= totalPages}
                     aria-label="Next page"
-                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-xl border border-[#E7E0D5] bg-white px-3.5 py-2 text-xs font-bold text-[#111111] transition hover:border-[#D99B00] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full border border-[#E5E9F0] bg-white px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#2F3E67] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
 
-                <p className="text-xs font-semibold text-[#475569]">
+                <p className="text-xs font-semibold text-[#526179]">
                   Page {safePage} of {totalPages}
                 </p>
               </div>

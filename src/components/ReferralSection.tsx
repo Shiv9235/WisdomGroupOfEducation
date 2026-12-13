@@ -18,21 +18,21 @@ export default function ReferralSection({
   return (
     <section
       id="referral"
-      className="scroll-mt-20 border-y border-[#D99B00]/30 bg-[#111111] py-14 text-white sm:py-20"
+      className="scroll-mt-20 border-y border-[#2F3E67]/30 bg-[#1C2747] py-14 text-white sm:py-20"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Pitch */}
         <div className="space-y-5 lg:col-span-6">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#F5B700]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F5B700] ring-1 ring-[#F5B700]/45">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#F4B52D]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F9C765] ring-1 ring-[#F4B52D]/45">
             <Gift className="h-3.5 w-3.5" />
             Referral Program
           </span>
 
-          <h2 className="font-editorial text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+          <h2 className="font-editorial text-2xl font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-4xl">
             {SITE_CONFIG.referralHook}
           </h2>
 
-          <p className="max-w-lg text-sm leading-relaxed text-slate-200 sm:text-base">
+          <p className="max-w-lg text-sm leading-relaxed text-[#E2EAF8] sm:text-base">
             Students, teachers, and coaching mentors can refer candidates
             seeking regular UG, PG, Law, Pharmacy, or Engineering admissions and
             earn attractive incentives on confirmed enrollment.
@@ -42,7 +42,7 @@ export default function ReferralSection({
             <button
               type="button"
               onClick={onOpenReferralModal}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#F5B700] px-5 py-2.5 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#D99B00]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F4B52D] px-6 py-2.5 text-sm font-bold text-[#182845] shadow-xs transition hover:bg-[#f7c04a]"
             >
               Refer via Popup
             </button>
@@ -51,17 +51,17 @@ export default function ReferralSection({
               href={partnerTermsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#F5B700]/45 bg-[#09090B]/60 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#F5B700] hover:text-[#0A0A0A]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/40 bg-[#141C34]/60 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#182845]"
             >
-              <MessageCircle className="h-4 w-4 text-[#F5B700]" />
+              <MessageCircle className="h-4 w-4 text-[#F4B52D]" />
               WhatsApp Partner Desk
             </a>
           </div>
         </div>
 
         {/* Right Referral Form Card */}
-        <div className="rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 text-[#111111] shadow-2xl sm:p-6 lg:col-span-6">
-          <h3 className="mb-4 font-editorial text-xl font-bold text-[#111111]">
+        <div className="rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 text-[#182845] shadow-[0_18px_40px_rgba(20,30,60,0.22)] sm:p-6 lg:col-span-6">
+          <h3 className="mb-4 font-editorial text-xl font-extrabold text-[#182845]">
             Submit a Student Referral
           </h3>
 

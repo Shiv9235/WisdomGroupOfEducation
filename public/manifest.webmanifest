@@ -4,8 +4,8 @@
   "description": "Offline regular college admission and career counseling consultancy in Jagatpura, Jaipur.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F2",
-  "theme_color": "#111111",
+  "background_color": "#F7F8FA",
+  "theme_color": "#1C2747",
   "icons": [
     {
       "src": "/favicon-192x192.png",

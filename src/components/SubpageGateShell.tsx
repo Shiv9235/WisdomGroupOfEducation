@@ -38,25 +38,25 @@ export function MandatoryGateDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="wge-subpage-gate-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/85 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#141C34]/85 p-4 backdrop-blur-md"
     >
-      <div className="relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-2xl border border-[#E7E0D5] border-t-4 border-t-[#F5B700] bg-white p-5 shadow-2xl sm:p-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5B700]/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
-          <Lock className="h-3.5 w-3.5 text-[#D99B00]" />
+      <div className="relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 shadow-2xl sm:p-6">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3D3] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#B87305]">
+          <Lock className="h-3.5 w-3.5 text-[#B87305]" />
           STUDENT VERIFICATION REQUIRED
         </span>
 
         <h2
           id="wge-subpage-gate-title"
-          className="mt-3 font-editorial text-xl font-bold leading-snug text-[#111111]"
+          className="mt-3 font-editorial text-xl font-extrabold leading-snug text-[#182845]"
         >
           {title}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#526179]">
           {description}
         </p>
 
-        <div className="mt-5 border-t border-[#E7E0D5] pt-4">
+        <div className="mt-5 border-t border-[#E5E9F0] pt-4">
           <LeadCaptureForm
             leadType="counseling"
             sourceSection="feature_gate_modal"
@@ -69,7 +69,7 @@ export function MandatoryGateDialog({
         <div className="mt-4 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] underline underline-offset-4 hover:text-[#D99B00]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2F3E67] underline underline-offset-4 hover:text-[#B87305]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Home
@@ -135,7 +135,7 @@ export default function SubpageGateShell({
     <>
       <Navbar onOpenCounseling={handleOpenCounseling} />
 
-      <main className="bg-[#FAF7F2]">{children}</main>
+      <main className="bg-[#F7F8FA]">{children}</main>
 
       <Footer />
 

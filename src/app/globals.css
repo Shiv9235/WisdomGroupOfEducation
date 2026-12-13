@@ -1,25 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #faf7f2;
+  --bg-canvas: #f7f8fa;
   --bg-surface: #ffffff;
-  --border-stone: #e7e0d5;
-  --navy-midnight: #0a0a0a;
-  --navy-royal: #141414;
-  --navy-footer: #111111;
-  --navy-indigo: #1f1f1f;
-  --gold-primary: #d99b00;
-  --gold-bright: #f5b700;
-  --gold-hover: #c28800;
+  --border-stone: #e5e9f0;
+  --navy-midnight: #141c34;
+  --navy-royal: #1c2747;
+  --navy-footer: #1c2747;
+  --navy-indigo: #2f3e67;
+  --gold-primary: #b87305;
+  --gold-bright: #f4b52d;
+  --gold-tint: #fff3d3;
+  --gold-hover: #f7c04a;
+  --violet-accent: #7350d9;
+  --violet-tint: #f0edff;
   --crimson-alert: #c8102e;
-  --ink-heading: #111111;
-  --ink-slate: #475569;
-  --whatsapp-green: #16a34a;
+  --ink-heading: #182845;
+  --ink-slate: #526179;
+  --whatsapp-green: #25a244;
 }
 
 @theme inline {
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -29,9 +32,9 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-surface);
   color: var(--ink-slate);
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   max-width: 100vw;
 }
@@ -49,16 +52,16 @@ h2,
 h3,
 h4,
 .font-editorial {
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 .royal-navy-surface {
-  background-color: #0a0a0a;
+  background-color: #182845;
   background-image:
     radial-gradient(
       circle at 78% 22%,
-      rgba(245, 183, 0, 0.18) 0%,
-      rgba(245, 183, 0, 0) 48%
+      rgba(244, 181, 45, 0.16) 0%,
+      rgba(244, 181, 45, 0) 48%
     ),
     linear-gradient(
       to right,
@@ -70,7 +73,7 @@ h4,
       rgba(255, 255, 255, 0.04) 1px,
       transparent 1px
     ),
-    linear-gradient(135deg, #09090b 0%, #141414 55%, #1f1f1f 100%);
+    linear-gradient(135deg, #141c34 0%, #1c2747 55%, #26365d 100%);
   background-size:
     100% 100%,
     40px 40px,
@@ -80,8 +83,8 @@ h4,
 
 .royal-card {
   background-color: #ffffff;
-  border: 1px solid #e7e0d5;
-  box-shadow: 0 12px 32px -8px rgba(17, 17, 17, 0.08);
+  border: 1px solid #e5e9f0;
+  box-shadow: 0 10px 28px -8px rgba(20, 30, 60, 0.08);
 }
 
 .tabular-nums {
