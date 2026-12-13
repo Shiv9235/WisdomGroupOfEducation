@@ -32,7 +32,7 @@ export default function UniversitiesDirectoryClient() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(true);
 
   useEffect(() => {
     const syncState = () => {

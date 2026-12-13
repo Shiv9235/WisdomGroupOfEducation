@@ -11,6 +11,8 @@ interface NavbarProps {
   onOpenCounseling: () => void;
 }
 
+const NAV_LINKS = SITE_LINKS.filter((item) => item.href !== "/services");
+
 const TICKER_ITEMS = [
   "ADMISSION OPEN 2027–28 • India's Best Private Universities",
   "Admissions in Rajasthan & India • Regular, Online & Distance Degrees",
@@ -76,9 +78,9 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 focus:outline-none sm:min-h-[46px] sm:gap-3"
+            className="flex shrink-0 items-center gap-2 focus:outline-none sm:min-h-[46px] sm:gap-2.5"
           >
-            <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#F7F8FA] shadow-xs ring-2 ring-[#2F3E67]/20 sm:h-11 sm:w-11">
+            <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#F7F8FA] shadow-xs ring-2 ring-[#2F3E67]/20 sm:h-11 sm:w-11">
               <Image
                 src="/images/wge-logo-96.webp"
                 alt="Wisdom Group Of Education Logo"
@@ -89,7 +91,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
                 className="h-full w-full scale-105 object-cover"
               />
             </span>
-            <span className="truncate font-editorial text-base font-extrabold leading-tight tracking-tight text-[#182845] sm:text-lg xl:text-xl">
+            <span className="whitespace-nowrap font-editorial text-[14px] font-extrabold leading-tight tracking-tight text-[#182845] sm:text-base xl:text-lg">
               {SITE_CONFIG.brandTitle}
             </span>
           </Link>
@@ -97,15 +99,15 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
           {/* Desktop Navigation Pills */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
           >
-            {SITE_LINKS.map((item) => {
+            {NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-[10px] px-3 py-2 text-sm transition xl:px-3.5 ${
+                  className={`whitespace-nowrap rounded-[10px] px-2.5 py-2 text-[13px] transition xl:px-3 xl:text-sm ${
                     isActive
                       ? "bg-[#FFF3D3] font-bold text-[#1C2747]"
                       : "font-semibold text-[#182845] hover:bg-[#F7F8FA] hover:text-[#2F3E67]"
@@ -207,7 +209,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
                   className="h-full w-full scale-105 object-cover"
                 />
               </span>
-              <span className="truncate text-sm font-extrabold text-[#182845]">
+              <span className="text-sm font-extrabold text-[#182845]">
                 {SITE_CONFIG.brandTitle}
               </span>
             </Link>
@@ -239,7 +241,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
               <ArrowRight className="h-4 w-4 text-[#526179]" />
             </Link>
 
-            {SITE_LINKS.map((item) => {
+            {NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link

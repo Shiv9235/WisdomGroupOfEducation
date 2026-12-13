@@ -28,7 +28,7 @@ const FEATURED_COURSES = FEATURED_COURSE_NAMES.map((name) =>
 export default function CourseExplorer({
   onSelectCourse,
   onExploreAllCourses,
-  isUnlocked = false,
+  isUnlocked = true,
 }: CourseExplorerProps) {
   return (
     <section

@@ -33,7 +33,7 @@ export default function LandingPageClient({
   studentGallery?: React.ReactNode;
 }) {
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(true);
 
   useEffect(() => {
     const syncUnlocked = () => {

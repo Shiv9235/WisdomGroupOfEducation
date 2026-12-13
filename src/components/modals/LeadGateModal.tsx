@@ -14,7 +14,6 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-  Unlock,
   X,
 } from "lucide-react";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
@@ -198,11 +197,11 @@ function LeadGateModalDialog({
         <div className="pr-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3D3] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#B87305]">
             {showUnlockedView ? (
-              <Unlock className="h-3.5 w-3.5 text-[#1A8C4D]" />
+              <Icon className="h-3.5 w-3.5 text-[#B87305]" />
             ) : (
               <Icon className="h-3.5 w-3.5 text-[#B87305]" />
             )}
-            {showUnlockedView ? `UNLOCKED • ${badgeText}` : badgeText}
+            {badgeText}
           </span>
 
           <h3
@@ -211,12 +210,12 @@ function LeadGateModalDialog({
           >
             {showUnlockedView
               ? gateContext.kind === "course"
-                ? `${gateContext.courseName} — Unlocked Counseling & Eligibility Guide`
+                ? `${gateContext.courseName} — Counseling & Eligibility Guide`
                 : gateContext.kind === "service"
-                  ? `${gateContext.serviceTitle} — Jagatpura Desk Access`
+                  ? `${gateContext.serviceTitle} — Jagatpura Desk`
                   : gateContext.kind === "university"
-                    ? `${gateContext.universityName} — Unlocked 2027–28 Desk`
-                    : "Request Submitted — Counseling Desk Unlocked"
+                    ? `${gateContext.universityName} — Admission & Fees Overview`
+                    : "Direct Counseling Desk — Wisdom Group Of Education"
               : title}
           </h3>
 
@@ -230,21 +229,6 @@ function LeadGateModalDialog({
         <div className="mt-5 border-t border-[#E5E9F0] pt-4">
           {showUnlockedView ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#25A244]/30 bg-[#E3F7EA]/80 p-4 text-sm text-[#182845]">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1A8C4D]" />
-                  <div className="space-y-1">
-                    <p className="font-bold">
-                      Thank You! Your Request is Confirmed
-                    </p>
-                    <p className="text-xs leading-relaxed text-[#526179]">
-                      Someone from our team will contact you soon. All regular
-                      course &amp; desk options are unlocked for this session.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
               {courseObj && (
                 <div className="space-y-2.5 rounded-xl border border-[#E5E9F0] bg-[#F7F8FA] p-4 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">

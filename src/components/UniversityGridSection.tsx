@@ -22,7 +22,7 @@ interface UniversityGridSectionProps {
  */
 export default function UniversityGridSection({
   onSelectUniversity,
-  isUnlocked = false,
+  isUnlocked = true,
 }: UniversityGridSectionProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterStream, setFilterStream] = useState("all");

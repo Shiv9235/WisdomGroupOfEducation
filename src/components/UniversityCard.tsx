@@ -24,7 +24,7 @@ interface UniversityCardProps {
 export default function UniversityCard({
   university,
   onSelectUniversity,
-  isUnlocked = false,
+  isUnlocked = true,
 }: UniversityCardProps) {
   const [logoFailed, setLogoFailed] = useState(false);
   const showLogo = Boolean(university.logoPath) && !logoFailed;

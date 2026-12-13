@@ -96,11 +96,11 @@ export default function SubpageGateShell({
   gateTitle = "Login / Verify Details to Continue",
   gateDescription = "Enter your details once to access all Wisdom Group of Education (Wisdom Jaipur) pages, courses, and scholarship guidance.",
   gateSubmitLabel = "Verify & Continue",
-  requireVerification = true,
+  requireVerification = false,
   children,
 }: SubpageGateShellProps) {
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(true);
   const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {

@@ -7,7 +7,6 @@ import CourseCard from "@/components/CourseCard";
 import FloatingSocialDock from "@/components/FloatingSocialDock";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { MandatoryGateDialog } from "@/components/SubpageGateShell";
 import LeadGateModal, {
   LeadGateContext,
 } from "@/components/modals/LeadGateModal";
@@ -27,15 +26,13 @@ export default function CoursesDirectoryClient() {
   const [activeTab, setActiveTab] = useState<CourseFilterTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
-  const [authChecked, setAuthChecked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(true);
 
   useEffect(() => {
     const syncState = () => {
       if (isLeadSubmittedInSession()) {
         setIsUnlocked(true);
       }
-      setAuthChecked(true);
       const initialQ = new URLSearchParams(window.location.search)
         .get("q")
         ?.trim();
@@ -47,7 +44,6 @@ export default function CoursesDirectoryClient() {
     const rafId = window.requestAnimationFrame(syncState);
     const handleSubmitted = () => {
       setIsUnlocked(true);
-      setAuthChecked(true);
     };
     window.addEventListener(LEAD_SUBMITTED_EVENT, handleSubmitted);
 
@@ -82,8 +78,6 @@ export default function CoursesDirectoryClient() {
     if (isLeadSubmittedInSession()) setIsUnlocked(true);
     setGateContext({ kind: "counseling" });
   }, []);
-
-  const showMandatoryGate = authChecked && !isUnlocked;
 
   return (
     <>
@@ -207,22 +201,13 @@ export default function CoursesDirectoryClient() {
 
       <FloatingSocialDock />
 
-      {showMandatoryGate && (
-        <MandatoryGateDialog
-          title="Login / Verify Details to Access Courses"
-          description="Enter your details once to unlock our complete regular courses directory, university options, and scholarship eligibility."
-          submitLabel="Verify & Access Courses"
-          onUnlocked={() => setIsUnlocked(true)}
-        />
-      )}
-
       <LeadGateModal
         gateContext={gateContext}
         isUnlocked={isUnlocked}
         onClose={() => setGateContext(null)}
       />
 
-      <ScholarshipPopup hasOtherModalOpen={Boolean(gateContext) || showMandatoryGate} />
+      <ScholarshipPopup hasOtherModalOpen={Boolean(gateContext)} />
     </>
   );
 }

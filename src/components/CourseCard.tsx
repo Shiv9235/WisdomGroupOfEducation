@@ -18,7 +18,7 @@ interface CourseCardProps {
 
 export default function CourseCard({
   course,
-  isUnlocked = false,
+  isUnlocked = true,
   onSelect,
 }: CourseCardProps) {
   return (
@@ -52,7 +52,7 @@ export default function CourseCard({
         className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#2F3E67] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#F4B52D] group-hover:text-[#182845]"
       >
         <span>
-          {isUnlocked ? "View Unlocked Details" : "Check Fees & Scholarship"}
+          {isUnlocked ? "View Course Details" : "Check Fees & Scholarship"}
         </span>
         <ArrowRight className="h-4 w-4 shrink-0" />
       </button>
