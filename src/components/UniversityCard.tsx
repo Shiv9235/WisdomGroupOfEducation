@@ -27,7 +27,6 @@ export default function UniversityCard({
   isUnlocked = false,
 }: UniversityCardProps) {
   const [logoFailed, setLogoFailed] = useState(false);
-  const isDarkSurface = university.logoSurface === "dark";
   const showLogo = Boolean(university.logoPath) && !logoFailed;
 
   return (
@@ -36,11 +35,7 @@ export default function UniversityCard({
       className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[18px] border border-[#E5E9F0] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2F3E67]/50 hover:shadow-[0_18px_40px_rgba(20,30,60,0.12)]"
     >
       {/* 1. Top Full-Width Logo Showcase */}
-      <div
-        className={`relative flex h-40 w-full items-center justify-center overflow-hidden border-b border-[#E5E9F0] p-6 ${
-          isDarkSurface ? "bg-[#1C2747]" : "bg-[#F7F8FA]"
-        }`}
-      >
+      <div className="relative flex h-40 w-full items-center justify-center overflow-hidden border-b border-[#E5E9F0] bg-[#F7F8FA] p-6">
         <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#FFF3D3] px-2.5 py-0.5 text-[11px] font-bold text-[#B87305] shadow-xs">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>{university.accreditation}</span>
