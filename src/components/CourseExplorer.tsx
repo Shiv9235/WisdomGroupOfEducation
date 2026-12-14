@@ -57,7 +57,7 @@ export default function CourseExplorer({
           <span>Popular Programs</span>
           <span className="text-[#B87305]">Swipe cards →</span>
         </p>
-        <div className="wge-no-scrollbar -mx-4 mt-2.5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        <div className="wge-no-scrollbar -mx-4 mt-2.5 flex touch-auto snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {FEATURED_COURSES.map((course) => (
             <div
               key={course.name}

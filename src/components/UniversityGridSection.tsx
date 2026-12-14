@@ -156,7 +156,7 @@ export default function UniversityGridSection({
               <span>Featured Campuses</span>
               <span className="text-[#B87305]">Swipe cards →</span>
             </p>
-            <div className="wge-no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-9 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 xl:gap-10">
+            <div className="wge-no-scrollbar -mx-4 flex touch-auto snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-9 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 xl:gap-10">
               {displayedUniversities.map((uni) => (
                 <div
                   key={uni.slug}

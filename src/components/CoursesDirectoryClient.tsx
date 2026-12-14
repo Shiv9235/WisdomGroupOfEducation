@@ -143,7 +143,7 @@ export default function CoursesDirectoryClient() {
               <div
                 role="tablist"
                 aria-label="Filter all registered courses"
-                className="wge-no-scrollbar flex w-full items-stretch gap-3 overflow-x-auto overscroll-x-contain py-3 lg:overflow-visible"
+                className="wge-no-scrollbar flex w-full touch-auto items-stretch gap-3 overflow-x-auto py-3 lg:overflow-visible"
               >
                 {COURSE_FILTER_TABS.map((tab) => {
                   const isTabSelected =

@@ -47,7 +47,7 @@ export default function ServicesGrid({
           </h2>
         </div>
 
-        <div className="wge-no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        <div className="wge-no-scrollbar -mx-4 mt-6 flex touch-auto snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {CORE_SERVICES.map((service) => {
             const Icon =
               SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS] ??

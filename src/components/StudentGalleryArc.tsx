@@ -247,14 +247,16 @@ export default function StudentGalleryArc() {
   };
 
   const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!trackRef.current) return;
+    if (e.pointerType !== "mouse" || !trackRef.current) return;
     setIsDraggingTrack(true);
     dragStartX.current = e.clientX;
     dragStartScrollLeft.current = trackRef.current.scrollLeft;
   };
 
   const handleTrackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingTrack || !trackRef.current) return;
+    if (e.pointerType !== "mouse" || !isDraggingTrack || !trackRef.current) {
+      return;
+    }
     const dx = e.clientX - dragStartX.current;
     const nextLeft = dragStartScrollLeft.current - dx * 1.25;
     trackRef.current.scrollLeft = nextLeft;
@@ -269,7 +271,7 @@ export default function StudentGalleryArc() {
     <section
       ref={sectionRef}
       id="student-gallery"
-      className="relative w-full overflow-x-clip border-b border-[#E5E9F0] bg-[#F7F8FA] py-8 md:py-12 select-none"
+      className="relative w-full overflow-x-clip border-b border-[#E5E9F0] bg-[#F7F8FA] py-8 md:py-12"
     >
       {/* Section Header */}
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
@@ -305,11 +307,14 @@ export default function StudentGalleryArc() {
         onTouchEnd={() => {
           isPausedRef.current = false;
         }}
+        onTouchCancel={() => {
+          isPausedRef.current = false;
+        }}
         onPointerDown={handleTrackPointerDown}
         onPointerMove={handleTrackPointerMove}
         onPointerUp={handleTrackPointerUp}
         onPointerCancel={handleTrackPointerUp}
-        className="wge-no-scrollbar mt-5 flex w-full items-stretch gap-4 overflow-x-auto overscroll-x-contain px-4 pb-6 pt-3 cursor-grab active:cursor-grabbing sm:gap-5 sm:px-6 md:gap-6"
+        className="wge-no-scrollbar mt-5 flex w-full touch-auto items-stretch gap-4 overflow-x-auto px-4 pb-6 pt-3 cursor-grab active:cursor-grabbing sm:gap-5 sm:px-6 md:gap-6"
       >
         {LOOP_SCHOLARS.map((student, virtualIdx) => {
           const isCenter = virtualIdx === activeVirtualIndex;
