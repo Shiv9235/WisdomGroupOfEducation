@@ -185,8 +185,8 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
         aria-hidden={!mobileMenuOpen}
         className={`fixed inset-0 z-50 transition-all duration-300 lg:hidden ${
           mobileMenuOpen
-            ? "pointer-events-auto bg-[#141C34]/45 backdrop-blur-[2px]"
-            : "pointer-events-none bg-transparent"
+            ? "pointer-events-auto visible bg-[#141C34]/45 backdrop-blur-[2px]"
+            : "pointer-events-none invisible bg-transparent"
         }`}
         onClick={() => setMobileMenuOpen(false)}
       >

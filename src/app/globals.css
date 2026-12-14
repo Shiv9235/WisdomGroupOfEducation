@@ -35,16 +35,6 @@ body {
   background-color: var(--bg-surface);
   color: var(--ink-slate);
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  -webkit-overflow-scrolling: touch;
-}
-
-a,
-button,
-[role="button"],
-input,
-select,
-textarea {
-  touch-action: manipulation;
 }
 
 @media (max-width: 767px) {
