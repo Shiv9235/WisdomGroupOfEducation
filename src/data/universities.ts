@@ -87,7 +87,7 @@ export const PARTNER_UNIVERSITIES: PartnerUniversity[] = [
     shortName: "VGU Jaipur",
     location: "Jaipur, Rajasthan",
     region: "Jaipur, Rajasthan",
-    logoPath: "/images/universities/vgu-jaipur.jpg",
+    logoPath: "/images/universities/vgu-jaipur.png",
     logoSurface: "light",
     accreditation: "UGC • AICTE • BCI",
     streams: ["Engineering", "Management", "Tech & IT", "Law", "Design & Humanities"],

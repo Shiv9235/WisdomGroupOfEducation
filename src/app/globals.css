@@ -29,6 +29,7 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100vw;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -37,6 +38,16 @@ body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   max-width: 100vw;
+  overscroll-behavior-y: contain;
+}
+
+a,
+button,
+[role="button"],
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 @media (max-width: 767px) {
@@ -81,10 +92,50 @@ h4,
     100% 100%;
 }
 
-.royal-card {
-  background-color: #ffffff;
-  border: 1px solid #e5e9f0;
-  box-shadow: 0 10px 28px -8px rgba(20, 30, 60, 0.08);
+@layer components {
+  .royal-card,
+  .wge-gold-hover {
+    background-color: #ffffff;
+    border: 2px solid #e5e9f0;
+    box-shadow: 0 10px 28px -8px rgba(20, 30, 60, 0.08);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .wge-gold-glow {
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .wge-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .wge-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .royal-card:hover,
+  .wge-gold-hover:hover {
+    transform: translateY(-4px);
+    border-color: #f4b52d;
+    box-shadow: 0 18px 40px rgba(244, 181, 45, 0.24);
+  }
+
+  .wge-gold-glow:hover {
+    border-color: #f4b52d;
+    box-shadow: 0 18px 40px rgba(244, 181, 45, 0.24);
+  }
+}
+
+.royal-card:active,
+.wge-gold-hover:active {
+  border-color: #f4b52d;
 }
 
 .tabular-nums {
@@ -100,14 +151,88 @@ h4,
   }
 }
 
+@keyframes wge-border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.wge-scrolling-border-beam {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    #f4b52d 285deg,
+    #ffe082 325deg,
+    #f4b52d 350deg,
+    transparent 360deg
+  );
+  animation: wge-border-spin 4.5s linear infinite;
+}
+
+@keyframes wge-route-glide {
+  0% {
+    left: -12%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes wge-map-beacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.wge-route-pulse {
+  animation: wge-route-glide 5.2s ease-in-out infinite;
+}
+
+.wge-map-beacon {
+  animation: wge-map-beacon 3.6s ease-in-out infinite;
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
   animation: marquee 32s linear infinite;
 }
 
+.animate-marquee-logos {
+  display: flex;
+  width: max-content;
+  animation: marquee 55s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-logos,
+  .wge-scrolling-border-beam,
+  .wge-route-pulse,
+  .wge-map-beacon {
     animation: none;
+  }
+
+  .royal-card:hover,
+  .wge-gold-hover:hover {
+    transform: none;
   }
 }

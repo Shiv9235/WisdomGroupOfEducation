@@ -40,7 +40,7 @@ export default function SubpageBanner({
   };
 
   return (
-    <section className="border-b-2 border-[#F4B52D]/45 bg-[#1C2747] py-10 text-white sm:py-14">
+    <section className="border-b-2 border-[#F4B52D]/45 bg-[#1C2747] py-5 text-white sm:py-7">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

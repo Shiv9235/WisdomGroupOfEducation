@@ -11,7 +11,9 @@ interface NavbarProps {
   onOpenCounseling: () => void;
 }
 
-const NAV_LINKS = SITE_LINKS.filter((item) => item.href !== "/services");
+const NAV_LINKS = SITE_LINKS.filter(
+  (item) => item.href !== "/services" && item.href !== "/faq"
+);
 
 const TICKER_ITEMS = [
   "ADMISSION OPEN 2027–28 • India's Best Private Universities",
@@ -49,8 +51,8 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
       }`}
     >
       {/* Tier 1: Compact G-UniBridge Deep Navy Address & Helpline Strip */}
-      <div className="border-b border-[#2F3E67]/30 bg-[#1C2747] px-3 py-1.5 text-xs text-slate-200 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
+      <div className="border-b border-[#2F3E67]/30 bg-[#1C2747] px-3 py-1 text-[11px] text-slate-200 sm:px-4 sm:py-1.5 sm:text-xs lg:px-6">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <span className="hidden items-center gap-1 rounded-full bg-[#F4B52D] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#182845] md:inline-flex">
               ADMISSIONS 2027–28
@@ -74,8 +76,8 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
       </div>
 
       {/* Tier 2: Main Frosted White G-UniBridge Header */}
-      <div className="border-b border-[#E5E9F0] bg-white/95 px-4 py-2.5 backdrop-blur-md sm:px-6 sm:py-3 lg:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+      <div className="border-b border-[#E5E9F0] bg-white/95 px-3 py-2 backdrop-blur-md sm:px-4 sm:py-3 lg:px-6">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2 focus:outline-none sm:min-h-[46px] sm:gap-2.5"
@@ -99,7 +101,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
           {/* Desktop Navigation Pills */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+            className="hidden items-center gap-2 lg:flex xl:gap-4 2xl:gap-6"
           >
             {NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;
@@ -107,10 +109,10 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-[10px] px-2.5 py-2 text-[13px] transition xl:px-3 xl:text-sm ${
+                  className={`whitespace-nowrap rounded-[10px] px-3 py-2 text-[15px] transition xl:px-3.5 xl:text-base ${
                     isActive
                       ? "bg-[#FFF3D3] font-bold text-[#1C2747]"
-                      : "font-semibold text-[#182845] hover:bg-[#F7F8FA] hover:text-[#2F3E67]"
+                      : "font-semibold text-[#182845] hover:bg-[#FFF3D3]/80 hover:text-[#1C2747]"
                   }`}
                 >
                   {item.label}
@@ -152,7 +154,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E9F0] bg-white text-[#2F3E67] transition hover:border-[#2F3E67] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E9F0] bg-white text-[#2F3E67] transition hover:border-[#F4B52D] hover:bg-[#FFF3D3]/60 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -218,7 +220,7 @@ export default function Navbar({ onOpenCounseling }: NavbarProps) {
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E9F0] bg-white text-[#2F3E67] hover:border-[#2F3E67]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E9F0] bg-white text-[#2F3E67] hover:border-[#F4B52D]"
             >
               <X className="h-5 w-5" />
             </button>

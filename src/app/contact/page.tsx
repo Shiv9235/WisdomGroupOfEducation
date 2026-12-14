@@ -67,7 +67,7 @@ export default function ContactPage() {
 
       <OfficeTrustFaq />
 
-      <section className="border-t border-[#E5E9F0] bg-white py-10 sm:py-12">
+      <section className="border-t border-[#E5E9F0] bg-white py-5 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-editorial text-xl font-extrabold text-[#182845]">
             Cities &amp; Neighborhoods We Counsel From
@@ -81,7 +81,7 @@ export default function ContactPage() {
             {allAreas.map((area) => (
               <span
                 key={area}
-                className="rounded-full border border-[#E5E9F0] bg-[#F7F8FA] px-3.5 py-1 text-xs font-semibold text-[#182845]"
+                className="rounded-full border border-[#E5E9F0] bg-[#F7F8FA] px-3.5 py-1 text-xs font-semibold text-[#182845] transition hover:border-[#F4B52D] hover:bg-[#FFF3D3]/60"
               >
                 {area}
               </span>

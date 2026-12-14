@@ -182,7 +182,7 @@ function LeadGateModalDialog({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 shadow-2xl sm:p-6"
+        className="wge-gold-glow relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-[20px] border-2 border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button

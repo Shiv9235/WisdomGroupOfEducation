@@ -11,6 +11,7 @@ import Navbar from "@/components/Navbar";
 import ReferralSection from "@/components/ReferralSection";
 import ServicesGrid from "@/components/ServicesGrid";
 import UniversityGridSection from "@/components/UniversityGridSection";
+import UniversityLogoMarquee from "@/components/UniversityLogoMarquee";
 import type { LeadGateContext } from "@/components/modals/LeadGateModal";
 import type { PartnerUniversity } from "@/data/universities";
 
@@ -104,6 +105,7 @@ export default function LandingPageClient({
 
       <main>
         <HeroSection />
+        <UniversityLogoMarquee onSelectUniversity={handleSelectUniversity} />
         <UniversityGridSection
           onSelectUniversity={handleSelectUniversity}
           isUnlocked={isUnlocked}

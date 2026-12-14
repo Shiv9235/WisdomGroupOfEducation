@@ -12,16 +12,27 @@ interface ScholarshipPopupProps {
   hasOtherModalOpen: boolean;
 }
 
-const DISMISS_COUNT_KEY = "wge_popup_dismiss_count";
+const POPUP_SHOWN_KEY = "wge_scholarship_popup_seen";
 
-function getDismissCount(): number {
-  if (typeof window === "undefined") return 0;
+function hasPopupBeenShown(): boolean {
+  if (typeof window === "undefined") return false;
   try {
-    const raw = sessionStorage.getItem(DISMISS_COUNT_KEY);
-    const parsed = raw ? Number.parseInt(raw, 10) : 0;
-    return Number.isNaN(parsed) ? 0 : parsed;
+    return (
+      localStorage.getItem(POPUP_SHOWN_KEY) === "true" ||
+      sessionStorage.getItem(POPUP_SHOWN_KEY) === "true"
+    );
   } catch {
-    return 0;
+    return false;
+  }
+}
+
+function markPopupAsShown(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(POPUP_SHOWN_KEY, "true");
+    sessionStorage.setItem(POPUP_SHOWN_KEY, "true");
+  } catch {
+    // Ignore storage errors in restricted browsing modes
   }
 }
 
@@ -50,30 +61,26 @@ export default function ScholarshipPopup({
       clearPendingTimer();
       timerRef.current = window.setTimeout(() => {
         timerRef.current = null;
-        if (isLeadSubmittedInSession() || getDismissCount() >= 2) {
+        if (isLeadSubmittedInSession() || hasPopupBeenShown()) {
           return;
         }
         if (otherModalRef.current) {
-          // Wait briefly if the visitor currently has a gated modal open
-          scheduleOpen(5000);
+          // Wait briefly if the visitor currently has another modal open
+          scheduleOpen(2000);
           return;
         }
+        markPopupAsShown();
         setIsOpen(true);
       }, delayMs);
     };
 
-    if (!isLeadSubmittedInSession()) {
-      const dismissCount = getDismissCount();
-      if (dismissCount === 0) {
-        // Initial ODLWallah-style trigger: 5 seconds after landing
-        scheduleOpen(5000);
-      } else if (dismissCount === 1) {
-        // Repeat once 20 seconds after first dismissal
-        scheduleOpen(20000);
-      }
+    if (!isLeadSubmittedInSession() && !hasPopupBeenShown()) {
+      // Show once 5 seconds after first landing
+      scheduleOpen(5000);
     }
 
     const handleLeadSubmitted = () => {
+      markPopupAsShown();
       clearPendingTimer();
     };
 
@@ -86,30 +93,8 @@ export default function ScholarshipPopup({
   }, []);
 
   const handleDismiss = () => {
+    markPopupAsShown();
     setIsOpen(false);
-    if (isLeadSubmittedInSession()) return;
-
-    const nextCount = getDismissCount() + 1;
-    try {
-      sessionStorage.setItem(DISMISS_COUNT_KEY, String(nextCount));
-    } catch {
-      // Ignore storage errors
-    }
-
-    // Repeat once 20 seconds after first dismissal; never again after second
-    if (nextCount === 1) {
-      clearPendingTimer();
-      timerRef.current = window.setTimeout(() => {
-        timerRef.current = null;
-        if (isLeadSubmittedInSession() || getDismissCount() >= 2) {
-          return;
-        }
-        if (otherModalRef.current) {
-          return;
-        }
-        setIsOpen(true);
-      }, 20000);
-    }
   };
 
   useEffect(() => {
@@ -126,7 +111,6 @@ export default function ScholarshipPopup({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -140,7 +124,7 @@ export default function ScholarshipPopup({
       onClick={handleDismiss}
     >
       <div
-        className="relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 shadow-2xl sm:p-6"
+        className="wge-gold-glow relative max-h-[90dvh] w-[94vw] max-w-lg overflow-y-auto rounded-[20px] border-2 border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button

@@ -18,7 +18,7 @@ export default function ReferralSection({
   return (
     <section
       id="referral"
-      className="scroll-mt-20 border-y border-[#2F3E67]/30 bg-[#1C2747] py-14 text-white sm:py-20"
+      className="scroll-mt-20 border-y border-[#2F3E67]/30 bg-[#1C2747] py-7 text-white sm:py-10"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Pitch */}
@@ -60,7 +60,7 @@ export default function ReferralSection({
         </div>
 
         {/* Right Referral Form Card */}
-        <div className="rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 text-[#182845] shadow-[0_18px_40px_rgba(20,30,60,0.22)] sm:p-6 lg:col-span-6">
+        <div className="wge-gold-glow rounded-[20px] border-2 border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 text-[#182845] shadow-[0_18px_40px_rgba(20,30,60,0.22)] sm:p-6 lg:col-span-6">
           <h3 className="mb-4 font-editorial text-xl font-extrabold text-[#182845]">
             Submit a Student Referral
           </h3>

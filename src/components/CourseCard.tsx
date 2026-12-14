@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Clock, GraduationCap } from "lucide-react";
 import { CourseLevel, RegularCourse } from "@/data/courses";
 
 const LEVEL_STYLES: Record<CourseLevel, string> = {
@@ -24,11 +25,11 @@ export default function CourseCard({
   return (
     <article
       onClick={() => onSelect(course.name)}
-      className="group flex cursor-pointer flex-col justify-between rounded-[18px] border border-[#E5E9F0] bg-white p-6 shadow-[0_2px_10px_rgba(20,30,60,0.05)] transition hover:-translate-y-0.5 hover:border-[#2F3E67] hover:shadow-[0_10px_24px_rgba(20,30,60,0.08)]"
+      className="group flex cursor-pointer flex-col justify-between rounded-[18px] border-2 border-[#E5E9F0] bg-white p-6 shadow-[0_2px_10px_rgba(20,30,60,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F4B52D] hover:shadow-[0_18px_40px_rgba(244,181,45,0.2)]"
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-editorial text-xl font-extrabold text-[#182845]">
+          <h3 className="font-editorial text-xl font-extrabold text-[#182845] transition-colors group-hover:text-[#B87305]">
             {course.name}
           </h3>
           <span
@@ -38,24 +39,55 @@ export default function CourseCard({
           </span>
         </div>
 
-        <p className="mt-2 line-clamp-2 text-sm font-medium leading-snug text-[#526179]">
+        <p className="mt-1.5 text-sm font-bold leading-snug text-[#1C2747]">
           {course.fullTitle}
         </p>
+
+        {/* Course Key Details: Duration, Category & Eligibility */}
+        <div className="mt-3.5 space-y-2.5 border-t border-[#E5E9F0] pt-3.5 text-xs text-[#526179]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-semibold text-[#182845]">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#B87305]" />
+              <span>{course.duration}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#2F3E67]" />
+              <span>{course.category}</span>
+            </span>
+          </div>
+
+          <p className="inline-flex items-start gap-1.5 text-xs font-medium text-[#182845]">
+            <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B87305]" />
+            <span>
+              <strong className="font-bold">Eligibility:</strong>{" "}
+              {course.eligibility}
+            </span>
+          </p>
+        </div>
       </div>
 
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect(course.name);
-        }}
-        className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#2F3E67] px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-[#F4B52D] group-hover:text-[#182845]"
-      >
-        <span>
-          {isUnlocked ? "View Course Details" : "Check Fees & Scholarship"}
-        </span>
-        <ArrowRight className="h-4 w-4 shrink-0" />
-      </button>
+      <div className="mt-5 flex flex-col gap-2.5">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(course.name);
+          }}
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[#2F3E67] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#F4B52D] group-hover:text-[#182845]"
+        >
+          <span>{isUnlocked ? "Know More" : "Check Fees & Scholarship"}</span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+        </button>
+
+        <Link
+          href="/universities"
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border-2 border-[#E5E9F0] bg-[#F7F8FA] px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#F4B52D] hover:bg-[#FFF3D3] hover:text-[#182845]"
+        >
+          <span>Explore Universities</span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#B87305]" />
+        </Link>
+      </div>
     </article>
   );
 }

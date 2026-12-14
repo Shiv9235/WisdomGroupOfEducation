@@ -23,7 +23,9 @@ import {
 } from "@/lib/leadWebhook";
 
 export default function CoursesDirectoryClient() {
-  const [activeTab, setActiveTab] = useState<CourseFilterTab>("all");
+  const [activeTab, setActiveTab] = useState<CourseFilterTab>(
+    "management-commerce"
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [gateContext, setGateContext] = useState<LeadGateContext | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(true);
@@ -56,16 +58,16 @@ export default function CoursesDirectoryClient() {
   const filteredCourses = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return COURSES.filter((course) => {
-      const matchesTab =
-        activeTab === "all" || course.streamGroup === activeTab;
-      if (!matchesTab) return false;
-      if (!q) return true;
-      return (
-        course.name.toLowerCase().includes(q) ||
-        course.fullTitle.toLowerCase().includes(q) ||
-        course.category.toLowerCase().includes(q) ||
-        course.level.toLowerCase().includes(q)
-      );
+      if (q) {
+        return (
+          course.name.toLowerCase().includes(q) ||
+          course.fullTitle.toLowerCase().includes(q) ||
+          course.category.toLowerCase().includes(q) ||
+          course.overview.toLowerCase().includes(q) ||
+          course.level.toLowerCase().includes(q)
+        );
+      }
+      return course.streamGroup === activeTab;
     });
   }, [activeTab, searchQuery]);
 
@@ -85,7 +87,7 @@ export default function CoursesDirectoryClient() {
 
       <main className="bg-[#F7F8FA]">
         {/* Directory Header */}
-        <section className="border-b-2 border-[#F4B52D]/45 bg-[#1C2747] py-10 text-white sm:py-14">
+        <section className="border-b-2 border-[#F4B52D]/45 bg-[#1C2747] py-5 text-white sm:py-7">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
@@ -108,10 +110,10 @@ export default function CoursesDirectoryClient() {
         </section>
 
         {/* Search & Filter Directory */}
-        <section className="py-8 sm:py-12">
+        <section className="py-6 sm:py-8">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="space-y-4">
-              <div className="mx-auto max-w-2xl">
+            <div className="space-y-5">
+              <div className="mx-auto max-w-2xl px-1 py-2 sm:py-3">
                 <label htmlFor="all-courses-search" className="sr-only">
                   Search all registered courses
                 </label>
@@ -123,7 +125,7 @@ export default function CoursesDirectoryClient() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search courses (e.g. BBA, B.Tech, BPT, Law, Ph.D)..."
-                    className="min-h-[48px] w-full rounded-full border border-[#E5E9F0] bg-white pl-11 pr-10 text-base text-[#182845] shadow-xs placeholder:text-[#526179]/70 focus:border-[#2F3E67] focus:outline-none focus:ring-2 focus:ring-[#2F3E67]/15"
+                    className="wge-gold-glow min-h-[52px] w-full rounded-full border-2 border-[#E5E9F0] bg-white pl-11 pr-10 text-base text-[#182845] shadow-xs placeholder:text-[#526179]/70 transition hover:border-[#F4B52D] focus:border-[#F4B52D] focus:outline-none focus:ring-2 focus:ring-[#F4B52D]/30"
                   />
                   {searchQuery && (
                     <button
@@ -141,21 +143,34 @@ export default function CoursesDirectoryClient() {
               <div
                 role="tablist"
                 aria-label="Filter all registered courses"
-                className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0"
+                className="wge-no-scrollbar flex w-full items-stretch gap-3 overflow-x-auto overscroll-x-contain py-3 lg:overflow-visible"
               >
                 {COURSE_FILTER_TABS.map((tab) => {
-                  const isActive = activeTab === tab.id;
+                  const isTabSelected =
+                    activeTab === tab.id && !searchQuery.trim();
                   return (
                     <button
                       key={tab.id}
                       type="button"
                       role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition sm:min-h-[44px] sm:text-sm ${
-                        isActive
-                          ? "border-[#1C2747] bg-[#1C2747] text-white shadow-sm"
-                          : "border-[#E5E9F0] bg-white text-[#182845] hover:border-[#2F3E67]"
+                      aria-selected={isTabSelected}
+                      onClick={() => {
+                        setSearchQuery("");
+                        setActiveTab(tab.id);
+                      }}
+                      style={
+                        isTabSelected
+                          ? {
+                              backgroundColor: "#FFFFFF",
+                              color: "#B87305",
+                              borderColor: "#F4B52D",
+                            }
+                          : undefined
+                      }
+                      className={`inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 px-5 py-2.5 text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:border-[#F4B52D] hover:shadow-[0_18px_40px_rgba(244,181,45,0.24)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B52D] sm:min-h-[52px] sm:text-[15px] lg:flex-auto ${
+                        isTabSelected
+                          ? "border-[#F4B52D] bg-white text-[#B87305] ring-2 ring-[#F4B52D]/40 shadow-[0_8px_20px_rgba(244,181,45,0.22)]"
+                          : "border-[#E5E9F0] bg-white text-[#182845] hover:bg-[#FFF3D3]/80"
                       }`}
                     >
                       {tab.label}
@@ -177,7 +192,7 @@ export default function CoursesDirectoryClient() {
                 ))}
               </div>
             ) : (
-              <div className="mt-6 rounded-[20px] border border-[#E5E9F0] bg-white p-8 text-center">
+              <div className="royal-card mt-6 rounded-[20px] p-8 text-center">
                 <p className="font-editorial text-lg font-bold text-[#182845]">
                   No courses matched &ldquo;{searchQuery}&rdquo;
                 </p>
@@ -185,11 +200,11 @@ export default function CoursesDirectoryClient() {
                   type="button"
                   onClick={() => {
                     setSearchQuery("");
-                    setActiveTab("all");
+                    setActiveTab("management-commerce");
                   }}
                   className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#2F3E67] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#26365D]"
                 >
-                  Show All Courses
+                  Reset Search
                 </button>
               </div>
             )}

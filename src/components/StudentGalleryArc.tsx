@@ -3,45 +3,41 @@
 import Image from "next/image";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Award,
   BadgeCheck,
   Briefcase,
   ChevronLeft,
   ChevronRight,
   GraduationCap,
-  Quote,
   Sparkles,
 } from "lucide-react";
 import { studentScholars } from "@/data/studentGallery";
 
 const TOTAL = studentScholars.length;
-// Triple-clone array so the viewport is always filled on both left & right and loops seamlessly
+// Triple-clone array so the full-width track stays filled on both left & right and loops seamlessly
 const LOOP_SCHOLARS = [
   ...studentScholars,
   ...studentScholars,
   ...studentScholars,
 ];
-const INITIAL_VIRTUAL_INDEX = TOTAL + Math.floor(TOTAL / 2); // Centered on middle scholar in clone #2
+const INITIAL_VIRTUAL_INDEX = TOTAL + Math.floor(TOTAL / 2);
 
 export default function StudentGalleryArc() {
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const scrollbarRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const isInViewRef = useRef(true);
 
   const [activeVirtualIndex, setActiveVirtualIndex] = useState(
     INITIAL_VIRTUAL_INDEX
   );
-  const [hoveredVirtualIndex, setHoveredVirtualIndex] = useState<number | null>(
-    null
-  );
-  const [tappedVirtualIndex, setTappedVirtualIndex] = useState<number | null>(
-    null
-  );
   const [isDraggingTrack, setIsDraggingTrack] = useState(false);
-  const [isDraggingBar, setIsDraggingBar] = useState(false);
 
   const dragStartX = useRef(0);
   const dragStartScrollLeft = useRef(0);
   const isWrappingRef = useRef(false);
+  const isPausedRef = useRef(false);
+  const floatScrollLeftRef = useRef(0);
   const trackClientWidthRef = useRef(0);
   const singleSetWidthRef = useRef(0);
   const cardMetricsRef = useRef<Array<{ offsetLeft: number; width: number }>>(
@@ -54,7 +50,6 @@ export default function StudentGalleryArc() {
     const container = trackRef.current;
     if (!container) return;
 
-    // Single batched read pass so scroll frames never trigger forced reflows
     const trackClientWidth = container.clientWidth;
     const metrics = cardRefs.current.map((card) =>
       card
@@ -70,7 +65,7 @@ export default function StudentGalleryArc() {
         : 0;
   }, []);
 
-  const updateArcTransforms = useCallback(() => {
+  const syncTrackLoop = useCallback(() => {
     const container = trackRef.current;
     if (!container) return;
 
@@ -78,7 +73,6 @@ export default function StudentGalleryArc() {
       measureLayout();
     }
 
-    // Read only container.scrollLeft once (zero per-card layout reads)
     let scrollLeft = container.scrollLeft;
     const singleSetWidth = singleSetWidthRef.current;
 
@@ -88,6 +82,7 @@ export default function StudentGalleryArc() {
         isWrappingRef.current = true;
         scrollLeft += singleSetWidth;
         container.scrollLeft = scrollLeft;
+        floatScrollLeftRef.current = scrollLeft;
         requestAnimationFrame(() => {
           isWrappingRef.current = false;
         });
@@ -95,6 +90,7 @@ export default function StudentGalleryArc() {
         isWrappingRef.current = true;
         scrollLeft -= singleSetWidth;
         container.scrollLeft = scrollLeft;
+        floatScrollLeftRef.current = scrollLeft;
         requestAnimationFrame(() => {
           isWrappingRef.current = false;
         });
@@ -102,50 +98,22 @@ export default function StudentGalleryArc() {
     }
 
     const viewportCenter = scrollLeft + trackClientWidthRef.current / 2;
-
     let closestIdx = INITIAL_VIRTUAL_INDEX;
     let closestDist = Infinity;
-    const writes: Array<{
-      card: HTMLDivElement;
-      rotateDeg: string;
-      translateY: string;
-      scale: string;
-    }> = [];
 
-    cardRefs.current.forEach((card, idx) => {
-      const metric = cardMetricsRef.current[idx];
-      if (!card || !metric || metric.width === 0) return;
-
+    cardMetricsRef.current.forEach((metric, idx) => {
+      if (!metric || metric.width === 0) return;
       const cardCenter = metric.offsetLeft + metric.width / 2;
-      const rawOffset = (cardCenter - viewportCenter) / (metric.width + 28);
-      const clampedOffset = Math.max(-2.6, Math.min(2.6, rawOffset));
-      const absOffset = Math.abs(clampedOffset);
-
-      if (absOffset < closestDist) {
-        closestDist = absOffset;
+      const dist = Math.abs(cardCenter - viewportCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
         closestIdx = idx;
       }
-
-      writes.push({
-        card,
-        rotateDeg: `${(clampedOffset * 2.5).toFixed(2)}deg`,
-        translateY: `${Math.min(absOffset * absOffset * 10, 42).toFixed(1)}px`,
-        scale: (1.04 - Math.min(absOffset * 0.042, 0.11)).toFixed(3),
-      });
     });
-
-    // Pure batched write pass
-    for (let i = 0; i < writes.length; i += 1) {
-      const { card, rotateDeg, translateY, scale } = writes[i];
-      card.style.setProperty("--arc-rotate", rotateDeg);
-      card.style.setProperty("--arc-y", translateY);
-      card.style.setProperty("--arc-scale", scale);
-    }
 
     setActiveVirtualIndex(closestIdx);
   }, [measureLayout]);
 
-  // Center the middle scholar immediately on initial render without interleaved reads/writes
   useEffect(() => {
     const container = trackRef.current;
     measureLayout();
@@ -155,9 +123,10 @@ export default function StudentGalleryArc() {
         initialMetric.offsetLeft -
         (trackClientWidthRef.current - initialMetric.width) / 2;
       container.scrollLeft = targetLeft;
+      floatScrollLeftRef.current = targetLeft;
     }
-    updateArcTransforms();
-  }, [measureLayout, updateArcTransforms]);
+    syncTrackLoop();
+  }, [measureLayout, syncTrackLoop]);
 
   useEffect(() => {
     const container = trackRef.current;
@@ -165,13 +134,14 @@ export default function StudentGalleryArc() {
 
     let scrollRafId = 0;
     const onScroll = () => {
+      floatScrollLeftRef.current = container.scrollLeft;
       cancelAnimationFrame(scrollRafId);
-      scrollRafId = requestAnimationFrame(updateArcTransforms);
+      scrollRafId = requestAnimationFrame(syncTrackLoop);
     };
 
     const onResize = () => {
       measureLayout();
-      updateArcTransforms();
+      syncTrackLoop();
     };
 
     const resizeObserver =
@@ -189,19 +159,56 @@ export default function StudentGalleryArc() {
       container.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, [measureLayout, updateArcTransforms]);
+  }, [measureLayout, syncTrackLoop]);
 
+  // Continuous automatic straight scrolling (pauses off-screen, on hover, drag, or reduced motion)
   useEffect(() => {
-    if (tappedVirtualIndex === null) return;
-    const handleOutsideTap = (e: PointerEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target || !target.closest("[data-scholar-card]")) {
-        setTappedVirtualIndex(null);
+    const container = trackRef.current;
+    const section = sectionRef.current;
+    if (!container) return;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const intersectionObserver =
+      section && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isInViewRef.current = entry?.isIntersecting ?? true;
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+    if (section && intersectionObserver) {
+      intersectionObserver.observe(section);
+    }
+
+    floatScrollLeftRef.current = container.scrollLeft;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (isInViewRef.current && !isPausedRef.current && !isDraggingTrack) {
+        const nextPos = floatScrollLeftRef.current + 48 * dt;
+        floatScrollLeftRef.current = nextPos;
+        container.scrollLeft = nextPos;
+      } else {
+        floatScrollLeftRef.current = container.scrollLeft;
       }
+
+      rafId = requestAnimationFrame(tick);
     };
-    document.addEventListener("pointerdown", handleOutsideTap);
-    return () => document.removeEventListener("pointerdown", handleOutsideTap);
-  }, [tappedVirtualIndex]);
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      intersectionObserver?.disconnect();
+    };
+  }, [isDraggingTrack]);
 
   const scrollToVirtualCard = (
     virtualIdx: number,
@@ -225,9 +232,11 @@ export default function StudentGalleryArc() {
       const centerMetric = cardMetricsRef.current[currentNormalizedIdx];
       if (centerMetric && centerMetric.width > 0) {
         isWrappingRef.current = true;
-        container.scrollLeft =
+        const resetLeft =
           centerMetric.offsetLeft -
           (trackClientWidthRef.current - centerMetric.width) / 2;
+        container.scrollLeft = resetLeft;
+        floatScrollLeftRef.current = resetLeft;
         isWrappingRef.current = false;
       }
       scrollToVirtualCard(currentNormalizedIdx + direction, "smooth");
@@ -247,90 +256,63 @@ export default function StudentGalleryArc() {
   const handleTrackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingTrack || !trackRef.current) return;
     const dx = e.clientX - dragStartX.current;
-    if (Math.abs(dx) > 8) {
-      setTappedVirtualIndex(null);
-    }
-    trackRef.current.scrollLeft = dragStartScrollLeft.current - dx * 1.25;
+    const nextLeft = dragStartScrollLeft.current - dx * 1.25;
+    trackRef.current.scrollLeft = nextLeft;
+    floatScrollLeftRef.current = nextLeft;
   };
 
   const handleTrackPointerUp = () => {
     setIsDraggingTrack(false);
   };
 
-  // Scrub full-width bottom scrollbar across the scholars in the center set
-  const scrubFromClientX = useCallback((clientX: number) => {
-    setTappedVirtualIndex(null);
-    const bar = scrollbarRef.current;
-    const container = trackRef.current;
-    if (!bar || !container) return;
-
-    const rect = bar.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    const targetRealIdx = Math.min(TOTAL - 1, Math.floor(ratio * TOTAL));
-    const targetVirtualIdx = TOTAL + targetRealIdx;
-    const targetMetric = cardMetricsRef.current[targetVirtualIdx];
-
-    if (targetMetric && targetMetric.width > 0) {
-      const targetLeft =
-        targetMetric.offsetLeft -
-        (trackClientWidthRef.current - targetMetric.width) / 2;
-      container.scrollTo({ left: targetLeft, behavior: "auto" });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!isDraggingBar) return;
-    const onMove = (e: PointerEvent) => scrubFromClientX(e.clientX);
-    const onUp = () => setIsDraggingBar(false);
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-    };
-  }, [isDraggingBar, scrubFromClientX]);
-
-  const thumbWidthPercent = 100 / TOTAL;
-  const thumbLeftPercent = activeRealIndex * thumbWidthPercent;
-
   return (
     <section
+      ref={sectionRef}
       id="student-gallery"
-      className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-clip border-b border-[#E5E9F0] bg-[#F7F8FA] py-20 md:py-28 select-none"
+      className="relative w-full overflow-x-clip border-b border-[#E5E9F0] bg-[#F7F8FA] py-8 md:py-12 select-none"
     >
       {/* Section Header */}
-      <div className="mx-auto max-w-5xl px-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#1C2747] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#F4B52D]">
-          <Sparkles className="h-3.5 w-3.5" />
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C2747] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F4B52D]">
+          <Sparkles className="h-3 w-3" />
           WGE Hall of Scholars
         </span>
 
-        <h2 className="mt-5 text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#182845] sm:text-5xl">
+        <h2 className="mt-3 text-xl font-extrabold uppercase tracking-[-0.02em] text-[#182845] sm:text-3xl">
           Real Students.{" "}
           <span className="text-[#B87305]">Real Campuses.</span>
         </h2>
 
-        <p className="mx-auto mt-3 max-w-2xl text-base text-[#526179] sm:text-lg">
+        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#526179] sm:text-base">
           From 1-on-1 counseling at R-Tech Mall, Jagatpura to top universities
-          and careers—hover over any scholar to read their WGE story.
+          and careers across India.
         </p>
       </div>
 
-      {/* Edge-to-Edge Kinetic Fanning Arc Track */}
+      {/* Full-Width Auto-Scrolling Straight Student Cards */}
       <div
         id="student-gallery-track"
         ref={trackRef}
+        onMouseEnter={() => {
+          isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isPausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          isPausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          isPausedRef.current = false;
+        }}
         onPointerDown={handleTrackPointerDown}
         onPointerMove={handleTrackPointerMove}
         onPointerUp={handleTrackPointerUp}
         onPointerCancel={handleTrackPointerUp}
-        className="mt-10 flex w-full snap-x snap-mandatory items-start gap-6 overflow-x-auto px-6 pb-16 pt-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden cursor-grab active:cursor-grabbing md:gap-7"
+        className="wge-no-scrollbar mt-5 flex w-full items-stretch gap-4 overflow-x-auto overscroll-x-contain px-4 pb-6 pt-3 cursor-grab active:cursor-grabbing sm:gap-5 sm:px-6 md:gap-6"
       >
         {LOOP_SCHOLARS.map((student, virtualIdx) => {
           const isCenter = virtualIdx === activeVirtualIndex;
-          const isRevealed =
-            hoveredVirtualIndex === virtualIdx ||
-            tappedVirtualIndex === virtualIdx;
 
           return (
             <div
@@ -339,137 +321,92 @@ export default function StudentGalleryArc() {
               ref={(el) => {
                 cardRefs.current[virtualIdx] = el;
               }}
-              onMouseEnter={() => setHoveredVirtualIndex(virtualIdx)}
-              onMouseLeave={() => setHoveredVirtualIndex(null)}
-              onClick={() => {
-                scrollToVirtualCard(virtualIdx, "smooth");
-                setTappedVirtualIndex((prev) =>
-                  prev === virtualIdx ? null : virtualIdx
-                );
-              }}
-              style={{
-                transform: isRevealed
-                  ? "rotate(0deg) translateY(-10px) scale(1.05)"
-                  : "rotate(var(--arc-rotate, 0deg)) translateY(var(--arc-y, 0px)) scale(var(--arc-scale, 1))",
-              }}
-              className={`group relative w-[82vw] max-w-[325px] shrink-0 snap-center rounded-[24px] border bg-white p-3.5 transition-all duration-500 ease-out sm:w-[325px] ${
-                isRevealed
-                  ? "z-30 border-[#F4B52D] ring-2 ring-[#F4B52D]/60 shadow-[0_24px_56px_rgba(20,30,60,0.2)]"
-                  : isCenter
-                    ? "z-20 border-[#2F3E67]/20 ring-1 ring-[#F4B52D]/45 shadow-[0_18px_40px_rgba(20,30,60,0.14)]"
-                    : "z-10 border-[#E5E9F0] shadow-[0_10px_28px_rgba(20,30,60,0.07)]"
+              onClick={() => scrollToVirtualCard(virtualIdx, "smooth")}
+              className={`flex w-[80vw] max-w-[295px] shrink-0 flex-col rounded-[22px] border-2 bg-white p-3.5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#F4B52D] hover:shadow-[0_18px_40px_rgba(244,181,45,0.24)] sm:w-[295px] ${
+                isCenter
+                  ? "z-20 border-[#2F3E67]/25 shadow-[0_14px_32px_rgba(20,30,60,0.12)]"
+                  : "z-10 border-[#E5E9F0] shadow-[0_10px_28px_rgba(20,30,60,0.07)]"
               }`}
             >
-              {/* Scholar Portrait + Blur-on-Hover WGE Testimonial Reveal */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-[#182845]">
+              {/* Crisp Student Portrait */}
+              <div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-[16px] bg-[#182845] sm:h-[195px]">
                 <Image
                   src={student.image}
                   alt={`${student.name} — ${student.courseBadge} at ${student.college}`}
                   fill
                   loading="lazy"
                   decoding="async"
-                  sizes="(max-width: 640px) 290px, 325px"
+                  sizes="270px"
                   draggable={false}
-                  className={`object-cover object-top transition-all duration-500 ease-out ${
-                    isRevealed
-                      ? "scale-110 blur-md brightness-[0.35]"
-                      : "group-hover:scale-110 group-hover:blur-md group-hover:brightness-[0.35]"
-                  }`}
+                  className="object-cover object-[50%_15%]"
                 />
 
-                {/* Top Verified Pill + Subtle Hover Prompt when resting */}
-                <div
-                  className={`pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2 transition-opacity duration-300 ${
-                    isRevealed
-                      ? "opacity-0"
-                      : "opacity-100 group-hover:opacity-0"
-                  }`}
-                >
+                <div className="pointer-events-none absolute left-2.5 top-2.5">
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#1C2747]/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
                     <BadgeCheck className="h-3.5 w-3.5 text-[#F4B52D]" />
                     Verified Scholar
                   </span>
-                  <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#182845] shadow-xs">
-                    <span className="md:hidden">Tap for story →</span>
-                    <span className="hidden md:inline">Hover for story →</span>
-                  </span>
-                </div>
-
-                {/* Humanized WGE Testimonial Overlay on Blur */}
-                <div
-                  className={`absolute inset-0 flex flex-col justify-between bg-[#141C34]/45 p-5 text-white backdrop-blur-[2px] transition-all duration-400 ease-out ${
-                    isRevealed
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4B52D] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#182845]">
-                      <Quote className="h-3 w-3 fill-current" />
-                      WGE Story
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                      <BadgeCheck className="h-3 w-3 text-[#F4B52D]" />
-                      Verified
-                    </span>
-                  </div>
-
-                  <p className="my-auto text-[13.5px] font-medium leading-relaxed text-white/95 drop-shadow-sm">
-                    &ldquo;{student.hoverMessage}&rdquo;
-                  </p>
-
-                  <div className="border-t border-white/15 pt-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#F9C765]">
-                    Guided by WGE • Jagatpura
-                  </div>
                 </div>
               </div>
 
-              {/* Crisp White Card Footer Details */}
-              <div className="relative px-1.5 pb-1.5 pt-4">
-                <div className="-mt-8 mb-2.5 flex items-center justify-between gap-2">
-                  <span
-                    className={`inline-block max-w-full truncate rounded-full px-3.5 py-1 text-xs font-bold shadow-sm transition-colors duration-300 ${
-                      isCenter || isRevealed
-                        ? "bg-[#F4B52D] text-[#182845]"
-                        : "bg-[#1C2747] text-white"
-                    }`}
-                  >
-                    {student.courseBadge}
+              {/* Card Body With Large Typography & Annual Package */}
+              <div className="relative flex flex-1 flex-col justify-between px-1 pb-1 pt-4">
+                <div>
+                  <div className="-mt-7 mb-2.5 flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-block max-w-full truncate rounded-full px-3.5 py-1 text-xs font-bold shadow-sm ${
+                        isCenter
+                          ? "bg-[#F4B52D] text-[#182845]"
+                          : "bg-[#1C2747] text-white"
+                      }`}
+                    >
+                      {student.courseBadge}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="truncate text-lg font-extrabold tracking-tight text-[#182845] sm:text-xl">
+                      {student.name}
+                    </h3>
+                    <BadgeCheck className="h-4 w-4 shrink-0 text-[#F4B52D]" />
+                  </div>
+
+                  <div className="mt-3 space-y-2.5 border-t border-[#E5E9F0] pt-3">
+                    <div className="flex items-start gap-2">
+                      <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#2F3E67]" />
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#526179]">
+                          College
+                        </p>
+                        <p className="text-sm font-semibold leading-snug text-[#182845]">
+                          {student.college}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-[#B87305]" />
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#526179]">
+                          {student.workLabel}
+                        </p>
+                        <p className="text-sm font-semibold leading-snug text-[#182845]">
+                          {student.currentlyWorking}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Annual Package Highlight */}
+                <div className="mt-3.5 flex items-center justify-between gap-2 rounded-xl border border-[#F4B52D]/45 bg-[#FFF3D3]/60 px-3.5 py-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#B87305]">
+                    <Award className="h-4 w-4 shrink-0 text-[#B87305]" />
+                    <span>Package</span>
                   </span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <h3 className="truncate text-lg font-extrabold tracking-tight text-[#182845]">
-                    {student.name}
-                  </h3>
-                  <BadgeCheck className="h-4 w-4 shrink-0 text-[#F4B52D]" />
-                </div>
-
-                {/* Structured College + Currently Working / Pursuing Rows */}
-                <div className="mt-2.5 space-y-2 border-t border-[#E5E9F0] pt-2.5">
-                  <div className="flex items-start gap-2">
-                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#2F3E67]" />
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#526179]">
-                        College
-                      </p>
-                      <p className="truncate text-xs font-semibold text-[#182845]">
-                        {student.college}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-[#B87305]" />
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#526179]">
-                        {student.workLabel}
-                      </p>
-                      <p className="truncate text-xs font-semibold text-[#182845]">
-                        {student.currentlyWorking}
-                      </p>
-                    </div>
-                  </div>
+                  <span className="tabular-nums text-base font-extrabold text-[#182845]">
+                    {student.packageLpa}
+                  </span>
                 </div>
               </div>
             </div>
@@ -477,51 +414,25 @@ export default function StudentGalleryArc() {
         })}
       </div>
 
-      {/* Full-Width Interactive Scrollbar + Infinite Prev/Next Buttons */}
-      <div className="mx-auto mt-2 flex w-full max-w-[92vw] items-center gap-5 px-2 sm:px-6">
-        <div
-          ref={scrollbarRef}
-          onPointerDown={(e) => {
-            setIsDraggingBar(true);
-            scrubFromClientX(e.clientX);
-          }}
-          role="scrollbar"
-          aria-controls="student-gallery-track"
-          aria-valuenow={Math.round(
-            ((activeRealIndex + 1) / TOTAL) * 100
-          )}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          className="relative h-2.5 flex-1 touch-none cursor-pointer rounded-full bg-[#E5E9F0] transition-colors hover:bg-[#CBD5E1]"
+      {/* Centered Prev / Next Controls */}
+      <div className="mt-2 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => handleStep(-1)}
+          aria-label="Previous student"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2F3E67] text-white shadow-md transition hover:scale-105 hover:bg-[#26365D]"
         >
-          <div
-            style={{
-              width: `${thumbWidthPercent}%`,
-              left: `${thumbLeftPercent}%`,
-            }}
-            className="absolute top-0 h-full rounded-full bg-[#2F3E67] transition-all duration-300 hover:bg-[#F4B52D]"
-          />
-        </div>
+          <ChevronLeft className="h-5 w-5" />
+        </button>
 
-        <div className="flex shrink-0 items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => handleStep(-1)}
-            aria-label="Previous student"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2F3E67] text-white shadow-md transition hover:scale-105 hover:bg-[#26365D]"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleStep(1)}
-            aria-label="Next student"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4B52D] text-[#182845] shadow-md transition hover:scale-105 hover:bg-[#f7c04a]"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => handleStep(1)}
+          aria-label="Next student"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4B52D] text-[#182845] shadow-md transition hover:scale-105 hover:bg-[#f7c04a]"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
     </section>
   );

@@ -133,7 +133,7 @@ export default function UniversitiesDirectoryClient() {
         <section className="py-10 sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Search Control */}
-            <div className="mb-8 rounded-[20px] border border-[#2F3E67]/30 bg-[#1C2747] p-4 shadow-[0_18px_40px_rgba(20,30,60,0.12)] sm:p-5">
+            <div className="wge-gold-glow mb-8 rounded-[20px] border-2 border-[#2F3E67]/30 bg-[#1C2747] p-4 shadow-[0_18px_40px_rgba(20,30,60,0.12)] sm:p-5">
               <div className="relative w-full max-w-md">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#526179]" />
                 <input
@@ -207,7 +207,7 @@ export default function UniversitiesDirectoryClient() {
                     onClick={() => handlePageChange(safePage - 1)}
                     disabled={safePage <= 1}
                     aria-label="Previous page"
-                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full border border-[#E5E9F0] bg-white px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#2F3E67] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full border-2 border-[#E5E9F0] bg-white px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#F4B52D] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>Prev</span>
@@ -224,7 +224,7 @@ export default function UniversitiesDirectoryClient() {
                         className={`min-h-[42px] min-w-[42px] cursor-pointer rounded-full text-xs font-extrabold transition ${
                           safePage === pageNum
                             ? "bg-[#1C2747] text-[#F4B52D] ring-2 ring-[#F4B52D]"
-                            : "border border-[#E5E9F0] bg-white text-[#182845] hover:border-[#2F3E67]"
+                            : "border-2 border-[#E5E9F0] bg-white text-[#182845] hover:border-[#F4B52D]"
                         }`}
                       >
                         {pageNum}
@@ -237,7 +237,7 @@ export default function UniversitiesDirectoryClient() {
                     onClick={() => handlePageChange(safePage + 1)}
                     disabled={safePage >= totalPages}
                     aria-label="Next page"
-                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full border border-[#E5E9F0] bg-white px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#2F3E67] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full border-2 border-[#E5E9F0] bg-white px-4 py-2 text-xs font-bold text-[#182845] transition hover:border-[#F4B52D] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" />

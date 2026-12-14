@@ -81,7 +81,7 @@ export default function OfficeTrustFaq({
   return (
     <section
       id="office"
-      className="scroll-mt-20 bg-[#F7F8FA] py-12 sm:py-20"
+      className="scroll-mt-20 bg-[#F7F8FA] py-6 sm:py-10"
     >
       {showFaq ? (
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">

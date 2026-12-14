@@ -73,7 +73,7 @@ export default function ServicesPage() {
         subtitle="End-to-end Career Guidance, University Selection Assistance, Scholarship Assistance, Education Loan Assistance, Campus Visit Assistance, and Training & Placement Assistance from WGE Jaipur."
       />
 
-      <section className="py-12 sm:py-16">
+      <section className="py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {CORE_SERVICES.map((service) => {
@@ -116,7 +116,7 @@ export default function ServicesPage() {
                     </a>
                     <Link
                       href="/contact"
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#E5E9F0] bg-white px-5 py-2 text-xs font-bold text-[#182845] transition hover:border-[#2F3E67]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border-2 border-[#E5E9F0] bg-white px-5 py-2 text-xs font-bold text-[#182845] transition hover:border-[#F4B52D] hover:bg-[#FFF3D3]"
                     >
                       Book Office Visit
                     </Link>

@@ -35,7 +35,7 @@ export default function ServicesGrid({
   return (
     <section
       id="services"
-      className="scroll-mt-20 border-b border-[#E5E9F0] bg-white py-12 sm:py-20"
+      className="scroll-mt-20 border-b border-[#E5E9F0] bg-white py-6 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -47,7 +47,7 @@ export default function ServicesGrid({
           </h2>
         </div>
 
-        <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+        <div className="wge-no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {CORE_SERVICES.map((service) => {
             const Icon =
               SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS] ??
@@ -58,7 +58,7 @@ export default function ServicesGrid({
               <article
                 key={service.id}
                 onClick={() => onSelectService(service.id, service.title)}
-                className="group flex w-[76vw] max-w-[280px] shrink-0 cursor-pointer snap-start flex-col justify-between rounded-[18px] border border-[#E5E9F0] bg-white p-6 shadow-[0_2px_10px_rgba(20,30,60,0.05)] transition hover:-translate-y-0.5 hover:border-[#2F3E67]/50 hover:shadow-[0_18px_40px_rgba(20,30,60,0.1)] sm:w-auto sm:max-w-none"
+                className="group flex w-[78vw] max-w-[290px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[18px] border-2 border-[#E5E9F0] bg-white p-5 shadow-[0_2px_10px_rgba(20,30,60,0.05)] transition-all duration-300 active:scale-[0.98] hover:-translate-y-1 hover:border-[#F4B52D] hover:shadow-[0_18px_40px_rgba(244,181,45,0.2)] sm:w-auto sm:max-w-none sm:p-6"
               >
                 <div>
                   <span

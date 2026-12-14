@@ -32,10 +32,10 @@ export default function UniversityCard({
   return (
     <article
       onClick={() => onSelectUniversity(university)}
-      className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[18px] border border-[#E5E9F0] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2F3E67]/50 hover:shadow-[0_18px_40px_rgba(20,30,60,0.12)]"
+      className="group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[18px] border-2 border-[#E5E9F0] bg-white transition-all duration-300 active:scale-[0.99] hover:-translate-y-1 hover:border-[#F4B52D] hover:shadow-[0_18px_40px_rgba(244,181,45,0.2)]"
     >
       {/* 1. Top Full-Width Logo Showcase */}
-      <div className="relative flex h-40 w-full items-center justify-center overflow-hidden border-b border-[#E5E9F0] bg-[#F7F8FA] p-6">
+      <div className="relative flex h-32 w-full items-center justify-center overflow-hidden border-b border-[#E5E9F0] bg-[#F7F8FA] p-4 sm:h-40 sm:p-6">
         <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#FFF3D3] px-2.5 py-0.5 text-[11px] font-bold text-[#B87305] shadow-xs">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>{university.accreditation}</span>
@@ -53,7 +53,7 @@ export default function UniversityCard({
               alt={`${university.name} Logo`}
               loading="lazy"
               onError={() => setLogoFailed(true)}
-              className="max-h-24 w-auto max-w-[210px] object-contain transition-transform duration-300 group-hover:scale-105"
+              className="max-h-24 w-auto max-w-[210px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
             <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#2F3E67]/25 bg-[#1C2747] px-4 py-2.5 text-center shadow-xs">
@@ -80,7 +80,7 @@ export default function UniversityCard({
       </div>
 
       {/* 3. Lower Crisp White Body */}
-      <div className="flex flex-1 flex-col justify-between bg-white p-5 text-[#182845]">
+      <div className="flex flex-1 flex-col justify-between bg-white p-4 text-[#182845] sm:p-5">
         <div>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#526179]">
             Popular Programs:
@@ -89,7 +89,7 @@ export default function UniversityCard({
             {university.popularPrograms.map((program) => (
               <span
                 key={program}
-                className="rounded-full border border-[#E5E9F0] bg-[#F7F8FA] px-2.5 py-1 text-xs font-semibold text-[#182845] transition-colors group-hover:border-[#2F3E67]/30 group-hover:bg-[#FFF3D3]/60"
+                className="rounded-full border border-[#E5E9F0] bg-[#F7F8FA] px-2.5 py-1 text-xs font-semibold text-[#182845] transition-colors group-hover:border-[#F4B52D]/60 group-hover:bg-[#FFF3D3]/70"
               >
                 {program}
               </span>

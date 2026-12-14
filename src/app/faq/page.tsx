@@ -55,7 +55,7 @@ export default function FaqPage() {
         subtitle="Clear answers about our free 1-on-1 admission guidance, private university shortlisting, merit scholarships, education loans, and internship/placement support."
       />
 
-      <section className="py-10 sm:py-16">
+      <section className="py-5 sm:py-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion showHeading={false} />
 

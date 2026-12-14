@@ -68,9 +68,9 @@ export default function HeroSection() {
   );
 
   return (
-    <section className="relative bg-white pb-6 sm:pb-8">
-      {/* Large Pulsing Campus Hero in G-UniBridge Sapphire Navy */}
-      <div className="relative flex items-center overflow-hidden bg-[#182845] pb-10 sm:pb-14 md:min-h-[660px] lg:min-h-[700px]">
+    <section className="relative bg-white pb-4 sm:pb-8">
+      {/* Responsive Mobile-First & Full-Window Desktop Hero */}
+      <div className="relative flex min-h-0 items-center overflow-hidden bg-[#182845] md:min-h-[calc(100svh-132px)]">
         {/* Animated Campus Backdrop (Responsive WebP Art Direction + High LCP Priority) */}
         <div className="absolute inset-0 z-0">
           <picture className="pointer-events-none absolute inset-0 block h-full w-full">
@@ -101,11 +101,11 @@ export default function HeroSection() {
         </div>
 
         {/* Hero Foreground */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
             {/* Left Column */}
-            <div className="flex flex-col justify-center space-y-4 sm:space-y-5 lg:col-span-7">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-[#141C34]/80 px-3.5 py-1.5 text-sm text-white backdrop-blur-md">
+            <div className="flex flex-col justify-center space-y-3 sm:space-y-5 lg:col-span-6">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-[#141C34]/80 px-3 py-1 text-xs text-white backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-sm">
                 <span className="h-2 w-2 rounded-full bg-[#F4B52D] animate-ping" />
                 <span className="hidden font-semibold text-[#E2EAF8] sm:inline">
                   Regular, Online &amp; Distance Degrees
@@ -116,15 +116,15 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              <div className="space-y-2.5">
-                <h1 className="font-editorial text-3xl font-extrabold uppercase leading-tight tracking-[-0.025em] text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
+              <div className="space-y-2 sm:space-y-2.5">
+                <h1 className="font-editorial text-[28px] font-extrabold uppercase leading-[1.12] tracking-[-0.025em] text-white drop-shadow-sm sm:text-5xl sm:leading-tight lg:text-6xl">
                   YOUR ADMISSION,
                   <span className="block text-[#F4B52D]">YOUR FUTURE</span>
                 </h1>
-                <p className="pt-0.5 font-editorial text-base italic font-semibold text-[#F9C765] sm:pt-1 sm:text-2xl">
+                <p className="pt-0.5 font-editorial text-sm italic font-semibold text-[#F9C765] sm:pt-1 sm:text-2xl">
                   &ldquo;{SITE_CONFIG.tagline}&rdquo;
                 </p>
-                <p className="max-w-xl text-sm leading-relaxed text-[#E2EAF8] sm:text-base">
+                <p className="max-w-xl text-xs leading-relaxed text-[#E2EAF8] sm:text-base">
                   Compare UGC, AICTE, PCI &amp; BCI-approved private
                   universities in Jaipur and across India with free 1-on-1
                   counselling and merit scholarship checks.
@@ -132,12 +132,17 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Right Column: Full-Width Call Card on Mobile/Tablet */}
+            {/* Right Column: Enlarged Call Card with Scrolling Golden Border */}
             <div
               id="hero-form"
-              className="scroll-mt-24 mt-6 flex justify-center lg:col-span-5 lg:mt-0 lg:justify-end"
+              className="scroll-mt-24 mt-2 flex justify-center lg:col-span-6 lg:mt-0 lg:justify-end"
             >
-              <div className="w-full rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-5 text-[#182845] shadow-[0_18px_40px_rgba(20,30,60,0.22)] sm:p-7 lg:max-w-[430px] lg:p-6">
+              <div className="wge-gold-glow relative w-full overflow-hidden rounded-[22px] bg-[#E5E9F0]/45 p-[3px] shadow-[0_22px_48px_rgba(20,30,60,0.28)] sm:rounded-[24px] lg:max-w-[475px]">
+                <span
+                  aria-hidden="true"
+                  className="wge-scrolling-border-beam pointer-events-none absolute -inset-[65%] z-0"
+                />
+                <div className="relative z-10 w-full rounded-[19px] border-t-4 border-t-[#F4B52D] bg-white p-5 text-[#182845] sm:rounded-[21px] sm:p-7">
                 {isHeroSubmitted ? (
                   <div className="space-y-3 py-2 text-center">
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E3F7EA] text-[#1A8C4D]">
@@ -167,17 +172,17 @@ export default function HeroSection() {
                   </div>
                 ) : (
                   <div>
-                    <div className="mb-2.5 flex items-start justify-between gap-2 sm:mb-4">
+                    <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5">
                       <div>
-                        <h2 className="font-editorial text-base font-extrabold text-[#182845] sm:text-xl">
+                        <h2 className="font-editorial text-xl font-extrabold text-[#182845] sm:text-2xl">
                           Book Free 1-on-1 Call
                         </h2>
-                        <p className="mt-0.5 hidden text-sm text-[#526179] sm:block">
+                        <p className="mt-1 hidden text-sm text-[#526179] sm:block sm:text-[15px]">
                           University fees, campus options &amp; scholarship
                           roadmap
                         </p>
                       </div>
-                      <span className="hidden shrink-0 rounded-full bg-[#FFF3D3] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#B87305] sm:inline-flex">
+                      <span className="hidden shrink-0 rounded-full bg-[#FFF3D3] px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#B87305] sm:inline-flex">
                         FREE ADVISORY
                       </span>
                     </div>
@@ -203,7 +208,7 @@ export default function HeroSection() {
                       </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-2 sm:space-y-3" noValidate>
+                    <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4" noValidate>
                       <input
                         type="text"
                         name="company_website"
@@ -217,11 +222,11 @@ export default function HeroSection() {
                         aria-hidden="true"
                       />
 
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-3.5 sm:gap-4">
                         <div>
                           <label
                             htmlFor="hero-compact-name"
-                            className="mb-1 block text-sm font-bold text-[#182845]"
+                            className="mb-1.5 block text-sm font-bold text-[#182845]"
                           >
                             Full Name <span className="text-[#C8102E]">*</span>
                           </label>
@@ -234,7 +239,7 @@ export default function HeroSection() {
                             onChange={(e) =>
                               setField("full_name", e.target.value)
                             }
-                            className={`min-h-[46px] w-full rounded-xl border bg-[#F7F8FA]/70 px-3 py-2 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
+                            className={`min-h-[50px] w-full rounded-xl border bg-[#F7F8FA]/70 px-3.5 py-2.5 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 sm:text-[15px] ${
                               fieldErrors.full_name
                                 ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                 : "border-[#E5E9F0] focus:border-[#2F3E67] focus:ring-[#2F3E67]/15"
@@ -250,12 +255,12 @@ export default function HeroSection() {
                         <div>
                           <label
                             htmlFor="hero-compact-phone"
-                            className="mb-1 block text-sm font-bold text-[#182845]"
+                            className="mb-1.5 block text-sm font-bold text-[#182845]"
                           >
                             Phone Number <span className="text-[#C8102E]">*</span>
                           </label>
                           <div className="flex items-stretch">
-                            <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E5E9F0] bg-[#F7F8FA] px-3 text-sm font-bold text-[#182845]">
+                            <span className="tabular-nums inline-flex items-center rounded-l-xl border border-r-0 border-[#E5E9F0] bg-[#F7F8FA] px-3.5 text-sm font-bold text-[#182845]">
                               +91
                             </span>
                             <input
@@ -270,7 +275,7 @@ export default function HeroSection() {
                               onChange={(e) =>
                                 setField("phone_number", e.target.value)
                               }
-                              className={`min-h-[46px] w-full rounded-r-xl border bg-[#F7F8FA]/70 px-3 py-2 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
+                              className={`min-h-[50px] w-full rounded-r-xl border bg-[#F7F8FA]/70 px-3.5 py-2.5 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 sm:text-[15px] ${
                                 fieldErrors.phone_number
                                   ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                   : "border-[#E5E9F0] focus:border-[#2F3E67] focus:ring-[#2F3E67]/15"
@@ -287,7 +292,7 @@ export default function HeroSection() {
                         <div>
                           <label
                             htmlFor="hero-compact-course"
-                            className="mb-1 block text-sm font-bold text-[#182845]"
+                            className="mb-1.5 block text-sm font-bold text-[#182845]"
                           >
                             Interested Course{" "}
                             <span className="text-[#C8102E]">*</span>
@@ -299,7 +304,7 @@ export default function HeroSection() {
                             onChange={(e) =>
                               setField("course_interest", e.target.value)
                             }
-                            className={`min-h-[46px] w-full rounded-xl border bg-[#F7F8FA]/70 px-3 py-2 text-base text-[#182845] focus:bg-white focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
+                            className={`min-h-[50px] w-full rounded-xl border bg-[#F7F8FA]/70 px-3.5 py-2.5 text-base text-[#182845] focus:bg-white focus:outline-none focus:ring-2 sm:text-[15px] ${
                               fieldErrors.course_interest
                                 ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                 : "border-[#E5E9F0] focus:border-[#2F3E67] focus:ring-[#2F3E67]/15"
@@ -329,7 +334,7 @@ export default function HeroSection() {
                         <div>
                           <label
                             htmlFor="hero-compact-city"
-                            className="mb-1 block text-sm font-bold text-[#182845]"
+                            className="mb-1.5 block text-sm font-bold text-[#182845]"
                           >
                             City / Area <span className="text-[#C8102E]">*</span>
                           </label>
@@ -342,7 +347,7 @@ export default function HeroSection() {
                             onChange={(e) =>
                               setField("city_area", e.target.value)
                             }
-                            className={`min-h-[46px] w-full rounded-xl border bg-[#F7F8FA]/70 px-3 py-2 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 sm:min-h-[44px] sm:text-sm ${
+                            className={`min-h-[50px] w-full rounded-xl border bg-[#F7F8FA]/70 px-3.5 py-2.5 text-base text-[#182845] placeholder:text-[#526179]/60 focus:bg-white focus:outline-none focus:ring-2 sm:text-[15px] ${
                               fieldErrors.city_area
                                 ? "border-[#C8102E] focus:ring-[#C8102E]/20"
                                 : "border-[#E5E9F0] focus:border-[#2F3E67] focus:ring-[#2F3E67]/15"
@@ -359,7 +364,7 @@ export default function HeroSection() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#F4B52D] px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#182845] shadow-xs transition hover:bg-[#f7c04a] hover:shadow-[0_8px_20px_rgba(244,181,45,0.3)] disabled:opacity-75"
+                        className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#F4B52D] px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-[#182845] shadow-xs transition hover:bg-[#f7c04a] hover:shadow-[0_8px_20px_rgba(244,181,45,0.3)] disabled:opacity-75 sm:text-base"
                       >
                         {isSubmitting ? (
                           <>
@@ -375,12 +380,12 @@ export default function HeroSection() {
                       </button>
                     </form>
 
-                    <div className="mt-3">
+                    <div className="mt-3.5">
                       <a
                         href={directWhatsAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="tabular-nums inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#25A244]/30 bg-[#E3F7EA]/75 px-4 py-2 text-sm font-bold text-[#182845] transition hover:bg-[#E3F7EA]"
+                        className="tabular-nums inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#25A244]/30 bg-[#E3F7EA]/75 px-5 py-2.5 text-sm font-bold text-[#182845] transition hover:bg-[#E3F7EA] sm:text-[15px]"
                       >
                         <MessageCircle className="h-4 w-4 text-[#25A244]" />
                         WhatsApp ({SITE_CONFIG.phoneDisplay})
@@ -388,57 +393,10 @@ export default function HeroSection() {
                     </div>
                   </div>
                 )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* G-UniBridge Floating Stats Bar Overlapping Hero Bottom Edge */}
-      <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-4 sm:px-6 lg:-mt-10 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-4 rounded-[18px] border border-[#E5E9F0] bg-white p-4 shadow-[0_18px_40px_rgba(20,30,60,0.12)] lg:grid-cols-[1fr_auto] lg:p-4">
-          <dl className="grid grid-cols-2 gap-y-4 lg:grid-cols-4 lg:divide-x lg:divide-[#E5E9F0]">
-            <div className="flex flex-col items-center px-2 text-center">
-              <dd className="tabular-nums text-2xl font-extrabold tracking-tight text-[#1C2747] sm:text-3xl">
-                27+
-              </dd>
-              <dt className="text-xs font-medium text-[#526179] sm:text-sm">
-                Degree Programs
-              </dt>
-            </div>
-            <div className="flex flex-col items-center border-l border-[#E5E9F0] px-2 text-center lg:border-l">
-              <dd className="tabular-nums text-2xl font-extrabold tracking-tight text-[#1C2747] sm:text-3xl">
-                20+
-              </dd>
-              <dt className="text-xs font-medium text-[#526179] sm:text-sm">
-                Partner Universities
-              </dt>
-            </div>
-            <div className="flex flex-col items-center px-2 text-center">
-              <dd className="tabular-nums text-2xl font-extrabold tracking-tight text-[#1C2747] sm:text-3xl">
-                100%
-              </dd>
-              <dt className="text-xs font-medium text-[#526179] sm:text-sm">
-                UGC / AICTE Approved
-              </dt>
-            </div>
-            <div className="flex flex-col items-center border-l border-[#E5E9F0] px-2 text-center lg:border-l">
-              <dd className="tabular-nums text-2xl font-extrabold tracking-tight text-[#B87305] sm:text-3xl">
-                ₹0
-              </dd>
-              <dt className="text-xs font-medium text-[#526179] sm:text-sm">
-                Counseling Fee
-              </dt>
-            </div>
-          </dl>
-
-          <a
-            href="#universities"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#2F3E67] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#26365D] hover:shadow-[0_8px_20px_rgba(47,62,103,0.28)]"
-          >
-            <span>Explore Universities</span>
-            <ArrowRight className="h-4 w-4" />
-          </a>
         </div>
       </div>
     </section>

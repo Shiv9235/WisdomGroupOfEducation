@@ -38,7 +38,7 @@ export default function FaqAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left"
+                className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left transition hover:bg-[#FFF3D3]/35"
               >
                 <span className="font-editorial text-sm font-bold leading-snug text-[#182845] sm:text-base">
                   {faq.question}

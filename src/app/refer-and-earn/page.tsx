@@ -57,7 +57,7 @@ export default function ReferAndEarnPage() {
         subtitle="Students, teachers, alumni, and coaching mentors can refer candidates seeking regular UG, PG, Diploma, Law, Pharmacy, or Engineering admissions with Wisdom Group Jaipur."
       />
 
-      <section className="py-12 sm:py-16">
+      <section className="py-6 sm:py-8">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-5 lg:col-span-5">
             <div className="royal-card rounded-[20px] p-6">
@@ -97,7 +97,7 @@ export default function ReferAndEarnPage() {
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-6 shadow-[0_18px_40px_rgba(20,30,60,0.08)] sm:p-7 lg:col-span-7">
+          <div className="wge-gold-glow rounded-[20px] border-2 border-[#E5E9F0] border-t-4 border-t-[#F4B52D] bg-white p-6 shadow-[0_18px_40px_rgba(20,30,60,0.08)] sm:p-7 lg:col-span-7">
             <h2 className="font-editorial text-xl font-extrabold text-[#182845]">
               Submit a Student Referral
             </h2>

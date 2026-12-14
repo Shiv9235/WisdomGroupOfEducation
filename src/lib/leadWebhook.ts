@@ -82,6 +82,7 @@ export function markLeadSubmittedInSession(
   try {
     sessionStorage.setItem("wge_lead_submitted", "true");
     sessionStorage.setItem("wge_scholarship_popup_seen", "true");
+    localStorage.setItem("wge_scholarship_popup_seen", "true");
     if (payload) {
       sessionStorage.setItem(SUBMITTED_DATA_KEY, JSON.stringify(payload));
     }
